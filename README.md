@@ -22,7 +22,7 @@ The homepage shows every tool from `data/tools.json` and `data/library.json` as 
 
 ## CV
 
-`scripts/cv.py` builds `assets/docs/soumik-chatterjee-cv.pdf` with ReportLab (`python3 scripts/cv.py`). After a rebuild, bump the `?v=` key on every CV link (`partials/nav.html` and the CV buttons on Home and About) so browsers fetch the new file.
+`scripts/cv.py` builds the two-page `assets/docs/soumik-chatterjee-cv.pdf` with ReportLab (`python3 scripts/cv.py`). After a rebuild, bump the `?v=` key on every CV link (`partials/nav.html` and the CV buttons on Home and About) so browsers fetch the new file.
 
 ## TriageOps demo video
 
