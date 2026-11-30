@@ -14,8 +14,8 @@ Soumik Chatterjee is looking for a full-time role building Claude automations fo
 - Python automation frameworks for Bank of America and UCI Hospital at Accenture (Apr 2015 to Mar 2019). Post-deployment defects down 15%.
 - 31 hiring partners signed against a target of 25 at Navgurukul Foundation (Mar to Apr 2026), 2,093 companies contacted.
 - 14 live tools, 12 AI tools and 2 Chrome extensions, all free. Blur Background has 300+ users and Full Webpage Screenshot 30+.
-- 1,200+ students mentored since 2016. Teaching Assistant on the Oxford Programmes in AI via Simplilearn, including Strategic Analysis and Decision-Making with AI (part time from Oct 2026).
-- B.Tech in Computer Science, CIEM (WBUT), 2014. PG Certificate in Data Science and Engineering, Great Lakes Institute, 2020. Preparing for Claude Certified Architect, Foundations.
+- 1,200+ students mentored since 2016. Teaching Assistant on the Oxford Programmes in AI via Simplilearn, including Strategic Analysis and Decision-Making with AI (part time from Sep 2026).
+- B.Tech in Computer Science, CIEM (WBUT), 2014. PG Certificate in Data Science and Engineering, Great Lakes Institute, 2020. Preparing for Claude Certified Architect, Foundations and the OpenAI Foundations certifications.
 
 ## Pages
 
@@ -26,7 +26,7 @@ Soumik Chatterjee is looking for a full-time role building Claude automations fo
 - [Workflow Log](https://cosmik.work/workflow-log): the five measures he uses to judge a workflow, and a build log
 - [What people have written](https://cosmik.work/said): dated feedback from managers, clients and colleagues
 - [Contact](https://cosmik.work/#contact): book a 30 or 45 minute call, or email
-- [CV](https://cosmik.work/assets/docs/soumik-chatterjee-cv.pdf): one-page PDF
+- [CV](https://cosmik.work/assets/docs/soumik-chatterjee-cv.pdf): two-page PDF
 
 ## Contact
 
