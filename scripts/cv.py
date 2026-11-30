@@ -139,6 +139,7 @@ role('Recruitment and Operations Manager', 'Mar 2020 to Apr 2023',
     'Matched instructors to each client\'s needs across five countries, holding <b>90%+ client retention for 3 years</b>, including saving a '
     'dissatisfied US customer\'s year-long subscription with a bilingual English-Spanish instructor.',
     'Used SQL and LeadSquared CRM heavily for 3 years, and worked with the teams building and maintaining the student LMS.',
+    'Also taught school students coding online as a part-time instructor from Apr 2020 to Mar 2021.',
 ])
 
 role('Senior Software Engineering Analyst', 'Apr 2015 to Mar 2019',
@@ -147,6 +148,7 @@ role('Senior Software Engineering Analyst', 'Apr 2015 to Mar 2019',
     'defects by 15%</b>.',
     'Built web applications and REST APIs in Python (Django, Flask) and SQL for UCI Hospital, handling sensitive healthcare data.',
     'Built Sankey chart analytics in Python and R for UCI Hospital as sole developer, earning a client testimonial.',
+    'Contributed to internal Machine Learning and Data Science initiatives, building predictive models.',
     'Bridged US, UAE and European clients with engineering teams, onboarding clients directly in the final 1.5 years.',
     'Ran internal Python training and taught cohorts of senior leaders on a self-designed curriculum.',
 ], keep_all=True)
@@ -207,7 +209,7 @@ section('EDUCATION AND CERTIFICATIONS')
 bullets([
     '<b>PG Certificate, Data Science and Engineering</b>, Great Lakes Institute, Apr 2019 to Mar 2020',
     '<b>B.Tech, Computer Science</b>, CIEM (WBUT), 2014',
-    '<b>Claude Certified Architect, Foundations (CCAR-F)</b>, in preparation, documented in the Claude Architect Log on LinkedIn',
+    '<b>Claude Certified Architect, Foundations (CCAR-F)</b>, in preparation, public Claude Architect Log on LinkedIn',
     '<b>OpenAI Foundations certifications</b>, in preparation',
 ])
 
