@@ -199,8 +199,8 @@ function renderPersonLd() {
         name: 'Soumik Chatterjee',
         url: `${SITE}/`,
         image: `${SITE}/img/soumik-portrait.jpg`,
-        jobTitle: 'AI Specialist',
-        description: 'AI Specialist working remotely from Kolkata. Claude automations that take business teams from 0 to 1 and beyond. At God Crew since Feb 2026. Ex-Accenture, CampK12, Teach For India.',
+        jobTitle: 'AI Engineer',
+        description: 'AI Engineer and Gen AI trainer working remotely from Kolkata. Builds AI automation, agents and GTM systems across Claude, OpenAI, Gemini and GitHub Copilot. At God Crew since Feb 2026. Ex-Accenture, CampK12, Teach For India.',
         worksFor: { '@type': 'Organization', name: 'God Crew' },
         email: ['mailto:soumik@cosmik.work', 'mailto:soumik2808@gmail.com'],
         address: {
@@ -211,7 +211,7 @@ function renderPersonLd() {
         },
         homeLocation: { '@type': 'Place', name: 'Kolkata, West Bengal, India' },
         alumniOf: ['Accenture', 'CampK12', 'Teach For India'].map((name) => ({ '@type': 'Organization', name })),
-        knowsAbout: ['Claude', 'Claude Code', 'Claude API', 'Model Context Protocol', 'AI agents', 'AI workflow automation'],
+        knowsAbout: ['Generative AI', 'AI agents', 'AI workflow automation', 'GTM systems', 'Retrieval augmented generation', 'Model Context Protocol', 'Claude', 'OpenAI', 'Gemini', 'GitHub Copilot', 'Python', 'Corporate training in Generative AI'],
         sameAs: [
           'https://www.linkedin.com/in/soumikaispecialist/',
           'https://github.com/pymikofficial',
