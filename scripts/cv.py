@@ -19,7 +19,7 @@ W = A4[0] - LM - RM
 doc = SimpleDocTemplate(OUT, pagesize=A4, leftMargin=LM, rightMargin=RM, topMargin=30, bottomMargin=28,
                         title='Soumik Chatterjee CV', author='Soumik Chatterjee')
 
-HL1 = 'AI Engineer, Automation and GTM Systems | Forward Deployed Builder | Gen AI Corporate Trainer'
+HL1 = 'AI RevOps and GTM Engineer | AI Automation and Agents | Founder, CosmikWork | Gen AI Trainer'
 HL2 = 'Claude, OpenAI, Gemini and GitHub Copilot | 10+ years across software, operations and teaching'
 hl_size = min(11.0, (W - 13) / max(stringWidth(HL1, 'Helvetica-Bold', 1), stringWidth(HL2, 'Helvetica-Bold', 1)))
 
@@ -87,15 +87,16 @@ def bullets(items):
 # ---------- header ----------
 S.append(Paragraph('SOUMIK CHATTERJEE', name))
 S.append(Paragraph(HL1 + '<br/>' + HL2, headline))
-S.append(Paragraph('Kolkata, India (remote or on site in Kolkata) | soumik2808@gmail.com | +91 84202 70119<br/>%s | %s | %s' % (
+S.append(Paragraph('Kolkata, India | soumik2808@gmail.com | +91 84202 70119<br/>%s | %s | %s' % (
     L('https://cosmik.work'), L('https://www.linkedin.com/in/soumikaispecialist'), L('https://github.com/pymikofficial')), contact))
 
 # ---------- summary ----------
 section('SUMMARY')
 S.append(Paragraph(
-    'AI engineer and Gen AI trainer with 10+ years across software engineering at Accenture, client operations, recruiting and teaching. '
-    'Builds Generative AI automation, agents and GTM systems with founders, then trains the people who run them. '
-    'Went deep on Claude first and now works across OpenAI, Gemini, GitHub Copilot and Google Cloud, choosing the model by the outcome. '
+    'AI RevOps and GTM engineer with 10+ years across software engineering at Accenture, client operations, recruiting and teaching. '
+    'Owns tools, automation and RevOps at Floatbot, and through CosmikWork, his AI automation practice since Feb 2026, builds '
+    'Generative AI automation, agents and GTM systems for founders, then trains the people who run them. '
+    'Works across Claude, OpenAI, Gemini, GitHub Copilot and Google Cloud, choosing the model by the outcome. '
     'Recent results include a <b>9-system growth engine</b> tracking a <b>$1.47M CAD pipeline</b> and saving the founder <b>20 to 30 hours a month</b>, '
     '<b>TriageOps</b> with <b>896 automated tests</b>, <b>14 live tools</b>, <b>90%+ client retention</b> for 3 years at CampK12 while recruiting, '
     'onboarding and training a <b>400+ instructor workforce</b>, and <b>1,200+ students</b> mentored across schools, colleges and professional programmes.', body))
@@ -103,17 +104,29 @@ S.append(Paragraph(
 # ---------- experience ----------
 section('EXPERIENCE')
 
-role('AI Specialist, Growth Systems and Automation', 'Feb 2026 to present',
-     'God Crew (Toronto, 24/7 biohazard and trauma scene cleanup company) | Remote from Kolkata | Full time', [
-    'Built the growth engine from scratch with Apollo.io, n8n and Claude Code. <b>9 pipeline systems</b> find and enrich prospects and <b>feed one live '
-    'sales dashboard</b> tracking <b>2,314 prospects across 924 companies and $1,471,100 CAD</b>, saving the founder <b>20 to 30 hours a month</b> '
-    'of manual number-checking, built within 90 days. '
-    'Dashboard proof at %s' % L('https://bit.ly/GodCrew_pipelines_Soumik'),
-    'Pipelines book <b>60+ qualified calls a month</b>, alongside <b>MRR up roughly 30%</b>.',
-    'Recommended an in-house CRM in place of a HubSpot renewal, which became the base for the 9 pipelines and the dashboard.',
-    'Proposed an ElevenLabs and Vapi voice AI setup in place of a <b>60 to 80 person</b> sales hiring plan.',
-    'Onboarded the top 12 of <b>100+ influencer leads</b> as affiliates and ran a direct mail campaign to <b>1,579 GTA households</b>.',
-    'Wrote <b>9 SOPs</b> so every workflow runs without depending on one person, and built the landing pages with Claude Code, Next.js and Supabase.',
+role('RevOps Engineer', 'Dec 2026 to present',
+     'Floatbot (US conversational AI for insurance, lending and healthcare) | Remote | Full time, US shift', [
+    'Single point of contact for <b>tools and automation across the company</b> and HubSpot admin, owning the enrichment and intent '
+    'tooling decisions for the GTM team.',
+    'Leads <b>campaign coordination between the marketing and BDR teams</b>, and delivered fixes on bounces, verification, pacing and '
+    'contact tiering on <b>day one</b>.',
+])
+
+role('Founder, AI Automation and GTM Systems', 'Feb 2026 to present',
+     'CosmikWork (Udyam-registered AI automation practice) | Kolkata and remote | Client engagements below', [
+    '<b>God Crew</b> (Toronto, 24/7 biohazard and trauma scene cleanup), AI Specialist, Growth Systems and Automation, Feb to Nov 2026. '
+    'Built the growth engine from scratch with Apollo.io, n8n and Claude Code. <b>9 pipeline systems</b> feed one live sales dashboard tracking '
+    '<b>2,314 prospects across 924 companies and $1,471,100 CAD</b>, saving the founder <b>20 to 30 hours a month</b>, built within 90 days. '
+    'Pipelines booked <b>60+ qualified calls a month</b>, alongside <b>MRR up roughly 30%%</b>. Dashboard proof at %s' % L('https://bit.ly/GodCrew_pipelines_Soumik'),
+    'At God Crew, also recommended an in-house CRM in place of a HubSpot renewal, proposed an ElevenLabs and Vapi voice AI setup in place of a '
+    '<b>60 to 80 person</b> sales hiring plan, onboarded the top 12 of <b>100+ influencer leads</b> as affiliates, ran a direct mail campaign to '
+    '<b>1,579 GTA households</b> and wrote <b>9 SOPs</b>.',
+    '<b>Navgurukul Foundation</b>, Placement Outreach Manager, Mar to Apr 2026, a 45-day placement drive. Contacted <b>2,093 companies</b>, '
+    'signed <b>31 hiring partners against a target of 25 (124%)</b>, led 3 interns and drove a <b>73.9% JD approval rate</b>.',
+    '<b>Vokido (UK)</b>, Growth Consultant, Founders\' Office, Sep 2026. Designed the pan-India partner centre model '
+    '(<b>30% recurring commission</b>) and a <b>1,000-centre</b> outreach plan.',
+    '<b>Simplilearn</b>, Teaching Assistant, Oxford Programmes in AI, part time from Sep 2026, leading the Oxford AI and Business Analytics cohort. '
+    '<b>Masters\' Union</b>, Guest Trainer, 8 Oct 2026, paid live webinar "From Chatbots to AI Operators", built live with Make.com and Claude Code.',
 ])
 
 role('Fellow Leader, Maths and Computer (Grades 5 to 12)', 'Apr 2024 to Mar 2026',
@@ -168,24 +181,11 @@ bullets([
 # ---------- training ----------
 section('TRAINING AND TEACHING')
 bullets([
-    '<b>Simplilearn</b>, Teaching Assistant, Oxford Programmes in AI, part time from Sep 2026 on a one-year agreement, online, '
-    'for working professionals.',
-    '<b>Masters\' Union</b>, Guest Trainer, 8 Oct 2026. Delivered the paid live webinar "From Chatbots to AI Operators", building a '
-    'Make.com automation and a full Claude Code app live from scratch.',
     '<b>Scale</b> 80 students taught daily and 500+ tracked at Teach For India, a 400+ instructor workforce trained at CampK12, '
     '<b>500+ college students</b> mentored since 2016, <b>1,200+ students</b> in all.',
     '<b>Audiences</b> school students, college students and graduates, new instructors, working professionals and senior leaders.',
     '<b>Formats and topics</b> in person, live online and cohort-based, with live build sessions. Python, Computer Science, '
     'AI and ML fundamentals, and AI automation with Make.com and Claude Code.',
-])
-
-# ---------- fixed term ----------
-section('FIXED-TERM ENGAGEMENTS, 2026')
-bullets([
-    '<b>Navgurukul Foundation</b>, Placement Outreach Manager, Mar to Apr 2026, a 45-day fixed-term placement drive. Contacted '
-    '<b>2,093 companies</b>, signed <b>31 hiring partners against a target of 25 (124%)</b>, led 3 interns and drove a <b>73.9% JD approval rate</b>.',
-    '<b>Vokido (UK)</b>, Growth Consultant, Founders\' Office, Sep 2026, a one-month fixed-term agreement. Designed the pan-India partner '
-    'centre model (<b>30% recurring commission</b>) and a <b>1,000-centre</b> outreach plan.',
 ])
 
 # ---------- skills ----------
@@ -199,7 +199,7 @@ for line in [
     'neural networks, NLP and transformers, from the Great Lakes PG and project work',
     '<b>Shipped with</b> Python, SQL, Django, Flask, R, React, Next.js, Supabase, Claude API, Claude Code, MCP, n8n, Make.com, Apollo.io, '
     'WhatsApp API, Notion, GitHub Actions, LeadSquared, Netlify, Vercel',
-    '<b>Also worked with</b> ChatGPT, Gemini, GitHub Copilot, Google Cloud, pandas, FastAPI, Docker, Clay, HubSpot, GoHighLevel, '
+    '<b>Also worked with</b> ChatGPT, Gemini, GitHub Copilot, Google Cloud, pandas, FastAPI, Docker, Clay, HubSpot (admin), GoHighLevel, '
     'Google Workspace, Slack',
 ]:
     S.append(Paragraph(line, skill))
@@ -209,8 +209,7 @@ section('EDUCATION AND CERTIFICATIONS')
 bullets([
     '<b>PG Certificate, Data Science and Engineering</b>, Great Lakes Institute, Apr 2019 to Mar 2020',
     '<b>B.Tech, Computer Science</b>, CIEM (WBUT), 2014',
-    '<b>Claude Certified Architect, Foundations (CCAR-F)</b>, in preparation, public Claude Architect Log on LinkedIn',
-    '<b>OpenAI Foundations certifications</b>, in preparation',
+    '<b>Claude Certified Architect, Foundations (CCAR-F)</b> and <b>OpenAI Foundations</b> certifications, in preparation',
 ])
 
 doc.build(S)

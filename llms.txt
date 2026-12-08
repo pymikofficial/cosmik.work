@@ -1,15 +1,15 @@
 # Soumik Chatterjee
 
-> AI Engineer and Gen AI trainer working remotely from Kolkata. Builds AI automation, agents and GTM systems across Claude, OpenAI, Gemini and GitHub Copilot. Built TriageOps, an AI service desk, with Claude Code.
+> AI RevOps and GTM Engineer at Floatbot and founder of CosmikWork, an AI automation practice in Kolkata. Builds AI automation, agents and GTM systems across Claude, OpenAI, Gemini and GitHub Copilot. Built TriageOps, an AI service desk, with Claude Code.
 
-AI Specialist, Growth Systems and Automation at God Crew (Toronto), full time, Feb 2026 to present. Short fixed-term and part-time engagements in 2026 with Navgurukul Foundation, Vokido (UK), Simplilearn and Masters' Union. Ex-Accenture, CampK12, Teach For India.
+RevOps Engineer at Floatbot, full time and remote, since Dec 2026, owning tools, automation and RevOps. Founder of CosmikWork since Feb 2026, with client work for God Crew (Toronto, Feb to Nov 2026), Navgurukul Foundation, Vokido (UK), Simplilearn and Masters' Union. Ex-Accenture, CampK12, Teach For India.
 
-Soumik Chatterjee is looking for a full-time AI engineering role building automation, agents and GTM systems for business teams, working remotely from Kolkata, India. He also takes on Gen AI corporate training in Kolkata or online.
+CosmikWork takes on fixed-scope AI automation, agents and GTM systems projects for founders and business teams, and Gen AI training in Kolkata or online.
 
 ## Results
 
 - TriageOps, an AI service desk for IT managed service providers, built solo with Claude Code and live in under an hour on 4 Nov 2026. Claude reads each ticket in under six seconds, fixed rules keep ransomware at the top, and 896 automated tests run on every push. Live demo at https://triageops.vercel.app.
-- 9 prospecting pipelines built within 90 days at God Crew, Toronto (Feb 2026 to present), feeding one dashboard that tracks 2,314 prospects across 924 companies and $1.47M CAD of pipeline. The founder estimates 20 to 30 hours a month saved.
+- 9 prospecting pipelines built within 90 days for CosmikWork client God Crew, Toronto (Feb to Nov 2026), feeding one dashboard that tracks 2,314 prospects across 924 companies and $1.47M CAD of pipeline. The founder estimates 20 to 30 hours a month saved.
 - Recruitment and Operations Manager at CampK12 (2020 to 2023), with a 400+ instructor workforce matched to client accounts in India, the US, UK, UAE and Australia. Manual outreach down 30%, client retention above 90%.
 - Python automation frameworks for Bank of America and UCI Hospital at Accenture (Apr 2015 to Mar 2019). Post-deployment defects down 15%.
 - 31 hiring partners signed against a target of 25 at Navgurukul Foundation (Mar to Apr 2026), 2,093 companies contacted.
@@ -19,7 +19,7 @@ Soumik Chatterjee is looking for a full-time AI engineering role building automa
 
 ## Pages
 
-- [Home](https://cosmik.work/): one page with TriageOps and his work at God Crew, CampK12 and Accenture, the Build in public section (Project 01 is the Claude Architect Log, 7 Nov to 14 Dec 2026, four Claude builds and 30 posts while preparing for the Claude Certified Architect, Foundations exam), the 14 tools grouped by the work they replace, a short About, two quotes and contact details
+- [Home](https://cosmik.work/): one page with TriageOps and his work at God Crew, CampK12 and Accenture, the Build in public section (Project 01 is the Claude Architect Log, started 7 Nov 2026, four Claude builds and 30 posts while preparing for the Claude Certified Architect, Foundations exam), the 14 tools grouped by the work they replace, a short About, two quotes and contact details
 - [About](https://cosmik.work/about): where he has worked, with dates
 - [Shipped](https://cosmik.work/shipped): the 14 live tools
 - [God Crew case study](https://cosmik.work/god-crew): nine prospecting pipelines and one live sales dashboard at God Crew, Toronto, with the numbers

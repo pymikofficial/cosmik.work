@@ -69,7 +69,7 @@ validate(LIBRARY, ['name', 'tag', 'desc', 'link', 'date'], 'data/library.json');
 const ERAS = [
   { name: 'Recruitment and operations', when: 'CampK12, 2020 to 2023' },
   { name: 'Classrooms', when: 'Teach For India, 2024 to 2026' },
-  { name: 'Growth systems', when: 'God Crew, since Feb 2026' },
+  { name: 'Growth systems', when: 'CosmikWork clients, since Feb 2026' },
   { name: 'Chrome extensions', when: 'For his own video calls, 2026' },
   { name: 'Process and SOPs', when: 'Every role' },
 ];
@@ -199,9 +199,9 @@ function renderPersonLd() {
         name: 'Soumik Chatterjee',
         url: `${SITE}/`,
         image: `${SITE}/img/soumik-portrait.jpg`,
-        jobTitle: 'AI Engineer',
-        description: 'AI Engineer and Gen AI trainer working remotely from Kolkata. Builds AI automation, agents and GTM systems across Claude, OpenAI, Gemini and GitHub Copilot. At God Crew since Feb 2026. Ex-Accenture, CampK12, Teach For India.',
-        worksFor: { '@type': 'Organization', name: 'God Crew' },
+        jobTitle: 'AI RevOps and GTM Engineer',
+        description: 'AI RevOps and GTM Engineer at Floatbot and founder of CosmikWork, an AI automation practice in Kolkata. Builds AI automation, agents and GTM systems across Claude, OpenAI, Gemini and GitHub Copilot. Ex-Accenture, CampK12, Teach For India.',
+        worksFor: [{ '@type': 'Organization', name: 'Floatbot', url: 'https://floatbot.ai' }, { '@type': 'Organization', name: 'CosmikWork', url: 'https://cosmik.work' }],
         email: ['mailto:soumik@cosmik.work', 'mailto:soumik2808@gmail.com'],
         address: {
           '@type': 'PostalAddress',
