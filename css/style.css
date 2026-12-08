@@ -1704,3 +1704,6 @@ html { scroll-padding-top: var(--nav-h); }
 .client-logos-tight { margin: 14px 0 18px; }
 .client-logos-tight .client-logos-list img { height: 20px; }
 @media (max-width: 600px) { .client-logos-list { gap: 14px 24px; } .client-logos-list img { height: 20px; } }
+.client-logos .client-logos-list > li { border: 0; padding: 0; margin: 0; display: block; grid-template-columns: none; }
+.client-logos .client-logos-list > li::before { content: none; }
+.client-logos p.client-logos-label { font-size: 0.78rem; margin: 0 0 12px; }
