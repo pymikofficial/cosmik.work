@@ -19,7 +19,7 @@ W = A4[0] - LM - RM
 doc = SimpleDocTemplate(OUT, pagesize=A4, leftMargin=LM, rightMargin=RM, topMargin=30, bottomMargin=28,
                         title='Soumik Chatterjee CV', author='Soumik Chatterjee')
 
-HL1 = 'AI RevOps and GTM Engineer | AI Automation and Agents | Founder, CosmikWork | Gen AI Trainer'
+HL1 = 'AI RevOps and GTM Engineer | Founder, CosmikWork | Gen AI Corporate Trainer and Founder, 99python.ai'
 HL2 = 'Claude, OpenAI, Gemini and GitHub Copilot | 10+ years across software, operations and teaching'
 hl_size = min(11.0, (W - 13) / max(stringWidth(HL1, 'Helvetica-Bold', 1), stringWidth(HL2, 'Helvetica-Bold', 1)))
 
@@ -95,8 +95,8 @@ section('SUMMARY')
 S.append(Paragraph(
     'AI RevOps and GTM engineer with 10+ years across software engineering at Accenture, client operations, recruiting and teaching. '
     'Owns tools, automation and RevOps at Floatbot, and through CosmikWork, his AI automation practice since Feb 2026, builds '
-    'Generative AI automation, agents and GTM systems for founders, then trains the people who run them. '
-    'Works across Claude, OpenAI, Gemini, GitHub Copilot and Google Cloud, choosing the model by the outcome. '
+    'Generative AI automation, agents and GTM systems for founders. Trains teams in Gen AI on the Oxford Programmes in AI with '
+    'Simplilearn and through his own learning platform 99python.ai. '
     'Recent results include a <b>9-system growth engine</b> tracking a <b>$1.47M CAD pipeline</b> and saving the founder <b>20 to 30 hours a month</b>, '
     '<b>TriageOps</b> with <b>896 automated tests</b>, <b>14 live tools</b>, <b>90%+ client retention</b> for 3 years at CampK12 while recruiting, '
     'onboarding and training a <b>400+ instructor workforce</b>, and <b>1,200+ students</b> mentored across schools, colleges and professional programmes.', body))
@@ -125,8 +125,15 @@ role('Founder, AI Automation and GTM Systems', 'Feb 2026 to present',
     'signed <b>31 hiring partners against a target of 25 (124%)</b>, led 3 interns and drove a <b>73.9% JD approval rate</b>.',
     '<b>Vokido (UK)</b>, Growth Consultant, Founders\' Office. Designed the pan-India partner centre model '
     '(<b>30% recurring commission</b>) and a <b>1,000-centre</b> outreach plan.',
-    '<b>Simplilearn</b>, Teaching Assistant, Oxford Programmes in AI, part time, leading the Oxford AI and Business Analytics cohort. '
-    '<b>Masters\' Union</b>, Guest Trainer, paid live webinar "From Chatbots to AI Operators", built live with Make.com and Claude Code.',
+])
+
+role('Gen AI Corporate Trainer', 'Sep 2026 to present',
+     'Independent | In person in Kolkata and live online | Claude, OpenAI, Gemini and GitHub Copilot', [
+    '<b>Simplilearn</b>, Teaching Assistant, Oxford Programmes in AI. Leads the Oxford AI and Business Analytics cohort for working '
+    'professionals, from induction to project evaluation.',
+    '<b>Masters\' Union</b>, Guest Trainer. Paid live webinar "From Chatbots to AI Operators", built live with Make.com and Claude Code.',
+    '<b>99python.ai</b>, Founder. His own platform taking learners from zero to expert in Python and AI, through to Claude and OpenAI '
+    'certification prep, with recaps in English, Bengali and Hindi, at <b>Rs 99 a month</b>. %s' % L('https://www.99python.ai'),
 ])
 
 role('Fellow Leader, Maths and Computer (Grades 5 to 12)', 'Apr 2024 to Mar 2026',
@@ -140,7 +147,7 @@ role('Fellow Leader, Maths and Computer (Grades 5 to 12)', 'Apr 2024 to Mar 2026
 
 role('Freelance Graduate Trainer and Recruiter, Computer Science and AI', 'Apr 2023 to Apr 2024',
      'Freelance | Kolkata and remote', [
-    'Trained graduates and college students in Computer Science and AI/ML for placement readiness, online and in person.',
+    'Trained graduates and college students in Computer Science and AI/ML for placement readiness.',
     'Placed candidates from this pool with clients in Australia, the US, the UK and the UAE.',
 ])
 
@@ -149,8 +156,8 @@ role('Recruitment and Operations Manager', 'Mar 2020 to Apr 2023',
     'Recruited, onboarded and trained a <b>400+ instructor workforce</b>, 99% of them college students, standardising the recruit, onboard '
     'and match process.',
     'Automated repeat instructor outreach over the WhatsApp API, <b>cutting manual outreach effort by 30%</b>.',
-    'Matched instructors to each client\'s needs across five countries, holding <b>90%+ client retention for 3 years</b>, including saving a '
-    'dissatisfied US customer\'s year-long subscription with a bilingual English-Spanish instructor.',
+    'Matched instructors to clients across five countries, holding <b>90%+ client retention for 3 years</b>, including saving a US '
+    'customer\'s year-long subscription with a bilingual instructor.',
     'Used SQL and LeadSquared CRM heavily for 3 years, and worked with the teams building and maintaining the student LMS.',
     'Also taught school students coding online as a part-time instructor from Apr 2020 to Mar 2021.',
 ])
@@ -183,9 +190,6 @@ section('TRAINING AND TEACHING')
 bullets([
     '<b>Scale</b> 80 students taught daily and 500+ tracked at Teach For India, a 400+ instructor workforce trained at CampK12, '
     '<b>500+ college students</b> mentored since 2016, <b>1,200+ students</b> in all.',
-    '<b>Audiences</b> school students, college students and graduates, new instructors, working professionals and senior leaders.',
-    '<b>Formats and topics</b> in person, live online and cohort-based, with live build sessions. Python, Computer Science, '
-    'AI and ML fundamentals, and AI automation with Make.com and Claude Code.',
 ])
 
 # ---------- skills ----------
