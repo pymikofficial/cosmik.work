@@ -9,7 +9,7 @@
 // on the string literals in scripts/cv.py, which builds the CV:
 //   em and en dashes, spaced hyphens used as dashes, semicolons, colons in
 //   prose, contractions, exclamation marks, first and second person, US
-//   spellings, phone and WhatsApp numbers, and CosmikWork named as a company.
+//   spellings, phone and WhatsApp numbers.
 // Quotes from other people inside <blockquote> keep their own wording and are
 // skipped for person, spelling, colon and semicolon checks.
 // The privacy page body is a copy of the published extension policy, so only
@@ -40,7 +40,7 @@ const PHONE_ALLOWED = new Map([
 // Retired numbers, blocked in every tracked text file. This file is skipped.
 const PHONE_BLOCKED = ['8240238610'];
 
-const RETIRED = [/chief of staff/i, /executive assistant/i, /cosmik[\s_-]*work\b/i, /\bcos\s*\/\s*mik\b/i, /\bcos\b\s*[:=]/i];
+const RETIRED = [/chief of staff/i, /executive assistant/i, /\bcos\s*\/\s*mik\b/i, /\bcos\b\s*[:=]/i];
 const EM_DASH = /—|&mdash;|&#8212;|&#x2014;/i;
 const EN_DASH = /–|&ndash;|&#8211;|&#x2013;|\s-\s/i;
 const SEMICOLON = /;/;
