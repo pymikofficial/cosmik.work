@@ -114,19 +114,19 @@ role('RevOps Engineer', 'Dec 2026 to present',
 
 role('Founder, AI Automation and GTM Systems', 'Feb 2026 to present',
      'CosmikWork (Udyam-registered AI automation practice) | Kolkata and remote | Client engagements below', [
-    '<b>God Crew</b> (Toronto, 24/7 biohazard and trauma scene cleanup), AI Specialist, Growth Systems and Automation, Feb to Nov 2026. '
+    '<b>God Crew</b> (Toronto, 24/7 biohazard and trauma scene cleanup), AI Specialist, Growth Systems and Automation. '
     'Built the growth engine from scratch with Apollo.io, n8n and Claude Code. <b>9 pipeline systems</b> feed one live sales dashboard tracking '
     '<b>2,314 prospects across 924 companies and $1,471,100 CAD</b>, saving the founder <b>20 to 30 hours a month</b>, built within 90 days. '
     'Pipelines booked <b>60+ qualified calls a month</b>, alongside <b>MRR up roughly 30%%</b>. Dashboard proof at %s' % L('https://bit.ly/GodCrew_pipelines_Soumik'),
     'At God Crew, also recommended an in-house CRM in place of a HubSpot renewal, proposed an ElevenLabs and Vapi voice AI setup in place of a '
     '<b>60 to 80 person</b> sales hiring plan, onboarded the top 12 of <b>100+ influencer leads</b> as affiliates, ran a direct mail campaign to '
     '<b>1,579 GTA households</b> and wrote <b>9 SOPs</b>.',
-    '<b>Navgurukul Foundation</b>, Placement Outreach Manager, Mar to Apr 2026, a 45-day placement drive. Contacted <b>2,093 companies</b>, '
+    '<b>Navgurukul Foundation</b>, Placement Outreach Manager, placement drive. Contacted <b>2,093 companies</b>, '
     'signed <b>31 hiring partners against a target of 25 (124%)</b>, led 3 interns and drove a <b>73.9% JD approval rate</b>.',
-    '<b>Vokido (UK)</b>, Growth Consultant, Founders\' Office, Sep 2026. Designed the pan-India partner centre model '
+    '<b>Vokido (UK)</b>, Growth Consultant, Founders\' Office. Designed the pan-India partner centre model '
     '(<b>30% recurring commission</b>) and a <b>1,000-centre</b> outreach plan.',
-    '<b>Simplilearn</b>, Teaching Assistant, Oxford Programmes in AI, part time from Sep 2026, leading the Oxford AI and Business Analytics cohort. '
-    '<b>Masters\' Union</b>, Guest Trainer, 8 Oct 2026, paid live webinar "From Chatbots to AI Operators", built live with Make.com and Claude Code.',
+    '<b>Simplilearn</b>, Teaching Assistant, Oxford Programmes in AI, part time, leading the Oxford AI and Business Analytics cohort. '
+    '<b>Masters\' Union</b>, Guest Trainer, paid live webinar "From Chatbots to AI Operators", built live with Make.com and Claude Code.',
 ])
 
 role('Fellow Leader, Maths and Computer (Grades 5 to 12)', 'Apr 2024 to Mar 2026',
