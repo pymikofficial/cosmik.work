@@ -106,10 +106,12 @@ section('EXPERIENCE')
 
 role('RevOps Engineer', 'Dec 2026 to present',
      'Floatbot (US conversational AI for insurance, lending and healthcare) | Remote | Full time, US shift', [
-    'Single point of contact for <b>tools and automation across the company</b> and HubSpot admin, owning the enrichment and intent '
-    'tooling decisions for the GTM team.',
-    'Leads <b>campaign coordination between the marketing and BDR teams</b>, and delivered fixes on bounces, verification, pacing and '
-    'contact tiering on <b>day one</b>.',
+    'Owns <b>tools, automation and AI workflows</b> across the sales, marketing and BDR teams, helping Floatbot scale outreach without '
+    'adding headcount, and is HubSpot admin for a <b>21-person GTM team</b>.',
+    'In week one, tiered a <b>6,468-contact campaign</b> into send, verify, hold and remove, and fixed the verification and pacing gaps '
+    'behind its bounces, so the first <b>179 emails went out with 0 bounces</b>.',
+    'Built a <b>120 A-grade account</b> tracker (67 untouched since September, 34 with no owner), a Clay pilot with '
+    '<b>84% validated emails</b> and a Claude flow for <b>200 LinkedIn invites a week</b>.',
 ])
 
 role('Founder, AI Automation and GTM Systems', 'Feb 2026 to present',
@@ -129,11 +131,11 @@ role('Founder, AI Automation and GTM Systems', 'Feb 2026 to present',
 
 role('Gen AI Corporate Trainer', 'Sep 2026 to present',
      'Independent | In person in Kolkata and live online | Claude, OpenAI, Gemini and GitHub Copilot', [
-    '<b>Simplilearn</b>, Teaching Assistant, Oxford Programmes in AI. Leads the Oxford AI and Business Analytics cohort for working '
-    'professionals, from induction to project evaluation.',
-    '<b>Masters\' Union</b>, Guest Trainer. Paid live webinar "From Chatbots to AI Operators", built live with Make.com and Claude Code.',
+    '<b>Simplilearn</b>, Teaching Assistant, Oxford Programmes in AI. Leads <b>2 Oxford Saïd Business School cohorts</b> through '
+    '<b>12 weekly live sessions</b>, forum support and project evaluation within <b>72 hours</b>.',
+    '<b>Masters\' Union</b>, Guest Trainer. Paid <b>100-minute</b> live webinar, built live with Make.com and Claude Code.',
     '<b>99python.ai</b>, Founder. His own platform taking learners from zero to expert in Python and AI, through to Claude and OpenAI '
-    'certification prep, with recaps in English, Bengali and Hindi, at <b>Rs 99 a month</b>. %s' % L('https://www.99python.ai'),
+    'certification prep, <b>99 lessons per course</b> with recaps in English, Bengali and Hindi, at <b>Rs 99 a month</b>. %s' % L('https://www.99python.ai'),
 ])
 
 role('Fellow Leader, Maths and Computer (Grades 5 to 12)', 'Apr 2024 to Mar 2026',
