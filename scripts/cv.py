@@ -130,7 +130,7 @@ role('Founder, AI Automation and GTM Systems', 'Feb 2026 to present',
 ])
 
 role('Gen AI Corporate Trainer', 'Sep 2026 to present',
-     'Independent | In person in Kolkata and live online | Claude, OpenAI, Gemini and GitHub Copilot', [
+     'Independent | In English, Bengali and Hindi, in person and online | Claude, OpenAI, Gemini and GitHub Copilot', [
     '<b>Simplilearn</b>, Teaching Assistant, Oxford Programmes in AI. Leads <b>2 Oxford Saïd Business School cohorts</b> through '
     '<b>12 weekly live sessions</b>, forum support and project evaluation within <b>72 hours</b>.',
     '<b>Masters\' Union</b>, Guest Trainer. Paid <b>100-minute</b> live webinar, built live with Make.com and Claude Code.',
@@ -200,7 +200,7 @@ for line in [
     '<b>AI engineering</b> Generative AI, agentic AI and workflow design, prompt engineering, RAG, evals, MCP tool integration, '
     'model comparison across Claude, OpenAI and Gemini, context management, automated testing',
     '<b>GTM and business systems</b> outbound prospecting, lead enrichment, CRM pipelines, KPI dashboards, process mapping, SOPs',
-    '<b>Training</b> curriculum design, live build sessions, learner assessment and tracking, team handover and training',
+    '<b>Training</b> delivered in English and Bengali (native) and Hindi (fluent), curriculum design, live build sessions, learner assessment and tracking, team handover and training',
     '<b>Data science and ML</b> statistics and hypothesis testing, regression, tree models and boosting, clustering, time series, '
     'neural networks, NLP and transformers, from the Great Lakes PG and project work',
     '<b>Shipped with</b> Python, SQL, Django, Flask, R, React, Next.js, Supabase, Claude API, Claude Code, MCP, n8n, Make.com, Apollo.io, '
