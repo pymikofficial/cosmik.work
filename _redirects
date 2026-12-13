@@ -9,6 +9,10 @@
 /.gitattributes   /404.html  404!
 /.gitignore       /404.html  404!
 
+# One host. www goes to the bare domain, so search engines see one site.
+https://www.cosmik.work/*  https://cosmik.work/:splat  301!
+http://www.cosmik.work/*   https://cosmik.work/:splat  301!
+
 # One URL per page. The .html copies go to the extensionless canonical URL.
 # privacy-virtual-background.html stays as it is, the Chrome Web Store links to it.
 /index.html         /              301!
