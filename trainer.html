@@ -217,7 +217,7 @@
   }
 
   /* ===== Programs ===== */
-  .programs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; margin-top: 44px; }
+  .programmes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 44px; }
   .program { border-top: 3px solid var(--accent); padding-top: 24px; }
   .program-tag { font-size: 14px; color: var(--text-2); margin-bottom: 8px; }
   .program h3 { font-size: clamp(1.45rem, 2.3vw, 1.85rem); line-height: 1.18; margin-bottom: 12px; }
@@ -225,7 +225,22 @@
   .ticks { list-style: none; }
   .ticks li { position: relative; padding: 11px 0 11px 22px; border-top: 1px solid var(--line); line-height: 1.5; }
   .ticks li::before { content: ""; position: absolute; left: 0; top: 21px; width: 10px; height: 2px; background: var(--accent); }
-  @media (max-width: 860px) { .programs { grid-template-columns: 1fr; gap: 40px; } }
+  @media (max-width: 1080px) { .programmes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) { .programmes { grid-template-columns: 1fr; gap: 40px; } }
+  .program { display: flex; flex-direction: column; }
+  .program .text-link { margin-top: 18px; }
+  .text-link { color: var(--accent-bright); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; font-size: 15.5px; align-self: flex-start; }
+  .text-link:hover { color: var(--text); }
+  .section-more { margin-top: 26px; }
+  .case-when { font-size: 13.5px; color: var(--text-2); margin-bottom: 4px; }
+  .stats + .case { margin-top: 36px; }
+  .quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; margin-top: 36px; }
+  .quote { border-left: 3px solid var(--accent); padding: 4px 0 4px 18px; margin: 0; }
+  .quote p { font-family: 'Fraunces', Georgia, serif; font-size: 1.12rem; line-height: 1.5; color: var(--text); }
+  .quote cite { display: block; font-style: normal; font-size: 13.5px; color: var(--text-2); margin-top: 12px; }
+  @media (max-width: 900px) { .quotes { grid-template-columns: 1fr; gap: 28px; } }
+  .tools-label { margin-top: 36px; }
+  .creds { color: var(--text-2); font-size: 15.5px; line-height: 1.6; max-width: 68ch; margin-top: 26px; }
 
   /* ===== Formats ===== */
   .formats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 44px; }
@@ -294,7 +309,8 @@
   <div class="nav-links">
     <a href="#programmes">Programmes</a>
     <a href="#formats">Formats</a>
-    <a href="#proof">Track record</a>
+    <a href="#record">Teaching record</a>
+    <a href="#said">Testimonials</a>
     <a href="#contact">Contact</a>
   </div>
   <div class="nav-right">
@@ -312,18 +328,18 @@
       <img class="hero-face" src="/img/soumik-portrait.jpg" srcset="/img/soumik-portrait-300.jpg 300w, /img/soumik-portrait.jpg 560w" sizes="(min-width: 981px) 400px, 104px" alt="Soumik Chatterjee" width="560" height="535" fetchpriority="high">
       <p class="eyebrow">Soumik Chatterjee <span class="mark">·</span> Gen AI Corporate Trainer, Kolkata, India</p>
       <h1 class="hero-title" id="hero-title">Practical <span class="hl">Gen AI and Claude</span> training that teams use the very next morning</h1>
-      <p class="hero-sub">Soumik trains business and tech teams to put Gen AI and Claude to work on their real tasks. He teaches on site anywhere in India or live online, in English, Bengali or Hindi, and he builds AI workflows himself every day.</p>
+      <p class="hero-sub">Soumik trains working professionals, graduates and senior leaders to put Gen AI and Claude to work on real tasks. He brings 10+ years across software engineering, client operations and teaching, builds AI workflows himself every day, and teaches on site anywhere in India or live online, in English, Bengali or Hindi.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="#contact">Plan a session for a team</a>
         <a class="btn btn-ghost" href="#programmes">See the programmes</a>
       </div>
       <div class="proof-strip">
-        <div><div class="proof-num">1,200+</div><div class="proof-label">people mentored since 2016</div></div>
-        <div><div class="proof-num">400+</div><div class="proof-label">instructors recruited and trained</div></div>
-        <div><div class="proof-num">3</div><div class="proof-label">languages, English, Bengali and Hindi</div></div>
+        <div><div class="proof-num">1,200+</div><div class="proof-label">learners mentored since 2016</div></div>
+        <div><div class="proof-num">400+</div><div class="proof-label">instructors onboarded and trained at CampK12</div></div>
+        <div><div class="proof-num">2</div><div class="proof-label">Oxford Saïd Business School cohorts supported with Simplilearn</div></div>
       </div>
       <div class="with">
-        <p class="with-label">Teaching record</p>
+        <p class="with-label">Training with</p>
         <ul class="chips">
           <li class="chip">Teaching Assistant <span class="muted">· Oxford Programmes in AI with Simplilearn</span></li>
           <li class="chip">Guest trainer <span class="muted">· Masters' Union</span></li>
@@ -336,9 +352,9 @@
   <section id="programmes" class="rule-top" aria-labelledby="programmes-title">
     <div class="container">
       <p class="eyebrow">Programmes</p>
-      <h2 class="section-title" id="programmes-title">Two programmes, shaped around each team</h2>
-      <p class="section-sub">Every session is hands-on. People work on tasks from their own roles, so they leave with workflows they can use straight away.</p>
-      <div class="programs">
+      <h2 class="section-title" id="programmes-title">Three programmes, shaped around each group</h2>
+      <p class="section-sub">Every session is hands-on. People work on tasks from their own roles, so they leave with prompts and workflows they can use straight away.</p>
+      <div class="programmes">
         <article class="program">
           <p class="program-tag">For business teams</p>
           <h3>Gen AI and Claude for Business Teams</h3>
@@ -357,11 +373,23 @@
           <p>For developers, analysts and IT teams who want to build with AI, not only use it.</p>
           <ul class="ticks">
             <li>Python for automation and data tasks</li>
-            <li>Working with the Claude API and other model APIs</li>
+            <li>The Claude API, Claude Code and MCP</li>
             <li>Building AI agents and tool-using workflows</li>
-            <li>Automation with n8n and Zapier</li>
+            <li>Automation with n8n, Make.com and Zapier</li>
             <li>Taking an AI workflow from idea to a working build</li>
           </ul>
+        </article>
+        <article class="program">
+          <p class="program-tag">For colleges and universities</p>
+          <h3>Claude and OpenAI for Students</h3>
+          <p>For CSE, IT, AI, Data Science, BCA and MCA students, from novice to placement ready, with a working AI project on GitHub.</p>
+          <ul class="ticks">
+            <li>AI foundations, prompting and academic integrity</li>
+            <li>Python with an AI pair programmer</li>
+            <li>APIs, agents, RAG and automation</li>
+            <li>Portfolio, resume and mock interviews with AI</li>
+          </ul>
+          <a class="text-link" href="/colleges">See the full college outline</a>
         </article>
       </div>
     </div>
@@ -371,7 +399,7 @@
     <div class="container">
       <p class="eyebrow">Formats</p>
       <h2 class="section-title" id="formats-title">Formats that fit any calendar</h2>
-      <p class="section-sub">Pick the length, the place and the language. Soumik shapes the content to the team's level and goals.</p>
+      <p class="section-sub">Pick the length, the place and the language. Soumik shapes the content to the group's level and goals.</p>
       <div class="formats">
         <div class="format-group">
           <h3>Length</h3>
@@ -384,44 +412,89 @@
         <div class="format-group">
           <h3>Place</h3>
           <ul class="format-list">
-            <li><strong>On site anywhere in India</strong><span>Soumik comes to the office, wherever the team is.</span></li>
+            <li><strong>On site anywhere in India</strong><span>Soumik comes to the office or campus, wherever the group is.</span></li>
             <li><strong>Live online</strong><span>Interactive live sessions for teams spread across cities.</span></li>
           </ul>
         </div>
         <div class="format-group">
           <h3>Language</h3>
           <ul class="format-list">
-            <li><strong>English, Bengali or Hindi</strong><span>Taught in the language the team is most at ease with.</span></li>
+            <li><strong>English, Bengali or Hindi</strong><span>Taught in the language the group is most at ease with.</span></li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="proof" class="rule-top" aria-labelledby="proof-title">
+  <section id="record" class="rule-top" aria-labelledby="record-title">
     <div class="container">
-      <p class="eyebrow">Track record</p>
-      <h2 class="section-title" id="proof-title">A trainer who also builds</h2>
-      <p class="section-sub">Soumik has taught, mentored and trained people for a decade, and he works hands-on with AI every day as an AI RevOps and GTM Engineer at Floatbot, a US AI company.</p>
+      <p class="eyebrow">Teaching record</p>
+      <h2 class="section-title" id="record-title">A decade of teaching, training and mentoring</h2>
+      <p class="section-sub">From Python sessions at Accenture to Oxford programme cohorts, Soumik has spent ten years helping people learn technical skills and use them at work.</p>
 
       <div class="stats">
-        <div class="stat"><b>1,200+</b><span>people mentored since 2016</span></div>
-        <div class="stat"><b>400+</b><span>instructors recruited and trained at CampK12</span></div>
-        <div class="stat"><b>500+</b><span>students at Teach For India</span></div>
-        <div class="stat"><b>14</b><span>live AI tools built solo</span></div>
+        <div class="stat"><b>1,200+</b><span>learners mentored since 2016</span></div>
+        <div class="stat"><b>400+</b><span>instructors onboarded and trained at CampK12</span></div>
+        <div class="stat"><b>500+</b><span>students across two Kolkata schools at Teach For India</span></div>
+        <div class="stat"><b>40%</b><span>less teacher prep time with his AI-assisted lesson workflow</span></div>
       </div>
 
-      <p class="group-title">Training and teaching</p>
-      <div class="case"><h3>Oxford Programmes in AI</h3><p>Teaching Assistant on the Oxford Programmes in AI with Simplilearn.</p></div>
-      <div class="case"><h3>Masters' Union</h3><p>Guest trainer at Masters' Union.</p></div>
-      <div class="case"><h3>99python.ai</h3><p>Founder of 99python.ai, his own Python and AI learning platform.</p></div>
-      <div class="case"><h3>CampK12</h3><p>Recruited and trained a <b>400+ instructor workforce</b>, held <b>90%+ client retention for 3 years</b> and cut manual outreach by <b>30%</b> through automation.</p></div>
-      <div class="case"><h3>Teach For India</h3><p>Worked with <b>500+ students</b>, and his AI-assisted lesson prep cut prep time by <b>40%</b>.</p></div>
+      <div class="case"><div><p class="case-when">Sep 2026 to present</p><h3>Simplilearn, Oxford Programmes in AI</h3></div><p>Teaching Assistant for <b>2 Oxford Saïd Business School cohorts</b> for working professionals, AI and Business Analytics and Digital Transformation, through <b>12 weekly live sessions</b>, forum support and project evaluation within 72 hours.</p></div>
+      <div class="case"><div><p class="case-when">Guest trainer</p><h3>Masters' Union</h3></div><p>A paid <b>100-minute live webinar</b>, "From Chatbots to AI Operators", with a Make.com automation and a full Claude Code app built live from scratch.</p></div>
+      <div class="case"><div><p class="case-when">Founder</p><h3>99python.ai</h3></div><p>His own platform taking learners from zero to expert in Python and AI, through to Claude and OpenAI certification prep. Every course has <b>99 lessons</b>, each recapped in English, Bengali and Hindi.</p></div>
+      <div class="case"><div><p class="case-when">Apr 2024 to Mar 2026</p><h3>Teach For India</h3></div><p>Fellow Leader, Maths and Computer, Grades 5 to 12. <b>500+ students</b> across two Kolkata schools, 80 taught daily, and 300+ parents and staff kept updated. His AI-assisted lesson prep cut teacher prep time by <b>40%</b>, and average class assessment scores rose by <b>20%</b>.</p></div>
+      <div class="case"><div><p class="case-when">Apr 2023 to Apr 2024</p><h3>Graduate training</h3></div><p>Trained graduates and college students in Computer Science and AI for placement readiness.</p></div>
+      <div class="case"><div><p class="case-when">Mar 2020 to Apr 2023</p><h3>CampK12</h3></div><p>Onboarded and trained a <b>400+ instructor workforce</b>, matched to client accounts in India, the US, UK, UAE and Australia. Client retention stayed <b>above 90% for three years</b>, and automation cut manual outreach by <b>30%</b>.</p></div>
+      <div class="case"><div><p class="case-when">Apr 2015 to Mar 2019</p><h3>Accenture</h3></div><p>Ran Python and machine learning knowledge sessions that grew from project level to the <b>whole delivery unit</b>, alongside 4 years building Python automation frameworks.</p></div>
+    </div>
+  </section>
 
-      <p class="group-title">Hands-on AI and automation</p>
-      <div class="case"><h3>$1.47M CAD pipeline in 90 days</h3><p>For a Toronto client, through his firm CosmikWork, he built <b>9 pipeline systems tracking 2,314 prospects</b> on one dashboard, using n8n, Zapier and Claude.</p></div>
-      <div class="case"><h3>TriageOps</h3><p>An AI service desk he built with <b>896 automated tests</b>, one of 14 live tools he has built solo.</p></div>
-      <div class="case"><h3>Accenture</h3><p><b>4 years</b> building Python automation frameworks, with post-deployment defects down <b>15%</b>.</p></div>
+  <section id="said" class="rule-top" aria-labelledby="said-title">
+    <div class="container">
+      <p class="eyebrow">What people have written</p>
+      <h2 class="section-title" id="said-title">In the words of managers and colleagues</h2>
+      <div class="quotes">
+        <blockquote class="quote">
+          <p>Initially training was planned for project level and later it extended to DU level. The effort has been appreciated by DUL and MD who joined and listened initial 2 days of sessions. Soumik was good in presentation and able to explain very deep in technical aspects.</p>
+          <cite>Manager, Accenture, on the Python training he ran, June 2018</cite>
+        </blockquote>
+        <blockquote class="quote">
+          <p>Soumik helped me in conducting Python KT sessions across HASF. He is having good domain knowledge which help trainees to understand the concepts.</p>
+          <cite>Colleague who ran the sessions with him, Accenture, June 2018</cite>
+        </blockquote>
+        <blockquote class="quote">
+          <p>While taking an interview, he gets to know more about the person and always maintains an empathetic approach and answers all questions the candidate may have to the best of his abilities.</p>
+          <cite>CampK12 employee newsletter, October 2020</cite>
+        </blockquote>
+      </div>
+      <p class="section-more"><a class="text-link" href="/said">Read all testimonials</a></p>
+    </div>
+  </section>
+
+  <section id="builds" class="rule-top" aria-labelledby="builds-title">
+    <div class="container">
+      <p class="eyebrow">A trainer who also builds</p>
+      <h2 class="section-title" id="builds-title">He teaches what he ships</h2>
+      <p class="section-sub">Soumik is an AI RevOps and GTM Engineer at Floatbot, a US AI company, and runs CosmikWork, his AI automation practice. Teams learn from work he does every day.</p>
+      <div class="stats">
+        <div class="stat"><b>14</b><span>live AI tools built solo, 12 of them on the Claude API</span></div>
+        <div class="stat"><b>896</b><span>automated tests run on every push in TriageOps, his AI service desk</span></div>
+        <div class="stat"><b>$1.47M</b><span>CAD prospect pipeline on one dashboard, built in 90 days for a Toronto client</span></div>
+        <div class="stat"><b>21</b><span>people on the GTM team he runs HubSpot for at Floatbot</span></div>
+      </div>
+      <p class="with-label tools-label">Tools he teaches with</p>
+      <ul class="chips">
+        <li class="chip">Claude, Claude Code and the Claude API</li>
+        <li class="chip">MCP</li>
+        <li class="chip">OpenAI, Gemini and GitHub Copilot</li>
+        <li class="chip">Python and SQL</li>
+        <li class="chip">n8n</li>
+        <li class="chip">Make.com</li>
+        <li class="chip">Zapier</li>
+        <li class="chip">Clay</li>
+      </ul>
+      <p class="creds">B.Tech in Computer Science, CIEM (WBUT). PG Certificate in Data Science and Engineering, Great Lakes Institute. Preparing for Claude Certified Architect, Foundations and the OpenAI Foundations certifications.</p>
+      <p class="section-more"><a class="text-link" href="/shipped">See the 14 live tools</a></p>
     </div>
   </section>
 
@@ -431,13 +504,13 @@
       <div class="contact-grid">
         <div>
           <h2 class="section-title" id="contact-title">Plan a session for a team</h2>
-          <p class="section-sub">Share the team's size, roles and goals, and Soumik will suggest the right programme and format.</p>
+          <p class="section-sub">Share the group's size, roles and goals, and Soumik will suggest the right programme and format.</p>
           <div class="btn-row contact-actions">
             <a class="btn btn-primary" href="https://wa.me/918420270119" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.2-.9.9-.9 2.2s1 2.6 1.1 2.8c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3z"/></svg>
               Message on WhatsApp
             </a>
-            <a class="btn btn-ghost" href="mailto:soumik2808@gmail.com?subject=Gen%20AI%20training%20for%20our%20team">Email Soumik</a>
+            <a class="btn btn-ghost" href="https://calendly.com/soumik2808/intro-call-with-soumik" target="_blank" rel="noopener">Book a call</a>
           </div>
         </div>
         <div>
@@ -449,7 +522,7 @@
           </ul>
           <div class="more-links">
             <a href="https://www.linkedin.com/in/soumikaispecialist/" target="_blank" rel="noopener">LinkedIn</a>
-            <a href="https://bit.ly/soumik-ai-cv" target="_blank" rel="noopener">CV</a>
+            <a href="/assets/docs/soumik-chatterjee-cv.pdf" target="_blank" rel="noopener">CV</a>
             <a href="/">cosmik.work</a>
           </div>
         </div>
