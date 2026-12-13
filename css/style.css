@@ -1655,7 +1655,9 @@ html { scroll-padding-top: var(--nav-h); }
 .bip-posts-cell a { display: inline-block; min-width: 30px; text-align: center; font-size: 12px; font-weight: 600; padding: 3px 6px; margin: 0 4px 4px 0; border: 1px solid var(--accent); border-radius: 4px; color: var(--accent); text-decoration: none; }
 .bip-posts-cell a:hover { background: var(--accent); color: #fff; }
 @media (max-width: 860px) {
-  .bip-table td:nth-child(5) { grid-column: 3; grid-row: 1; width: auto; }
+  .bip-table td:nth-child(5) { grid-column: 3; grid-row: 3; width: auto; align-self: center; }
+  .bip-table:not(.bip-map-table) tbody th { grid-column: 2 / 4; }
+  .bip-table:not(.bip-map-table) .bip-date { grid-column: 2; }
   .bip-table td.bip-posts-cell { grid-column: 2 / 4; grid-row: 4; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
   .bip-posts-cell a { margin: 0; }
   .bip-posts-cell .bip-range { margin-top: 0; }
