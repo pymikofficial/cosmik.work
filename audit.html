@@ -19,4 +19,5 @@ function next(){const {n}=cfg();off+=n*H;if(off>=total){wi++;if(wi>=widths.lengt
  frames.forEach((f,i)=>f.contentWindow.scrollTo({top:off+i*H,behavior:'instant'}));lbl();}
 document.addEventListener('keydown',e=>{if(e.key==='n')next();if(e.key==='w'){wi++;if(wi>=widths.length){wi=0;pi++;}load();}});
 load();
+const A=+(q.get('a')||0);if(A)setInterval(next,A*1000);
 </script></body></html>
