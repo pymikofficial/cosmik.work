@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://cosmik.work/trainer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soumik Chatterjee | Gen AI Corporate Trainer</title>
+<meta name="description" content="Soumik Chatterjee trains business and tech teams to use Gen AI and Claude in their daily work, on site anywhere in India or live online, in English, Bengali or Hindi.">
+<meta name="theme-color" content="#0B0F1A" id="meta-theme">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cosmik.work/trainer">
+<meta property="og:title" content="Soumik Chatterjee | Gen AI Corporate Trainer">
+<meta property="og:description" content="Gen AI and Claude training for business teams, Python and AI automation for tech teams. On site anywhere in India or live online, in English, Bengali or Hindi.">
+<meta property="og:image" content="https://cosmik.work/img/soumik-portrait.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<script>
+  /* Apply the saved theme before the page paints, the same choice as the rest of cosmik.work. */
+  try {
+    if (localStorage.getItem('theme') === 'light') {
+      document.documentElement.setAttribute('data-theme', 'light');
+      var tm = document.querySelector('meta[name="theme-color"]');
+      if (tm) tm.setAttribute('content', '#F4F0E6');
+    }
+  } catch (e) {}
+</script>
+<link rel="preload" href="/fonts/fraunces-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face{font-family:'Fraunces';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/fraunces-latin-400-normal.woff2) format('woff2')}
+  @font-face{font-family:'Fraunces';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/fraunces-latin-500-normal.woff2) format('woff2')}
+  @font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+  @font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+  @font-face{font-family:'Inter Tight';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/inter-tight-latin-600-normal.woff2) format('woff2')}
+  @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500 600;font-display:swap;src:url(/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+  /* Same ink, cream and brick as cosmik.work, plus a light theme. */
+  :root, [data-theme="dark"] {
+    --bg: #0B0F1A;
+    --surface: #121829;
+    --text: #F2EEE3;
+    --text-2: #A9ACB8;
+    --accent: #D4603F;
+    --accent-bright: #E8785A;
+    --btn: #C2502F;
+    --btn-hover: #B5452B;
+    --line: rgba(242, 238, 227, .14);
+    --line-strong: rgba(242, 238, 227, .3);
+    --nav-bg: rgba(11, 15, 26, .92);
+    --cta-bg: #F2EEE3;
+    --cta-text: #0B0F1A;
+    --nav-h: 56px;
+    --pad: clamp(20px, 5vw, 44px);
+    --ease: cubic-bezier(.16, 1, .3, 1);
+    color-scheme: dark;
+  }
+  [data-theme="light"] {
+    --bg: #F4F0E6;
+    --surface: #EBE6DA;
+    --text: #141826;
+    --text-2: #4F5463;
+    --accent: #A63F22;
+    --accent-bright: #B5452B;
+    --btn: #B5452B;
+    --btn-hover: #9E3B20;
+    --line: rgba(20, 24, 38, .14);
+    --line-strong: rgba(20, 24, 38, .32);
+    --nav-bg: rgba(244, 240, 230, .92);
+    --cta-bg: #141826;
+    --cta-text: #F4F0E6;
+    color-scheme: light;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-h) + 8px);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    letter-spacing: -.005em;
+    overflow-x: hidden;
+    transition: background-color .3s ease, color .3s ease;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .skip-link {
+    position: absolute; top: -100%; left: 1rem; z-index: 50;
+    padding: .6rem 1rem; background: var(--btn); color: #fff; border-radius: 0 0 6px 6px; font-weight: 600;
+  }
+  .skip-link:focus { top: 0; }
+
+  #sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  [data-theme="light"] #sky { display: none; }
+  nav#nav, main, footer { position: relative; z-index: 1; }
+
+  /* ===== Nav ===== */
+  nav#nav {
+    position: sticky; top: 0; z-index: 10;
+    height: var(--nav-h);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 0 var(--pad);
+    padding-left: max(var(--pad), env(safe-area-inset-left));
+    padding-right: max(var(--pad), env(safe-area-inset-right));
+    background: var(--nav-bg);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--line);
+  }
+  .logo {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 13px; font-weight: 600; letter-spacing: -.01em;
+    white-space: nowrap; flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis;
+  }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; align-items: center; gap: clamp(18px, 2.6vw, 30px); font-size: 14px; color: var(--text-2); }
+  .nav-links a { white-space: nowrap; transition: color .2s ease; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .theme-toggle {
+    width: 38px; height: 38px; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 6px; border: 1px solid var(--line-strong);
+    background: transparent; color: var(--text); cursor: pointer;
+    transition: border-color .2s ease;
+  }
+  .theme-toggle:hover { border-color: var(--text); }
+  .theme-toggle svg { width: 18px; height: 18px; }
+  .theme-toggle .i-moon { display: none; }
+  [data-theme="light"] .theme-toggle .i-moon { display: block; }
+  [data-theme="light"] .theme-toggle .i-sun { display: none; }
+  .nav-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    height: 38px; padding: 0 14px;
+    background: var(--cta-bg); color: var(--cta-text);
+    border-radius: 6px; font-size: 14px; font-weight: 600;
+    white-space: nowrap; flex-shrink: 0;
+    transition: opacity .2s ease;
+  }
+  .nav-cta:hover { opacity: .88; }
+  .nav-cta .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  @media (max-width: 900px) { .nav-links { display: none; } }
+  @media (max-width: 370px) {
+    .nav-cta .dot { display: none; }
+    .nav-cta { padding: 0 11px; font-size: 13px; }
+    .logo { font-size: 12px; }
+  }
+
+  /* ===== Layout ===== */
+  section { padding: 88px var(--pad); }
+  .container { max-width: 1180px; margin: 0 auto; width: 100%; min-width: 0; }
+  .eyebrow { font-size: 14px; font-weight: 500; color: var(--text-2); margin-bottom: 16px; }
+  .eyebrow .mark { color: var(--accent); }
+  h1, h2, h3 { font-family: 'Fraunces', Georgia, 'Times New Roman', serif; font-weight: 400; letter-spacing: -.015em; }
+  h2.section-title { font-size: clamp(1.8rem, 3.6vw, 2.7rem); line-height: 1.12; margin-bottom: 16px; max-width: 22ch; }
+  .section-sub { color: var(--text-2); font-size: clamp(1rem, 1.4vw, 1.12rem); line-height: 1.6; max-width: 62ch; }
+  .rule-top { border-top: 1px solid var(--line); }
+
+  /* ===== Hero ===== */
+  #hero { padding-top: clamp(40px, 7vw, 88px); padding-bottom: clamp(48px, 7vw, 88px); }
+  .hero-inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .hero-face {
+    width: 104px; height: 104px; object-fit: cover; object-position: 50% 20%;
+    border-radius: 8px; margin-bottom: 22px; background: var(--surface);
+  }
+  h1.hero-title { font-size: clamp(2.05rem, 4.6vw, 3.6rem); line-height: 1.08; max-width: 20ch; margin-bottom: 18px; }
+  h1.hero-title .hl { color: var(--accent-bright); }
+  .hero-sub { color: var(--text-2); font-size: clamp(1.04rem, 1.5vw, 1.2rem); line-height: 1.6; max-width: 60ch; margin-bottom: 30px; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 12px 22px; border-radius: 6px;
+    font: 600 15px/1.2 'Inter Tight', -apple-system, sans-serif;
+    transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+    cursor: pointer;
+  }
+  .btn-primary { background: var(--btn); color: #FFFFFF; }
+  .btn-primary:hover { background: var(--btn-hover); }
+  .btn-ghost { border: 1px solid var(--line-strong); color: var(--text); background: transparent; }
+  .btn-ghost:hover { border-color: var(--text); }
+  .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+  .proof-strip {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;
+    margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); max-width: 680px;
+  }
+  .proof-num { font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.5rem, 2.4vw, 1.9rem); line-height: 1.1; color: var(--accent-bright); }
+  .proof-label { font-size: 14px; line-height: 1.4; color: var(--text-2); margin-top: 6px; }
+
+  .with { margin-top: 28px; }
+  .with-label { font-size: 13px; color: var(--text-2); margin-bottom: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+  .chip {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 4px;
+    padding: 8px 12px; font-size: 14px; line-height: 1.35; color: var(--text);
+  }
+  .chip .muted { color: var(--text-2); }
+
+  @media (min-width: 981px) {
+    .hero-inner { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); column-gap: 64px; align-items: center; }
+    .hero-inner > * { grid-column: 1; }
+    .hero-face { grid-column: 2; grid-row: 1 / span 7; width: 100%; height: auto; max-width: 400px; aspect-ratio: 560 / 535; margin: 0; justify-self: end; }
+  }
+  @media (max-width: 640px) {
+    .proof-strip { grid-template-columns: 1fr; gap: 14px; }
+    .proof-strip > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); column-gap: 14px; align-items: baseline; }
+    .proof-label { margin-top: 0; font-size: 15px; }
+    .btn-row { flex-direction: column; align-items: stretch; }
+  }
+
+  /* ===== Programs ===== */
+  .programs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; margin-top: 44px; }
+  .program { border-top: 3px solid var(--accent); padding-top: 24px; }
+  .program-tag { font-size: 14px; color: var(--text-2); margin-bottom: 8px; }
+  .program h3 { font-size: clamp(1.45rem, 2.3vw, 1.85rem); line-height: 1.18; margin-bottom: 12px; }
+  .program > p { color: var(--text-2); max-width: 52ch; margin-bottom: 18px; }
+  .ticks { list-style: none; }
+  .ticks li { position: relative; padding: 11px 0 11px 22px; border-top: 1px solid var(--line); line-height: 1.5; }
+  .ticks li::before { content: ""; position: absolute; left: 0; top: 21px; width: 10px; height: 2px; background: var(--accent); }
+  @media (max-width: 860px) { .programs { grid-template-columns: 1fr; gap: 40px; } }
+
+  /* ===== Formats ===== */
+  .formats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 44px; }
+  .format-group h3 { font-size: 1.35rem; margin-bottom: 6px; }
+  .format-list { list-style: none; }
+  .format-list li { padding: 14px 0; border-top: 1px solid var(--line); }
+  .format-list strong { display: block; font-weight: 600; margin-bottom: 2px; }
+  .format-list span { color: var(--text-2); font-size: 15.5px; line-height: 1.5; }
+  @media (max-width: 900px) { .formats { grid-template-columns: 1fr; gap: 32px; } }
+
+  /* ===== Track record ===== */
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 44px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stat { padding: 24px 20px 24px 0; }
+  .stat + .stat { padding-left: 20px; border-left: 1px solid var(--line); }
+  .stat b { display: block; font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.05; color: var(--accent-bright); }
+  .stat span { display: block; font-size: 14.5px; line-height: 1.4; color: var(--text-2); margin-top: 8px; }
+  @media (max-width: 860px) {
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stat:nth-child(3) { padding-left: 0; border-left: 0; }
+    .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+  }
+  @media (max-width: 400px) {
+    .stat { padding-right: 12px; }
+    .stat + .stat { padding-left: 12px; }
+    .stat:nth-child(3) { padding-left: 0; }
+  }
+
+  .group-title { font-size: 14px; font-weight: 500; color: var(--text-2); margin: 52px 0 6px; }
+  .case { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); gap: 40px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .case:first-of-type { border-top: 1px solid var(--line); }
+  .case h3 { font-size: 1.3rem; line-height: 1.25; }
+  .case p { color: var(--text-2); line-height: 1.6; max-width: 62ch; }
+  .case p b { color: var(--text); font-weight: 600; }
+  @media (max-width: 760px) { .case { grid-template-columns: 1fr; gap: 6px; padding: 20px 0; } }
+
+  /* ===== Contact ===== */
+  #contact { padding-bottom: 96px; }
+  .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; margin-top: 8px; }
+  .channels { list-style: none; border-top: 1px solid var(--line); }
+  .channels li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .channels .k { font-size: 14px; color: var(--text-2); }
+  .channels a { font-weight: 600; overflow-wrap: anywhere; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; transition: text-decoration-color .2s ease; }
+  .channels a:hover { text-decoration-color: var(--accent); }
+  .contact-actions { margin-top: 26px; }
+  .more-links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 22px; font-size: 15px; }
+  .more-links a { color: var(--accent-bright); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; gap: 28px; } }
+  @media (max-width: 420px) { .channels li { grid-template-columns: 1fr; gap: 2px; } }
+
+  /* ===== Footer ===== */
+  footer {
+    padding: 28px var(--pad) calc(80px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12.5px; color: var(--text-2);
+  }
+  footer .fl { color: var(--text); font-weight: 600; }
+  footer a:hover { color: var(--text); }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav id="nav" aria-label="Primary">
+  <a href="/" class="logo" aria-label="Soumik Chatterjee, cosmik.work home">soumik<span>chatterjee</span></a>
+  <div class="nav-links">
+    <a href="#programmes">Programmes</a>
+    <a href="#formats">Formats</a>
+    <a href="#proof">Track record</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" title="Switch theme">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    <a href="#contact" class="nav-cta"><span class="dot" aria-hidden="true"></span>Talk to Soumik</a>
+  </div>
+</nav>
+
+<main id="main">
+  <section id="hero" aria-labelledby="hero-title">
+    <div class="container hero-inner">
+      <img class="hero-face" src="/img/soumik-portrait.jpg" srcset="/img/soumik-portrait-300.jpg 300w, /img/soumik-portrait.jpg 560w" sizes="(min-width: 981px) 400px, 104px" alt="Soumik Chatterjee" width="560" height="535" fetchpriority="high">
+      <p class="eyebrow">Soumik Chatterjee <span class="mark">·</span> Gen AI Corporate Trainer, Kolkata, India</p>
+      <h1 class="hero-title" id="hero-title">Practical <span class="hl">Gen AI and Claude</span> training that teams use the very next morning</h1>
+      <p class="hero-sub">Soumik trains business and tech teams to put Gen AI and Claude to work on their real tasks. He teaches on site anywhere in India or live online, in English, Bengali or Hindi, and he builds AI workflows himself every day.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#contact">Plan a session for a team</a>
+        <a class="btn btn-ghost" href="#programmes">See the programmes</a>
+      </div>
+      <div class="proof-strip">
+        <div><div class="proof-num">1,200+</div><div class="proof-label">people mentored since 2016</div></div>
+        <div><div class="proof-num">400+</div><div class="proof-label">instructors recruited and trained</div></div>
+        <div><div class="proof-num">3</div><div class="proof-label">languages, English, Bengali and Hindi</div></div>
+      </div>
+      <div class="with">
+        <p class="with-label">Teaching record</p>
+        <ul class="chips">
+          <li class="chip">Teaching Assistant <span class="muted">· Oxford Programmes in AI with Simplilearn</span></li>
+          <li class="chip">Guest trainer <span class="muted">· Masters' Union</span></li>
+          <li class="chip">Founder <span class="muted">· 99python.ai</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="programmes" class="rule-top" aria-labelledby="programmes-title">
+    <div class="container">
+      <p class="eyebrow">Programmes</p>
+      <h2 class="section-title" id="programmes-title">Two programmes, shaped around each team</h2>
+      <p class="section-sub">Every session is hands-on. People work on tasks from their own roles, so they leave with workflows they can use straight away.</p>
+      <div class="programs">
+        <article class="program">
+          <p class="program-tag">For business teams</p>
+          <h3>Gen AI and Claude for Business Teams</h3>
+          <p>For leaders, managers and teams in sales, marketing, operations, HR and finance who want to work faster and better with AI.</p>
+          <ul class="ticks">
+            <li>Writing clear prompts for everyday work</li>
+            <li>Using Claude to draft, summarise, research and analyse</li>
+            <li>Turning repeat tasks into simple AI workflows</li>
+            <li>Safe and responsible use of company data</li>
+            <li>Picking the right AI use cases for the team</li>
+          </ul>
+        </article>
+        <article class="program">
+          <p class="program-tag">For tech teams</p>
+          <h3>Python and AI Automation for Tech Teams</h3>
+          <p>For developers, analysts and IT teams who want to build with AI, not only use it.</p>
+          <ul class="ticks">
+            <li>Python for automation and data tasks</li>
+            <li>Working with the Claude API and other model APIs</li>
+            <li>Building AI agents and tool-using workflows</li>
+            <li>Automation with n8n and Zapier</li>
+            <li>Taking an AI workflow from idea to a working build</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="formats" class="rule-top" aria-labelledby="formats-title">
+    <div class="container">
+      <p class="eyebrow">Formats</p>
+      <h2 class="section-title" id="formats-title">Formats that fit any calendar</h2>
+      <p class="section-sub">Pick the length, the place and the language. Soumik shapes the content to the team's level and goals.</p>
+      <div class="formats">
+        <div class="format-group">
+          <h3>Length</h3>
+          <ul class="format-list">
+            <li><strong>Half day</strong><span>A focused session that gets a team started on their own work.</span></li>
+            <li><strong>Full day</strong><span>A deeper day of guided practice, ending with workflows each person can use.</span></li>
+            <li><strong>Multi-week</strong><span>A structured programme over several weeks, with practice between sessions.</span></li>
+          </ul>
+        </div>
+        <div class="format-group">
+          <h3>Place</h3>
+          <ul class="format-list">
+            <li><strong>On site anywhere in India</strong><span>Soumik comes to the office, wherever the team is.</span></li>
+            <li><strong>Live online</strong><span>Interactive live sessions for teams spread across cities.</span></li>
+          </ul>
+        </div>
+        <div class="format-group">
+          <h3>Language</h3>
+          <ul class="format-list">
+            <li><strong>English, Bengali or Hindi</strong><span>Taught in the language the team is most at ease with.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proof" class="rule-top" aria-labelledby="proof-title">
+    <div class="container">
+      <p class="eyebrow">Track record</p>
+      <h2 class="section-title" id="proof-title">A trainer who also builds</h2>
+      <p class="section-sub">Soumik has taught, mentored and trained people for a decade, and he works hands-on with AI every day as an AI RevOps and GTM Engineer at Floatbot, a US AI company.</p>
+
+      <div class="stats">
+        <div class="stat"><b>1,200+</b><span>people mentored since 2016</span></div>
+        <div class="stat"><b>400+</b><span>instructors recruited and trained at CampK12</span></div>
+        <div class="stat"><b>500+</b><span>students at Teach For India</span></div>
+        <div class="stat"><b>14</b><span>live AI tools built solo</span></div>
+      </div>
+
+      <p class="group-title">Training and teaching</p>
+      <div class="case"><h3>Oxford Programmes in AI</h3><p>Teaching Assistant on the Oxford Programmes in AI with Simplilearn.</p></div>
+      <div class="case"><h3>Masters' Union</h3><p>Guest trainer at Masters' Union.</p></div>
+      <div class="case"><h3>99python.ai</h3><p>Founder of 99python.ai, his own Python and AI learning platform.</p></div>
+      <div class="case"><h3>CampK12</h3><p>Recruited and trained a <b>400+ instructor workforce</b>, held <b>90%+ client retention for 3 years</b> and cut manual outreach by <b>30%</b> through automation.</p></div>
+      <div class="case"><h3>Teach For India</h3><p>Worked with <b>500+ students</b>, and his AI-assisted lesson prep cut prep time by <b>40%</b>.</p></div>
+
+      <p class="group-title">Hands-on AI and automation</p>
+      <div class="case"><h3>$1.47M CAD pipeline in 90 days</h3><p>For a Toronto client, through his firm CosmikWork, he built <b>9 pipeline systems tracking 2,314 prospects</b> on one dashboard, using n8n, Zapier and Claude.</p></div>
+      <div class="case"><h3>TriageOps</h3><p>An AI service desk he built with <b>896 automated tests</b>, one of 14 live tools he has built solo.</p></div>
+      <div class="case"><h3>Accenture</h3><p><b>4 years</b> building Python automation frameworks, with post-deployment defects down <b>15%</b>.</p></div>
+    </div>
+  </section>
+
+  <section id="contact" class="rule-top" aria-labelledby="contact-title">
+    <div class="container">
+      <p class="eyebrow">Contact</p>
+      <div class="contact-grid">
+        <div>
+          <h2 class="section-title" id="contact-title">Plan a session for a team</h2>
+          <p class="section-sub">Share the team's size, roles and goals, and Soumik will suggest the right programme and format.</p>
+          <div class="btn-row contact-actions">
+            <a class="btn btn-primary" href="https://wa.me/918420270119" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.2-.9.9-.9 2.2s1 2.6 1.1 2.8c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3z"/></svg>
+              Message on WhatsApp
+            </a>
+            <a class="btn btn-ghost" href="mailto:soumik2808@gmail.com?subject=Gen%20AI%20training%20for%20our%20team">Email Soumik</a>
+          </div>
+        </div>
+        <div>
+          <ul class="channels">
+            <li><span class="k">WhatsApp</span><a href="https://wa.me/918420270119" target="_blank" rel="noopener">+91 8420270119</a></li>
+            <li><span class="k">Phone</span><a href="tel:+918420270119">+91 8420270119</a></li>
+            <li><span class="k">Email</span><a href="mailto:soumik2808@gmail.com?subject=Gen%20AI%20training%20for%20our%20team">soumik2808@gmail.com</a></li>
+            <li><span class="k">Based in</span><span>Kolkata, India</span></li>
+          </ul>
+          <div class="more-links">
+            <a href="https://www.linkedin.com/in/soumikaispecialist/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://bit.ly/soumik-ai-cv" target="_blank" rel="noopener">CV</a>
+            <a href="/">cosmik.work</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span><span class="fl">soumikchatterjee</span> · Gen AI Corporate Trainer</span>
+  <span>Kolkata, India · <a href="/">CosmikWork</a></span>
+</footer>
+
+<script>
+  /* Theme switch, remembered on this device. */
+  (function () {
+    var root = document.documentElement, btn = document.getElementById('themeToggle'), meta = document.getElementById('meta-theme');
+    function apply(t) {
+      root.setAttribute('data-theme', t);
+      btn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+      meta.setAttribute('content', t === 'dark' ? '#0B0F1A' : '#F4F0E6');
+      window.dispatchEvent(new CustomEvent('themechange', { detail: t }));
+    }
+    apply(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+    btn.addEventListener('click', function () {
+      var t = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      try { localStorage.setItem('theme', t); } catch (e) {}
+      apply(t);
+    });
+  })();
+
+  /* Starlight, as on cosmik.work. A sparse night sky in the dark theme, a still frame on phones. */
+  (function () {
+    var m = function (q) { return window.matchMedia && window.matchMedia(q).matches; };
+    var still = m('(prefers-reduced-motion: reduce)') || m('(max-width: 767px)');
+    var cv = document.createElement('canvas');
+    cv.id = 'sky'; cv.setAttribute('aria-hidden', 'true');
+    document.body.prepend(cv);
+    var ctx = cv.getContext('2d');
+    if (!ctx) { cv.remove(); return; }
+    var TINTS = [[255, 244, 230], [255, 251, 243], [243, 243, 255], [225, 234, 255], [255, 238, 216]];
+    var stars = [], W = 0, H = 0, raf = 0, last = 0, running = false;
+    function dark() { return document.documentElement.getAttribute('data-theme') !== 'light'; }
+    function seed() {
+      stars = [];
+      var n = Math.round(W * H / 7000);
+      for (var i = 0; i < n; i++) {
+        var u = Math.random(), mag = Math.pow(u, 2.6);
+        stars.push({
+          x: Math.random() * W, y: Math.random() * H,
+          r: 0.35 + mag * 1.5 + (u > 0.985 ? 0.9 : 0), base: 0.18 + mag * 0.72,
+          t: TINTS[Math.floor(Math.random() * TINTS.length)],
+          p: 4000 + Math.random() * 8000, ph: Math.random() * Math.PI * 2, amp: 0.1 + Math.random() * 0.22,
+          dx: (Math.random() - .5) * 0.006, dy: (Math.random() - .5) * 0.006
+        });
+      }
+    }
+    function size() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var nw = window.innerWidth, nh = window.innerHeight;
+      var reseed = !stars.length || Math.abs(nw - W) > 40;
+      W = nw; H = nh;
+      cv.width = W * dpr; cv.height = H * dpr;
+      cv.style.width = W + 'px'; cv.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (reseed) seed();
+      draw(performance.now());
+    }
+    function draw(ts) {
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < stars.length; i++) {
+        var s = stars[i], a = s.base + (still ? 0 : Math.sin(ts / s.p * Math.PI * 2 + s.ph) * s.amp);
+        if (a < 0.05) a = 0.05; if (a > 1) a = 1;
+        ctx.fillStyle = 'rgba(' + s.t[0] + ',' + s.t[1] + ',' + s.t[2] + ',' + a.toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    function loop(ts) {
+      raf = requestAnimationFrame(loop);
+      if (ts - last < 32) return;
+      var dt = Math.min(50, ts - last || 16.67); last = ts;
+      for (var i = 0; i < stars.length; i++) {
+        var s = stars[i]; s.x += s.dx * dt; s.y += s.dy * dt;
+        if (s.x < -4) s.x = W + 4; if (s.x > W + 4) s.x = -4; if (s.y < -4) s.y = H + 4; if (s.y > H + 4) s.y = -4;
+      }
+      draw(ts);
+    }
+    function start() { if (!running && !still && dark() && !document.hidden) { running = true; last = performance.now(); raf = requestAnimationFrame(loop); } }
+    function stop() { running = false; cancelAnimationFrame(raf); }
+    window.addEventListener('resize', size);
+    document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+    window.addEventListener('themechange', function (e) { if (e.detail === 'dark') { size(); start(); } else { stop(); } });
+    size(); start();
+  })();
+</script>
+</body>
+</html>
