@@ -1,14 +1,22 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>audit</title>
-<style>body{margin:0;background:#888;font:12px monospace}.row{display:flex;gap:8px;padding:8px;align-items:flex-start}iframe{border:0;background:#fff;flex:none}.lbl{position:fixed;top:0;right:0;background:#000;color:#fff;padding:2px 6px;z-index:9}</style></head>
-<body><div class="lbl" id="lbl"></div><div class="row" id="row"></div>
+<style>body{margin:0;background:#777;font:13px monospace}.row{display:flex;gap:8px;padding:28px 8px 8px;align-items:flex-start}iframe{border:0;background:#fff;flex:none}.lbl{position:fixed;top:0;left:0;right:0;background:#000;color:#ff0;padding:4px 8px;z-index:9}</style></head>
+<body><div class="lbl" id="lbl" role="status">ready</div><div class="row" id="row" aria-hidden="true"></div>
 <script>
 const q=new URLSearchParams(location.search);
-const auto=+q.get('a')||0;let cur=0;const w=+q.get('w')||360,h=+q.get('h')||760,n=+q.get('n')||4,start=+q.get('s')||0,p=q.get('p')||'/',theme=q.get('t');
-document.getElementById('lbl').textContent=p+' w'+w+' from '+start;
-for(let i=0;i<n;i++){const f=document.createElement('iframe');f.width=w;f.height=h;f.src=p;
-f.onload=()=>{try{const d=f.contentWindow;if(theme){d.document.documentElement.dataset.theme=theme;}
-setTimeout(()=>d.scrollTo({top:start+i*h,behavior:'instant'}),600);}catch(e){}};
-document.getElementById('row').appendChild(f);}
-if(auto){let s=start;setInterval(()=>{const fr=[...document.querySelectorAll('iframe')];const H=fr[0].contentDocument.documentElement.scrollHeight;s+=n*h;if(s>=H){document.getElementById('lbl').textContent='END '+H;return;}fr.forEach((f,i)=>f.contentWindow.scrollTo({top:s+i*h,behavior:'instant'}));document.getElementById('lbl').textContent=p+' w'+w+' from '+s+' of '+H;},auto*1000);}
+const pages=(q.get('p')||'/,/about,/said,/shipped,/workflow-log,/god-crew,/colleges,/privacy-virtual-background.html,/nope').split(',');
+const widths=(q.get('w')||'360,768,1440').split(',').map(Number);
+const theme=q.get('t')||'';const H=820;
+let pi=+(q.get('pi')||0),wi=0,off=0,frames=[],total=0;
+function cfg(){const w=widths[wi];return {w,n:w<=400?4:(w<=800?2:1)};}
+function load(){const {w,n}=cfg();const row=document.getElementById('row');row.innerHTML='';frames=[];off=0;
+ for(let i=0;i<n;i++){const f=document.createElement('iframe');f.width=w;f.height=H;f.src=pages[pi];f.tabIndex=-1;
+  f.onload=()=>{try{const d=f.contentWindow;if(theme){d.localStorage.setItem('theme',theme);d.document.documentElement.dataset.theme=theme;d.dispatchEvent(new Event('themechange'));}
+   setTimeout(()=>{d.scrollTo({top:off+i*H,behavior:'instant'});total=d.document.documentElement.scrollHeight;lbl();},700);}catch(e){}};
+  row.appendChild(f);frames.push(f);}lbl();}
+function lbl(){const {w,n}=cfg();document.getElementById('lbl').textContent=`${pages[pi]} | w${w} | ${off}-${off+n*H} of ${total} | page ${pi+1}/${pages.length}`;}
+function next(){const {n}=cfg();off+=n*H;if(off>=total){wi++;if(wi>=widths.length){wi=0;pi++;if(pi>=pages.length){document.getElementById('lbl').textContent='ALL DONE';return;}}load();return;}
+ frames.forEach((f,i)=>f.contentWindow.scrollTo({top:off+i*H,behavior:'instant'}));lbl();}
+document.addEventListener('keydown',e=>{if(e.key==='n')next();if(e.key==='w'){wi++;if(wi>=widths.length){wi=0;pi++;}load();}});
+load();
 </script></body></html>
