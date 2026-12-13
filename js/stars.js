@@ -14,6 +14,11 @@
   var pointer = null, REACH = 140, PUSH = 40;
   // real stars are not all the same white
   var TINTS = [[255, 244, 230], [255, 251, 243], [243, 243, 255], [225, 234, 255], [255, 238, 216]];
+  // on the light theme the same sky is drawn as faint ink dots on paper
+  var INK = [20, 24, 38];
+  var light = false;
+  function readTheme() { light = document.documentElement.getAttribute('data-theme') === 'light'; }
+  readTheme();
   // One pre-drawn halo per tint, stamped with drawImage, so no gradient is built per star per frame.
   var HALO = 64;
   var halos = TINTS.map(function (t) {
@@ -64,8 +69,9 @@
       var r = s.r;
       if (s.flare > 0) { a += s.flare * 0.9; r += s.flare * s.r * 1.6; }
       if (a < 0.05) a = 0.05; if (a > 1) a = 1;
-      var x = s.x + s.ox, y = s.y + s.oy, t = s.tint;
-      if (r > 1.3 || s.flare > 0.1) {
+      var x = s.x + s.ox, y = s.y + s.oy, t = light ? INK : s.tint;
+      if (light) a *= 0.42;
+      if (!light && (r > 1.3 || s.flare > 0.1)) {
         // halo for the brighter ones
         var h = halos[s.ti];
         if (h) { ctx.globalAlpha = a * 0.35; ctx.drawImage(h, x - r * 4, y - r * 4, r * 8, r * 8); ctx.globalAlpha = 1; }
@@ -107,6 +113,7 @@
     window.addEventListener('mouseout', function (e) { if (!e.relatedTarget) pointer = null; });
   }
   window.addEventListener('resize', size);
+  window.addEventListener('themechange', function () { readTheme(); draw(performance.now()); });
   document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
   size(); start();
 })();

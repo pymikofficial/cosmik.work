@@ -1711,4 +1711,65 @@ html { scroll-padding-top: var(--nav-h); }
 .client-logos .client-logos-list > li::before { content: none; }
 .client-logos p.client-logos-label { font-size: 0.78rem; margin: 0 0 12px; }
 
+/* =====================================================================
+   Theme switch, 13 Dec 2026. Dark "Ink and starlight" stays the default.
+   Light is the same page printed on cream paper, ink type, same brick,
+   with the stars drawn as faint ink dots. Set on <html data-theme="light">.
+   ===================================================================== */
+.nav-right { display: flex; align-items: center; gap: 10px; }
+.nav-right .nav-cta { margin-right: 0; }
+.theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; border-radius: 6px; border: 1px solid var(--line-dark); background: transparent; color: var(--text-on-dark); cursor: pointer; position: relative; transition: border-color .2s ease, color .2s ease; }
+.theme-toggle:hover { border-color: var(--text-on-dark-2); }
+.theme-toggle::after { content: ""; position: absolute; inset: -5px; }
+.theme-toggle svg { width: 17px; height: 17px; display: block; }
+.theme-toggle .ic-moon { display: none; }
+[data-theme="light"] .theme-toggle .ic-sun { display: none; }
+[data-theme="light"] .theme-toggle .ic-moon { display: block; }
+@media (max-width: 820px) {
+  .nav-right { gap: 8px; }
+  .nav-right .nav-cta { margin-right: 0; }
+}
+@media (max-width: 380px) {
+  nav#nav { padding: 0 14px; }
+  .nav-right { gap: 6px; }
+  .nav-right .nav-cta { padding: .4rem .7rem; gap: 6px; }
+  .theme-toggle { width: 32px; height: 32px; }
+  .nav-toggle { width: 30px; }
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --ink: #F4F0E6;
+  --ink-2: #FBF9F4;
+  --paper: #F4F0E6;
+  --paper-2: #EBE6DA;
+  --text-on-dark: #141826;
+  --text-on-dark-2: #4F5463;
+  --text-on-light: #141826;
+  --text-on-light-2: #4F5463;
+  --accent: #A63F22;
+  --accent-bright: #B5452B;
+  --line-dark: rgba(20, 24, 38, .14);
+  --line-light: rgba(20, 24, 38, .14);
+}
+[data-theme="light"] nav#nav { background: rgba(244, 240, 230, .92); }
+[data-theme="light"] .mobile-menu { background: rgba(244, 240, 230, .98); }
+[data-theme="light"] .mobile-menu-close { border-color: var(--line-dark); }
+[data-theme="light"] .nav-cta { background: var(--text-on-dark); color: #F4F0E6; }
+[data-theme="light"] .nav-cta:hover { background: #000000; color: #F4F0E6; }
+[data-theme="light"] .nav-cta .dot { background: #E8785A; }
+[data-theme="light"] .btn-ghost { border-color: rgba(20, 24, 38, .32); }
+[data-theme="light"] .btn-ghost:hover { border-color: var(--text-on-dark); }
+[data-theme="light"] .btn-primary { background: #B5452B; color: #FFFFFF; }
+[data-theme="light"] .btn-primary:hover { background: #9E3B20; }
+[data-theme="light"] .mobile-menu-cta { background: #B5452B; color: #FFFFFF !important; }
+[data-theme="light"] .skip-link { color: #FFFFFF; }
+[data-theme="light"] .bip-project { background: rgba(255, 255, 255, .55); }
+[data-theme="light"] .bip-bar { background: repeating-linear-gradient(90deg, rgba(20, 24, 38, .10) 0 calc(100% / 30 - 3px), transparent calc(100% / 30 - 3px) calc(100% / 30)); }
+[data-theme="light"] .bip-table thead th { background: rgba(20, 24, 38, .04); }
+[data-theme="light"] .bip-pill-now { color: #FFFFFF; }
+[data-theme="light"] .tchip-tip { box-shadow: 0 10px 24px rgba(20, 24, 38, .14); }
+/* client marks are cream on transparent, so they print in ink on paper */
+[data-theme="light"] .client-logos-list img { filter: brightness(0); opacity: .78; }
+[data-theme="light"] .hero-banner { box-shadow: 0 1px 0 rgba(20, 24, 38, .06); }
 .nav-cta { white-space: nowrap; }
