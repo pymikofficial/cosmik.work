@@ -1773,3 +1773,10 @@ html { scroll-padding-top: var(--nav-h); }
 [data-theme="light"] .client-logos-list img { filter: brightness(0); opacity: .78; }
 [data-theme="light"] .hero-banner { box-shadow: 0 1px 0 rgba(20, 24, 38, .06); }
 .nav-cta { white-space: nowrap; }
+
+/* Nav: the full link row needs about 1120px with the CTA and theme switch, so the menu button takes over below that. */
+@media (min-width: 821px) and (max-width: 1120px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: flex; }
+  .nav-cta { margin-right: 0.5rem; }
+}
