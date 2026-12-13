@@ -1646,7 +1646,7 @@ html { scroll-padding-top: var(--nav-h); }
   .bip-table tbody th { grid-column: 2; grid-row: 1; }
   .bip-table td:nth-child(3) { grid-column: 2 / 4; grid-row: 2; color: var(--text-on-dark-2); }
   .bip-date { grid-column: 2 / 4; grid-row: 3; font-size: 13px; color: var(--text-on-dark-2); }
-  .bip-date::before { content: "Ready by "; }
+  .bip-date::before { content: "Order "; }
 }
 .bip-table td:nth-child(5) { width: 120px; }
 .bip-table td:last-child { width: 180px; }
