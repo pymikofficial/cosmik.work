@@ -157,3 +157,29 @@
   window.addEventListener('load', queue);
   update();
 })();
+
+// Theme switch. Dark is the default. A visitor who picks light keeps it on
+// every page and visit, through localStorage. The head of each page applies
+// the saved choice before first paint, so there is no flash.
+(function () {
+  const btn = document.getElementById('themeToggle');
+  const root = document.documentElement;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  function apply(theme) {
+    if (theme === 'light') root.setAttribute('data-theme', 'light');
+    else root.removeAttribute('data-theme');
+    if (meta) meta.setAttribute('content', theme === 'light' ? '#F4F0E6' : '#0B0F1A');
+    if (btn) {
+      btn.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+      btn.setAttribute('aria-label', theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+    }
+    window.dispatchEvent(new Event('themechange'));
+  }
+  apply(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    try { localStorage.setItem('theme', next); } catch (e) { /* private mode, the choice lasts for this page only */ }
+    apply(next);
+  });
+})();
