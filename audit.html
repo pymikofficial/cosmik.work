@@ -4,10 +4,11 @@
 <body><div class="lbl" id="lbl"></div><div class="row" id="row"></div>
 <script>
 const q=new URLSearchParams(location.search);
-const w=+q.get('w')||360,h=+q.get('h')||760,n=+q.get('n')||4,start=+q.get('s')||0,p=q.get('p')||'/',theme=q.get('t');
+const auto=+q.get('a')||0;let cur=0;const w=+q.get('w')||360,h=+q.get('h')||760,n=+q.get('n')||4,start=+q.get('s')||0,p=q.get('p')||'/',theme=q.get('t');
 document.getElementById('lbl').textContent=p+' w'+w+' from '+start;
 for(let i=0;i<n;i++){const f=document.createElement('iframe');f.width=w;f.height=h;f.src=p;
 f.onload=()=>{try{const d=f.contentWindow;if(theme){d.document.documentElement.dataset.theme=theme;}
 setTimeout(()=>d.scrollTo({top:start+i*h,behavior:'instant'}),600);}catch(e){}};
 document.getElementById('row').appendChild(f);}
+if(auto){let s=start;setInterval(()=>{const fr=[...document.querySelectorAll('iframe')];const H=fr[0].contentDocument.documentElement.scrollHeight;s+=n*h;if(s>=H){document.getElementById('lbl').textContent='END '+H;return;}fr.forEach((f,i)=>f.contentWindow.scrollTo({top:s+i*h,behavior:'instant'}));document.getElementById('lbl').textContent=p+' w'+w+' from '+s+' of '+H;},auto*1000);}
 </script></body></html>
