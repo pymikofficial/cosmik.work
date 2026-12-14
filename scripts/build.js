@@ -200,7 +200,7 @@ function renderPersonLd() {
         url: `${SITE}/`,
         image: `${SITE}/img/soumik-portrait.jpg`,
         jobTitle: 'RevOps Engineer',
-        description: 'RevOps Engineer at Floatbot and founder of CosmikWork, a one-person firm in Kolkata for AI training, business automation and local business tech. Works across Claude, OpenAI, Gemini and GitHub Copilot. Ex-Accenture, CampK12, Teach For India.',
+        description: 'RevOps Engineer at Floatbot and founder of CosmikWork, a one-person firm that works with clients worldwide on AI training, business automation and local business tech. Based in Kolkata. Works across Claude, OpenAI, Gemini and GitHub Copilot. Ex-Accenture, CampK12, Teach For India.',
         worksFor: [{ '@type': 'Organization', name: 'Floatbot', url: 'https://floatbot.ai' }, { '@type': 'Organization', name: 'CosmikWork', url: 'https://cosmik.work' }],
         email: ['mailto:soumik@cosmik.work', 'mailto:soumik2808@gmail.com'],
         address: {
