@@ -1,17 +1,17 @@
 # cosmik.work
 
-Personal site of Soumik Chatterjee, AI Engineer and Gen AI Trainer. AI automation, agents and GTM systems across Claude, OpenAI, Gemini and GitHub Copilot. Ex-Accenture, CampK12, Teach For India.
+Personal site of Soumik Chatterjee, RevOps Engineer at Floatbot and founder of CosmikWork. Ex-Accenture, CampK12, Teach For India.
 
 Static portfolio site. Netlify runs `npm run build` on every deploy, which runs the copy check first, and serves the repo root. Every push to `main` deploys. Building before committing is not needed. Edit a page, a partial or a data file, then push. Repo files that are not part of the site, such as `scripts/`, `data/`, `partials/`, this README and `package.json`, return 404 on the live site through rules at the top of `_redirects`.
 
 ## Homepage
 
-The homepage is one page read top to bottom, in this order. Hero, Selected work (TriageOps first), the 14 tools, a short About, two quotes, then Contact with the Calendly button. The nav links jump to those sections (`#work`, `#tools`, `#about`, `#said`, `#contact`) and `js/nav.js` marks the one in view. Each section ends with a link to its full page, the Workflow Log, Shipped, About and /said. The old /contact page now lives in the Contact section, and `_redirects` sends /contact, /contact.html and the retired workflows paths to `/#contact`. The privacy page keeps its address, the Chrome Web Store links to it.
+The homepage is one page read top to bottom, in this order. Hero, the tree (`#map`), Floatbot, CosmikWork with its lanes (`#training`, `#scaling`, `#local`), Selected work (TriageOps first), the 14 tools, a short About, two quotes, Build in public, then Contact with the Calendly button. The tree is the map of the page. Every node is a link to a section, a lane row or a page, so a new lane or row needs a node in the tree and a matching id. Node titles stay at four words or fewer and each lane keeps three short rows. The tool chips and the Claude Architect Log sit in `details.fold` elements, and `js/home.js` opens a fold when a link points inside it. The nav links jump to `#map`, `#work`, `#about`, `#said` and `#contact`, and `js/nav.js` marks the one in view. Each section ends with a link to its full page, the Workflow Log, Shipped, About and /said. The old /contact page now lives in the Contact section, and `_redirects` sends /contact, /contact.html and the retired workflows paths to `/#contact`. The privacy page keeps its address, the Chrome Web Store links to it.
 
 ## Commands
 
 - `npm run build`: stamps `partials/` into every page and renders `data/*.json` into Shipped and Workflow Log. Netlify runs this on deploy. Run it locally only to preview changes.
-- `npm run check`: copy linter for the house rules (no em or en dashes, semicolons, colons in prose, contractions, first or second person, US spellings, exclamation marks, phone numbers or retired terms). Netlify runs it before every build, so a failing check stops the deploy.
+- `npm run check`: copy linter for the house rules (no em or en dashes, semicolons, colons in prose, contractions, first or second person, US spellings, exclamation marks, phone numbers outside the homepage Hero and Contact sections, or retired terms). Netlify runs it before every build, so a failing check stops the deploy.
 - `npm run serve`: local preview at http://localhost:8080 with extensionless URLs and `_redirects` rules. Run `npm run build` first so the preview matches what Netlify will publish.
 
 ## Adding a tool

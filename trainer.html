@@ -15,9 +15,9 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
 <script>
-  /* Apply the saved theme before the page paints, the same choice as the rest of cosmik.work. */
+  /* Light is the default. Dark applies only when the visitor picked it, the same choice as the rest of cosmik.work. */
   try {
-    if (localStorage.getItem('theme') === 'light') {
+    if (localStorage.getItem('theme') !== 'dark') {
       document.documentElement.setAttribute('data-theme', 'light');
       var tm = document.querySelector('meta[name="theme-color"]');
       if (tm) tm.setAttribute('content', '#F4F0E6');
@@ -475,7 +475,7 @@
     <div class="container">
       <p class="eyebrow">A trainer who also builds</p>
       <h2 class="section-title" id="builds-title">He teaches what he ships</h2>
-      <p class="section-sub">Soumik is an AI RevOps and GTM Engineer at Floatbot, a US AI company, and runs CosmikWork, his AI automation practice. Teams learn from work he does every day.</p>
+      <p class="section-sub">Soumik is RevOps Engineer at Floatbot, a US AI company, and runs CosmikWork, his one-person firm. Teams learn from work he does every day.</p>
       <div class="stats">
         <div class="stat"><b>14</b><span>live AI tools built solo, 12 of them on the Claude API</span></div>
         <div class="stat"><b>896</b><span>automated tests run on every push in TriageOps, his AI service desk</span></div>

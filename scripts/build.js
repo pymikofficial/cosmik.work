@@ -38,7 +38,7 @@ const PAGES = [
   { file: 'index.html', active: 'home' },
   { file: 'about.html', active: 'about' },
   { file: 'said.html', active: 'said' },
-  { file: 'shipped.html', active: 'tools' },
+  { file: 'shipped.html', active: 'work' },
   { file: 'workflow-log.html', active: 'work' },
   { file: 'god-crew.html', active: 'work' },
   { file: 'privacy-virtual-background.html', active: 'privacy' },
@@ -199,8 +199,8 @@ function renderPersonLd() {
         name: 'Soumik Chatterjee',
         url: `${SITE}/`,
         image: `${SITE}/img/soumik-portrait.jpg`,
-        jobTitle: 'AI RevOps and GTM Engineer',
-        description: 'AI RevOps and GTM Engineer at Floatbot and founder of CosmikWork, an AI automation practice in Kolkata. Builds AI automation, agents and GTM systems across Claude, OpenAI, Gemini and GitHub Copilot. Ex-Accenture, CampK12, Teach For India.',
+        jobTitle: 'RevOps Engineer',
+        description: 'RevOps Engineer at Floatbot and founder of CosmikWork, a one-person firm in Kolkata for AI training, business automation and local business tech. Works across Claude, OpenAI, Gemini and GitHub Copilot. Ex-Accenture, CampK12, Teach For India.',
         worksFor: [{ '@type': 'Organization', name: 'Floatbot', url: 'https://floatbot.ai' }, { '@type': 'Organization', name: 'CosmikWork', url: 'https://cosmik.work' }],
         email: ['mailto:soumik@cosmik.work', 'mailto:soumik2808@gmail.com'],
         address: {
@@ -287,6 +287,7 @@ function navTokens(active) {
   return {
     BASE: home ? '' : '/',
     HOME_HREF: home ? '#hero' : '/',
+    MAP_CLASS: cls('map'),
     WORK_CLASS: cls('work'),
     BIP_CLASS: cls('build-in-public'),
     TOOLS_CLASS: cls('tools'),

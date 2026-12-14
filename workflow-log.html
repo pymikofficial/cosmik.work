@@ -31,7 +31,7 @@
 <link rel="preload" href="/fonts/fraunces-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/style.css?v=20261213i">
-<script>try{if(localStorage.getItem('theme')==='light'){document.documentElement.setAttribute('data-theme','light');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#F4F0E6')}}catch(e){}</script>
+<script>try{if(localStorage.getItem('theme')!=='dark'){document.documentElement.setAttribute('data-theme','light');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#F4F0E6')}}catch(e){}</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -55,8 +55,8 @@
       "name": "Soumik Chatterjee",
       "url": "https://cosmik.work/",
       "image": "https://cosmik.work/img/soumik-portrait.jpg",
-      "jobTitle": "AI RevOps and GTM Engineer",
-      "description": "AI RevOps and GTM Engineer at Floatbot and founder of CosmikWork, an AI automation practice in Kolkata. Builds AI automation, agents and GTM systems across Claude, OpenAI, Gemini and GitHub Copilot. Ex-Accenture, CampK12, Teach For India.",
+      "jobTitle": "RevOps Engineer",
+      "description": "RevOps Engineer at Floatbot and founder of CosmikWork, a one-person firm in Kolkata for AI training, business automation and local business tech. Works across Claude, OpenAI, Gemini and GitHub Copilot. Ex-Accenture, CampK12, Teach For India.",
       "worksFor": [
         {
           "@type": "Organization",
@@ -153,18 +153,16 @@
 <nav id="nav" aria-label="Primary">
   <a href="/" class="logo" data-testid="nav-logo" aria-label="Soumik Chatterjee home">soumik<span>chatterjee</span></a>
   <div class="nav-links">
+    <a href="/#map" class="" data-section="map" data-testid="nav-map">What he does</a>
     <a href="/#work" class="active" data-section="work" data-testid="nav-work">Work</a>
-    <a href="/#tools" class="" data-section="tools" data-testid="nav-tools">Tools</a>
     <a href="/#about" class="" data-section="about" data-testid="nav-about">About</a>
     <a href="/#said" class="" data-section="said" data-testid="nav-said">Testimonials</a>
-    <a href="/trainer" data-testid="nav-training">Training</a>
     <a href="/#contact" class="" data-section="contact" data-testid="nav-contact">Contact</a>
     <a href="/assets/docs/soumik-chatterjee-cv.pdf?v=20261210a" target="_blank" rel="noopener" data-testid="nav-cv">CV<span class="visually-hidden"> (opens in a new tab)</span></a>
-    <a href="/#build-in-public" class="" data-section="build-in-public" data-testid="nav-bip">Build in public</a>
   </div>
   <div class="nav-right">
     <a href="/#contact" class="nav-cta" data-testid="nav-cta"><span class="dot" aria-hidden="true"></span>Talk to Soumik</a>
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false" data-testid="theme-toggle">
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="true" data-testid="theme-toggle">
       <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
       <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/></svg>
     </button>
@@ -179,13 +177,11 @@
 <div class="mobile-menu" id="mobileMenu" aria-hidden="true" inert>
   <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">&#10005;</button>
   <nav class="mobile-menu-links" aria-label="Mobile">
+    <a href="/#map" class="" data-section="map" data-testid="mnav-map">What he does</a>
     <a href="/#work" class="active" data-section="work" data-testid="mnav-work">Work</a>
-    <a href="/#tools" class="" data-section="tools" data-testid="mnav-tools">Tools</a>
     <a href="/#about" class="" data-section="about" data-testid="mnav-about">About</a>
     <a href="/#said" class="" data-section="said" data-testid="mnav-said">Testimonials</a>
-    <a href="/trainer" data-testid="mnav-training">Training</a>
     <a href="/assets/docs/soumik-chatterjee-cv.pdf?v=20261210a" target="_blank" rel="noopener" data-testid="mnav-cv">CV<span class="visually-hidden"> (opens in a new tab)</span></a>
-    <a href="/#build-in-public" class="" data-section="build-in-public" data-testid="mnav-bip">Build in public</a>
     <a href="/#contact" class="mobile-menu-cta" data-section="contact" data-testid="mnav-cta">Talk to Soumik &#8594;</a>
   </nav>
 </div>
@@ -405,7 +401,7 @@
 
 <!-- FOOTER:START -->
 <footer>
-  <div><span class="fl">© 2026 Soumik Chatterjee</span> · AI RevOps and GTM Engineer · Founder, CosmikWork · Gen AI Trainer</div>
+  <div><span class="fl">© 2026 Soumik Chatterjee</span> · RevOps Engineer, Floatbot · Founder, CosmikWork</div>
   <div><a href="mailto:soumik@cosmik.work">soumik@cosmik.work</a> · <a href="mailto:soumik2808@gmail.com">soumik2808@gmail.com</a> · <a href="https://www.linkedin.com/in/soumikaispecialist/" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a> · <a href="https://github.com/pymikofficial" target="_blank" rel="noopener">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></div>
 </footer>
 <!-- FOOTER:END -->

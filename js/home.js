@@ -30,6 +30,9 @@
     var timer = 0;
     window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(align, 120); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(align);
+    // The chips sit in a fold, so their sizes are only known once it opens.
+    var fold = box.closest('details');
+    if (fold) fold.addEventListener('toggle', align);
 
     function closeAll(except) {
       wraps.forEach(function (w) {
@@ -92,4 +95,21 @@
     var block = fig.closest('.case');
     if (block) block.classList.add('has-video');
   }
+})();
+
+/* Folds. A link to something inside a closed fold opens it first, so old
+   links to a post or a tool row still land on the right line. */
+(function () {
+  function reveal() {
+    var id = (location.hash || '').slice(1);
+    if (!id) return;
+    var el = document.getElementById(id);
+    var fold = el && el.closest ? el.closest('details.fold') : null;
+    if (fold && !fold.open) {
+      fold.open = true;
+      el.scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange', reveal);
+  reveal();
 })();

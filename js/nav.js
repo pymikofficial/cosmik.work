@@ -158,7 +158,7 @@
   update();
 })();
 
-// Theme switch. Dark is the default. A visitor who picks light keeps it on
+// Theme switch. Light is the default. A visitor who picks dark keeps it on
 // every page and visit, through localStorage. The head of each page applies
 // the saved choice before first paint, so there is no flash.
 (function () {
