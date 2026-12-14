@@ -15,9 +15,9 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
 <script>
-  /* Apply the saved theme before the page paints, the same choice as the rest of cosmik.work. */
+  /* Light is the default. Dark applies only when the visitor picked it, the same choice as the rest of cosmik.work. */
   try {
-    if (localStorage.getItem('theme') === 'light') {
+    if (localStorage.getItem('theme') !== 'dark') {
       document.documentElement.setAttribute('data-theme', 'light');
       var tm = document.querySelector('meta[name="theme-color"]');
       if (tm) tm.setAttribute('content', '#F4F0E6');

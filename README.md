@@ -11,7 +11,7 @@ The homepage is one page read top to bottom, in this order. Hero, the tree (`#ma
 ## Commands
 
 - `npm run build`: stamps `partials/` into every page and renders `data/*.json` into Shipped and Workflow Log. Netlify runs this on deploy. Run it locally only to preview changes.
-- `npm run check`: copy linter for the house rules (no em or en dashes, semicolons, colons in prose, contractions, first or second person, US spellings, exclamation marks, phone numbers or retired terms). Netlify runs it before every build, so a failing check stops the deploy.
+- `npm run check`: copy linter for the house rules (no em or en dashes, semicolons, colons in prose, contractions, first or second person, US spellings, exclamation marks, phone numbers outside the homepage Hero and Contact sections, or retired terms). Netlify runs it before every build, so a failing check stops the deploy.
 - `npm run serve`: local preview at http://localhost:8080 with extensionless URLs and `_redirects` rules. Run `npm run build` first so the preview matches what Netlify will publish.
 
 ## Adding a tool

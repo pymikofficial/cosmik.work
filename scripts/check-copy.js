@@ -15,7 +15,7 @@
 // The privacy page body is a copy of the published extension policy, so only
 // its head is checked for style.
 // Phone numbers. The only number allowed is +91 84202 70119, and only in the
-// homepage Contact section and in scripts/cv.py. Link targets (href) are
+// homepage Hero (as the WhatsApp button) and Contact sections and in scripts/cv.py. Link targets (href) are
 // checked too, so a tel: or wa.me link elsewhere fails. Retired numbers are
 // blocked in every tracked text file, wherever they appear.
 
@@ -35,7 +35,7 @@ const POLICY_BODY_EXEMPT = new Set(['privacy-virtual-background.html']);
 const PHONE_NUMBER = '8420270119';
 const PHONE_ALLOWED = new Map([
   ['scripts/cv.py', { number: PHONE_NUMBER }],
-  ['index.html', { number: PHONE_NUMBER, section: /<section id="contact"[\s\S]*?<\/section>/ }],
+  ['index.html', { number: PHONE_NUMBER, sections: [/<section id="hero"[\s\S]*?<\/section>/, /<section id="contact"[\s\S]*?<\/section>/] }],
 ]);
 // Retired numbers, blocked in every tracked text file. This file is skipped.
 const PHONE_BLOCKED = ['8240238610'];
@@ -54,21 +54,25 @@ const US_SPELLING = /\b\w*(organiz|optimiz|prioritiz|standardiz|personaliz|summa
 const SPELLING_OK = /Cold Outreach Personalizer|GitHub Profile Summarizer|cold-outreach-personalizer|github-profile-summarizer|"@type": "[A-Za-z]+"/g;
 const PHONE = /(?:wa\.me\/|\btel:)?(?:\+\d{1,3}[\s-]?)?(?:\d[\s-]?){9,}\d|wa\.me\/|\btel:/gi;
 
-// The 0-based line range a file may carry its allowed number on, or null.
+// The 0-based line ranges a file may carry its allowed number on, or null.
 function allowedLines(raw, rel) {
   const rule = PHONE_ALLOWED.get(rel);
   if (!rule) return null;
-  if (!rule.section) return { number: rule.number, from: 0, to: Infinity };
-  const m = raw.match(rule.section);
-  if (!m) return null;
-  const from = raw.slice(0, m.index).split('\n').length - 1;
-  return { number: rule.number, from, to: from + m[0].split('\n').length - 1 };
+  if (!rule.sections) return { number: rule.number, ranges: [[0, Infinity]] };
+  const ranges = [];
+  for (const re of rule.sections) {
+    const m = raw.match(re);
+    if (!m) continue;
+    const from = raw.slice(0, m.index).split('\n').length - 1;
+    ranges.push([from, from + m[0].split('\n').length - 1]);
+  }
+  return ranges.length ? { number: rule.number, ranges } : null;
 }
 
 // Phone-like matches in a line, minus the allowed number where it is allowed.
 function phoneHits(text, i, allowed) {
   return (text.match(PHONE) || []).filter((m) => {
-    if (!allowed || i < allowed.from || i > allowed.to) return true;
+    if (!allowed || !allowed.ranges.some(([from, to]) => i >= from && i <= to)) return true;
     const digits = m.replace(/\D/g, '');
     return digits !== allowed.number && digits !== '91' + allowed.number;
   });
