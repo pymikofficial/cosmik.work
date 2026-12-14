@@ -105,13 +105,13 @@ S.append(Paragraph(
 section('EXPERIENCE')
 
 role('RevOps Engineer', 'Dec 2026 to present',
-     'Floatbot (US conversational AI for insurance, lending and healthcare) | Remote | Full time, US shift', [
-    'Owns <b>tools, automation and AI workflows</b> across the sales, marketing and BDR teams, helping Floatbot scale outreach without '
-    'adding headcount, and is HubSpot admin for a <b>21-person GTM team</b>.',
-    'In week one, tiered a <b>6,468-contact campaign</b> into send, verify, hold and remove, and fixed the verification and pacing gaps '
-    'behind its bounces, so the first <b>179 emails went out with 0 bounces</b>.',
-    'Built a <b>120 A-grade account</b> tracker (67 untouched since September, 34 with no owner), a Clay pilot with '
-    '<b>84% validated emails</b> and a Claude flow for <b>200 LinkedIn invites a week</b>.',
+     'Floatbot (US conversational AI for insurance, lending and healthcare) | Remote | Full time', [
+    'Started by owning <b>tools and automation</b> for sales, marketing and other verticals. Owner of all tools, including '
+    '<b>HubSpot, Clay and Claude</b>, and admin for the GTM team.',
+    'Early on, tiered a <b>6,000+ contact campaign</b> into send, verify, hold and remove, and fixed the verification and pacing gaps '
+    'behind its bounces, so the first <b>150+ emails went out with 0 bounces</b>.',
+    'Built an <b>A-grade account tracker</b>, ran a Clay pilot with <b>80%+ validated emails</b> and built a '
+    '<b>Claude flow for LinkedIn invites</b>.',
 ])
 
 role('Founder, AI Automation and GTM Systems', 'Feb 2026 to present',
