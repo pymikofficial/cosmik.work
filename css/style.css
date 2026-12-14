@@ -1780,3 +1780,115 @@ html { scroll-padding-top: var(--nav-h); }
   .nav-toggle { display: flex; }
   .nav-cta { margin-right: 0.5rem; }
 }
+
+/* =====================================================================
+   Homepage tree, 14 Dec 2026. One job and one firm, drawn as a tree under
+   the hero. Every node is a link. Lines only, no boxes. On a phone it is a
+   plain indented tree. On a wide screen the two branches and the three
+   lanes sit side by side.
+   ===================================================================== */
+:root { --tree-line: rgba(242, 238, 227, .34); }
+[data-theme="light"] { --tree-line: rgba(20, 24, 38, .34); }
+#hero .hero-sub { margin-bottom: 22px; }
+#map.section-tight, #floatbot.section-tight, #cosmikwork.section-tight, #build-in-public.section-tight { padding-top: clamp(32px, 4vw, 44px); padding-bottom: clamp(32px, 4vw, 44px); }
+#map.section-tight { padding-top: 8px; }
+#map h2.section-title { margin-bottom: 8px; }
+.tree-hint { color: var(--text-on-dark-2); font-size: 1rem; line-height: 1.5; margin-bottom: 22px; }
+.tree { display: block; }
+.tree ul { list-style: none; margin: 0; padding: 0; }
+.tree a { display: block; color: var(--text-on-dark); line-height: 1.3; }
+.tree a:hover .tree-name, .tree a:focus-visible .tree-name, .tree-l3 a:hover, .tree-root:hover { color: var(--accent-bright); }
+[data-theme="light"] .tree a:hover .tree-name, [data-theme="light"] .tree-l3 a:hover, [data-theme="light"] .tree-root:hover { color: var(--accent); }
+.tree-root { font-family: 'Fraunces', Georgia, serif; font-size: 1.45rem; padding: 6px 0 12px; }
+.tree-kicker { display: block; font-size: 13px; color: var(--text-on-dark-2); margin-bottom: 3px; }
+.tree-name { display: block; }
+.tree-l1 > li > a .tree-name { font-family: 'Fraunces', Georgia, serif; font-size: 1.3rem; }
+.tree-l2 > li > a .tree-name { font-weight: 600; font-size: 1.06rem; }
+.tree-l3 a { font-size: 1rem; text-decoration: underline; text-decoration-color: var(--tree-line); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.tree-l3 li { position: relative; padding-left: 24px; }
+.tree-l3 li::before { content: ""; position: absolute; left: 0; top: 0; width: 15px; height: 23px; border-left: 1px solid var(--tree-line); border-bottom: 1px solid var(--tree-line); }
+.tree-l3 li::after { content: ""; position: absolute; left: 0; top: 23px; bottom: 0; border-left: 1px solid var(--tree-line); }
+.tree-l3 li:last-child::after { content: none; }
+.tree-l3 a { padding: 12px 0; }
+
+/* Phone and tablet: an indented tree, each level one step in. */
+@media (max-width: 899px) {
+  .tree-l1, .tree-l2 { padding-left: 2px; }
+  .tree-l1 > li, .tree-l2 > li { position: relative; padding-left: 24px; }
+  .tree-l1 > li::before, .tree-l2 > li::before { content: ""; position: absolute; left: 0; top: 0; width: 15px; height: 24px; border-left: 1px solid var(--tree-line); border-bottom: 1px solid var(--tree-line); }
+  .tree-l1 > li::after, .tree-l2 > li::after { content: ""; position: absolute; left: 0; top: 24px; bottom: 0; border-left: 1px solid var(--tree-line); }
+  .tree-l1 > li:last-child::after, .tree-l2 > li:last-child::after { content: none; }
+  .tree-l1 > li > a { padding: 12px 0 10px; }
+  .tree-l2 > li > a { padding: 13px 0 9px; }
+  .tree-l2 { margin-top: 2px; }
+  .tree-l3 { padding-left: 2px; }
+  /* Two-line nodes: the elbow meets the name, not the small label above it. */
+  .tree-l1 > li::before { height: 42px; }
+  .tree-l1 > li::after { top: 42px; }
+}
+
+/* Wide screens: branches side by side, joined by one bar. */
+@media (min-width: 900px) {
+  .tree-root { padding-bottom: 14px; }
+  .tree-l1 { display: grid; grid-template-columns: minmax(250px, 1fr) minmax(0, 3fr); }
+  .tree-l2 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tree-l1 > li, .tree-l2 > li { border-top: 1px solid var(--tree-line); }
+  .tree-l1 > li:last-child, .tree-l2 > li:last-child { border-top-color: transparent; }
+  .tree-l1 > li > a, .tree-l2 > li > a { border-left: 1px solid var(--tree-line); padding: 20px 20px 14px 18px; }
+  .tree-l2 > li > a { padding-bottom: 10px; }
+  .tree-l3 { padding-right: 16px; }
+  .tree-l3 a { padding: 10px 0; }
+  .tree-l3 li::before { height: 21px; }
+  .tree-l3 li::after { top: 21px; }
+}
+
+/* Lane sections. Title on the left, three short lines on the right. */
+.lane-block { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 12px 56px; padding: 34px 0; border-top: 1px solid var(--line-dark); }
+.lane-block-top { border-top: 0; padding-top: 0; }
+.lane-block .section-eyebrow { margin-bottom: 10px; }
+.lane-block h2.section-title { margin-bottom: 0; }
+.lane-title { font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: clamp(1.4rem, 2.4vw, 1.8rem); line-height: 1.2; margin-bottom: 10px; }
+.lane-note { color: var(--text-on-dark-2); font-size: .98rem; line-height: 1.55; max-width: 44ch; }
+.lane-lines { list-style: none; margin: 0; padding: 0; }
+.lane-lines li, .lane-rows > div { padding: 13px 0; border-top: 1px solid var(--line-dark); font-size: 1.0625rem; line-height: 1.55; max-width: 68ch; }
+.lane-lines li:first-child, .lane-rows > div:first-child { border-top: 0; padding-top: 2px; }
+.lane-rows { margin: 0; }
+.lane-rows dt { font-weight: 600; color: var(--text-on-dark); margin-bottom: 2px; }
+.lane-rows dd { margin: 0; color: var(--text-on-dark-2); }
+.lane-rows dd .text-link { white-space: nowrap; }
+.lane-body .lane-link { margin-top: 8px; }
+#training, #scaling, #local, .lane-rows > div { scroll-margin-top: calc(var(--nav-h) + 12px); }
+@media (max-width: 860px) {
+  .lane-block { grid-template-columns: 1fr; gap: 14px; padding: 28px 0; }
+  .lane-block-top { padding-top: 0; }
+  .lane-rows dd .text-link { white-space: normal; }
+}
+
+/* Folds. Long detail sits behind one tap. */
+.fold { margin-top: 22px; border-top: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark); }
+.fold > summary { cursor: pointer; padding: 15px 0; font-weight: 600; color: var(--text-on-dark); list-style: none; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::before { content: "+"; display: inline-block; width: 20px; color: var(--accent); font-weight: 700; }
+.fold[open] > summary::before { content: "\2013"; }
+.fold[open] { padding-bottom: 20px; }
+#tools .fold .tool-eras { margin-top: 6px; }
+#bip-fold .bip-project { margin-top: 8px; }
+
+/* Contact: buttons on the left, the four ways on the right. */
+#contact .hire-primary { border-top: 0; padding: 0; }
+#contact .hire-secondary { padding-top: 0; border-top: 0; }
+#contact .ways-list { margin-top: 0; }
+#contact .hire-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px 48px; align-items: start; }
+@media (max-width: 880px) { #contact .hire-grid { grid-template-columns: 1fr; } }
+
+/* Hero on a phone: the two buttons share one row, so the tree starts sooner. */
+@media (max-width: 640px) {
+  #hero { padding-top: 28px; padding-bottom: 20px; }
+  #hero .btn-row { flex-direction: row; align-items: center; gap: 10px; }
+  #hero .btn-row .btn { flex: 1 1 0; justify-content: center; padding-left: 12px; padding-right: 12px; }
+}
+@media (max-width: 640px) {
+  #hero h1.hero-title { font-size: 1.72rem; line-height: 1.12; margin-bottom: 14px; }
+  #hero .hero-sub { font-size: 1rem; margin-top: 0; margin-bottom: 18px; }
+  #hero .hero-banner { margin-bottom: 16px; }
+}

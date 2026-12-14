@@ -1,10 +1,10 @@
 # Soumik Chatterjee
 
-> AI RevOps and GTM Engineer at Floatbot and founder of CosmikWork, an AI automation practice in Kolkata. Builds AI automation, agents and GTM systems across Claude, OpenAI, Gemini and GitHub Copilot. Built TriageOps, an AI service desk, with Claude Code.
+> RevOps Engineer at Floatbot and founder of CosmikWork, a one-person firm in Kolkata. CosmikWork covers AI training for colleges and companies, scaling businesses through tech, and local business tech. Built TriageOps, an AI service desk, with Claude Code.
 
-RevOps Engineer at Floatbot, full time and remote, since Dec 2026, owning tools, automation and AI workflows across sales, marketing and BDR, and HubSpot admin for a 21-person GTM team. First week results include a 6,468-contact campaign tiered and fixed so the first 179 emails went out with 0 bounces, and a Clay pilot with 84% validated work emails. Founder of CosmikWork since Feb 2026, with client work for God Crew (Toronto), Navgurukul Foundation and Vokido (UK). Gen AI Corporate Trainer since Sep 2026, with Simplilearn (Oxford Programmes in AI) and Masters' Union, and founder of the learning platform 99python.ai (https://www.99python.ai). Ex-Accenture, CampK12, Teach For India.
+RevOps Engineer at Floatbot, full time, since Dec 2026, owning tools, automation and AI workflows across sales, marketing and BDR, and HubSpot admin for a 21-person GTM team. First week results include a 6,468-contact campaign tiered and fixed so the first 179 emails went out with 0 bounces, and a Clay pilot with 84% validated work emails. Founder of CosmikWork since Feb 2026, with client work for God Crew (Toronto), Navgurukul Foundation and Vokido (UK). Gen AI Corporate Trainer since Sep 2026, with Simplilearn (Oxford Programmes in AI) and Masters' Union, and founder of the learning platform 99python.ai (https://www.99python.ai). Ex-Accenture, CampK12, Teach For India.
 
-CosmikWork takes on fixed-scope AI automation, agents and GTM systems projects for founders and business teams, and Gen AI training in Kolkata or online.
+CosmikWork takes contract and invoiced work. AI Training, for colleges, universities, companies and training partners, paid by the institution. Scaling Businesses Through Tech, with lead and pipeline engines, workflow automation, and CRM, reporting and dashboards for founders and business teams. Local Business Tech and Other Work, with websites and social pages for local businesses, small automations and 99python.ai. Every job has a fixed scope and a fixed price. CosmikWork takes no voice AI or chatbot work.
 
 ## Results
 
@@ -19,7 +19,9 @@ CosmikWork takes on fixed-scope AI automation, agents and GTM systems projects f
 
 ## Pages
 
-- [Home](https://cosmik.work/): one page with TriageOps and his work at God Crew, CampK12 and Accenture, the Build in public section (Project 01 is the Claude Architect Log, started 7 Nov 2026, four Claude builds and 30 posts while preparing for the Claude Certified Architect, Foundations exam), the 14 tools grouped by the work they replace, a short About, two quotes and contact details
+- [Home](https://cosmik.work/): one page that opens with a tree of what he does, his full-time job at Floatbot and the CosmikWork lanes, then selected work, the 14 tools, a short About, two quotes, the Build in public log and contact details
+- [Training programmes](https://cosmik.work/trainer): Gen AI and Claude training for business teams, tech teams and colleges
+- [College outline](https://cosmik.work/colleges): Claude and OpenAI for students, four levels from novice to placement ready
 - [About](https://cosmik.work/about): where he has worked, with dates
 - [Shipped](https://cosmik.work/shipped): the 14 live tools
 - [God Crew case study](https://cosmik.work/god-crew): nine prospecting pipelines and one live sales dashboard at God Crew, Toronto, with the numbers
