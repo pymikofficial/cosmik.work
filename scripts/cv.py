@@ -104,7 +104,7 @@ S.append(Paragraph(
 # ---------- experience ----------
 section('EXPERIENCE')
 
-role('RevOps Engineer', 'Dec 2026 to present',
+role('AI RevOps Engineer', 'Dec 2026 to present',
      'Floatbot (US conversational AI for insurance, lending and healthcare) | Remote | Full time', [
     'Started by owning <b>tools and automation</b> for sales, marketing and other verticals. Owner of all tools, including '
     '<b>HubSpot, Clay and Claude</b>, and admin for the GTM team.',
