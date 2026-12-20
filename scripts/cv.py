@@ -161,7 +161,7 @@ role('Recruitment and Operations Manager', 'Mar 2020 to Apr 2023',
     'Matched instructors to clients across five countries, holding <b>90%+ client retention for 3 years</b>, including saving a US '
     'customer\'s year-long subscription with a bilingual instructor.',
     'Used SQL and LeadSquared CRM heavily for 3 years, and worked with the teams building and maintaining the student LMS.',
-    'Also taught school students coding online as a part-time instructor from Apr 2020 to Mar 2021.',
+    'Also taught school students coding online as an instructor from Apr 2020 to Mar 2021.',
 ])
 
 role('Senior Software Engineering Analyst', 'Apr 2015 to Mar 2019',
