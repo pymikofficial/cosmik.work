@@ -2,7 +2,7 @@
 
 > Soumik Chatterjee is an AI trainer who builds, based in Kolkata. Through CosmikWork, his one-person firm, he runs in-person AI bootcamps for companies in India and abroad, and takes small local businesses online with AI under the name AI Local Buzz. He is also an AI RevOps Engineer at Floatbot.
 
-CosmikWork has two lanes. AI Training is in-person AI bootcamps for companies, at the company's own office in India or abroad, with travel, stay and food covered by the host company. Live online sessions are available too. The curriculum runs from novice to expert in four levels, with Claude first and ChatGPT, Gemini and GitHub Copilot alongside, taught in English, Bengali or Hindi. AI Local Buzz takes tea stalls, salons and small shops online with AI, one at a time. Soumik builds each website with Claude, sorts out the Google listing and keeps both up to date. The count is 2 of 99 businesses in Kolkata so far, and the plan is to add more cities as his bootcamps travel.
+CosmikWork has two lanes. AI Training is in-person AI bootcamps for companies, at the company's own office in India or abroad, with travel, stay and food covered by the host company. Live online sessions are available too. The curriculum is 12 hands-on labs of 3 hours each in four levels, from novice to expert, with Claude as the main tool and ChatGPT, Microsoft Copilot or Gemini where the company already uses one. It is taught in English, Bengali or Hindi. AI Local Buzz takes tea stalls, salons and small shops online with AI, one at a time. Soumik builds each website with Claude, sorts out the Google listing and keeps both up to date. The count is 2 of 99 businesses in Kolkata so far, and the plan is to add more cities as his bootcamps travel.
 
 The plan is for each lane to feed the other. When a company hosts a bootcamp in its city, Soumik also helps one local business there go online.
 
@@ -21,12 +21,12 @@ The plan is for each lane to feed the other. When a company hosts a bootcamp in 
 ## AI Local Buzz, Kolkata
 
 - Jogadar Chayer Dokan, a tea stall by the 14 No. bus stand in Behala, over seventy years old. Website in Bengali and English at https://jogadar-chayer-dokan.netlify.app/
-- Trendy Family Salon, a family salon near South City Mall. Website with the price menu and WhatsApp booking at https://trendy-family-salon.netlify.app/
+- Trendy Family Salon, a family salon near South City Mall. Website with the services menu and WhatsApp booking at https://trendy-family-salon.netlify.app/
 
 ## Pages
 
 - [Home](https://cosmik.work/): one line on Soumik, two doors to AI Training and AI Local Buzz, and contact details
-- [AI Training](https://cosmik.work/ai-training): in-person AI bootcamps for companies, the four-level curriculum, formats, teaching record and FAQ
+- [AI Training](https://cosmik.work/ai-training): in-person AI bootcamps for companies, the 12 hands-on labs, formats, teaching record and FAQ
 - [AI Local Buzz](https://cosmik.work/ai-local-buzz): the idea, the count, the places and how an owner can join
 - [AI Local Buzz, Kolkata](https://cosmik.work/ai-local-buzz/kolkata): the Kolkata businesses so far, each with before, what was built, how AI helped and now
 - [College outline](https://cosmik.work/colleges): Claude and OpenAI for students, four levels from novice to placement ready

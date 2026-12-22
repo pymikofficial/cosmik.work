@@ -9,7 +9,7 @@ Static site. Netlify runs `npm run build` on every deploy, which runs the copy c
 The site has two lanes and nothing else is sold on it. No page shows a price.
 
 - `/` (`index.html`). One line on Soumik, two doors, one line on how the lanes feed each other, one line of proof, then Contact with the Calendly button.
-- `/ai-training` (`ai-training.html`). In-person AI bootcamps for companies. Formats, the four-level curriculum, teaching record, builds, testimonials, FAQ and contact. The old `/trainer` address redirects here.
+- `/ai-training` (`ai-training.html`). In-person AI bootcamps for companies. Formats, the 12 hands-on labs in four levels, teaching record, builds, testimonials, FAQ and contact. The old `/trainer` address redirects here.
 - `/ai-local-buzz` (`ai-local-buzz.html`). The idea, the running count, the list of places and how an owner can join.
 - `/ai-local-buzz/kolkata` (`ai-local-buzz-kolkata.html`). The Kolkata businesses, each with before, what was built, how AI helped and now.
 
