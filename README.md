@@ -1,29 +1,45 @@
 # cosmik.work
 
-Personal site of Soumik Chatterjee, AI RevOps Engineer at Floatbot and founder of CosmikWork. Ex-Accenture, CampK12, Teach For India.
+Personal site of Soumik Chatterjee, the AI trainer who builds. Founder of CosmikWork and AI RevOps Engineer at Floatbot. Ex-Accenture, CampK12, Teach For India.
 
-Static portfolio site. Netlify runs `npm run build` on every deploy, which runs the copy check first, and serves the repo root. Every push to `main` deploys. Building before committing is not needed. Edit a page, a partial or a data file, then push. Repo files that are not part of the site, such as `scripts/`, `data/`, `partials/`, this README and `package.json`, return 404 on the live site through rules at the top of `_redirects`.
+Static site. Netlify runs `npm run build` on every deploy, which runs the copy check first, and serves the repo root. Every push to `main` deploys. Building before committing is not needed. Edit a page, a partial or a data file, then push. Repo files that are not part of the site, such as `scripts/`, `data/`, `partials/`, this README and `package.json`, return 404 on the live site through rules at the top of `_redirects`.
 
-## Homepage
+## Two lanes
 
-The homepage is one short page read top to bottom, in this order. Hero, What he does (`#offer`), How to start (`#start`, the pilot and retainer terms), Proof (`#work`, TriageOps first, then God Crew, the track record and one quote), then Contact with the Calendly button. The nav jumps to `#offer`, `#start`, `#work` and `#contact`, and `js/nav.js` marks the one in view. About, Testimonials, Shipped and the Workflow Log stay live as their own pages and are linked from the footer. Dark is the default theme, and the toggle keeps a visitor's choice of light. `_redirects` sends /contact, /contact.html and the retired workflows paths to `/#contact`. The privacy page keeps its address, the Chrome Web Store links to it.
+The site has two lanes and nothing else is sold on it. No page shows a price.
+
+- `/` (`index.html`). One line on Soumik, two doors, one line on how the lanes feed each other, one line of proof, then Contact with the Calendly button.
+- `/ai-training` (`ai-training.html`). In-person AI bootcamps for companies. Formats, the 12 hands-on labs in four levels, teaching record, builds, testimonials, FAQ and contact. The old `/trainer` address redirects here.
+- `/ai-local-buzz` (`ai-local-buzz.html`). The idea, the running count, the list of places and how an owner can join.
+- `/ai-local-buzz/kolkata` (`ai-local-buzz-kolkata.html`). The Kolkata businesses, each with before, what was built, how AI helped and now.
+
+The nav is AI Training, AI Local Buzz, About, Contact and CV. Colleges, Testimonials, Tools and the God Crew case study stay live and are linked from the footer. Each of the four pages above ends with its own `#contact` section, so its Contact links stay on the page. On every other page they go to `/#contact`. That is set per page with `ownContact` in `scripts/build.js`. Dark is the default theme, and the toggle keeps a visitor's choice of light. `_redirects` sends /contact, /contact.html and the retired workflows paths to `/#contact`. The privacy page keeps its address, the Chrome Web Store links to it.
+
+## Adding a business to AI Local Buzz
+
+1. Add a 800 by 1000 `.webp` photo to `img/local-buzz/`.
+2. Copy one `<li class="biz">` block in `ai-local-buzz-kolkata.html` and fill in Before, Built, How AI helped and Now. Add the business to the `ItemList` in the page head too.
+3. Raise the count everywhere it appears. That is the hero of both AI Local Buzz pages, the Places row, the second door on the homepage, the page descriptions, the share images and `llms.txt`. Set the bar width in `.biz-bar span` in `css/style.css` to the count as a share of 99.
+4. Use only what the owner has agreed to show.
+
+## Adding a place to AI Local Buzz
+
+A place is a flat file in the repo root, `ai-local-buzz-<place>.html`, served at `/ai-local-buzz/<place>`. Copy the Kolkata page, add the three `_redirects` lines for the new place, add the file to `PAGES` in `scripts/build.js` and to `FILES` and `PHONE_ALLOWED` in `scripts/check-copy.js`, add a row under Places on `/ai-local-buzz`, and add the address to `sitemap.xml`.
 
 ## Commands
 
 - `npm run build`: stamps `partials/` into every page and renders `data/*.json` into Shipped and Workflow Log. Netlify runs this on deploy. Run it locally only to preview changes.
-- `npm run check`: copy linter for the house rules (no em or en dashes, semicolons, colons in prose, contractions, first or second person, US spellings, exclamation marks, phone numbers outside the homepage Hero and Contact sections, or retired terms). Netlify runs it before every build, so a failing check stops the deploy.
+- `npm run check`: copy linter for the house rules (no em or en dashes, semicolons, colons in prose, contractions, first or second person, US spellings, exclamation marks, phone numbers outside the homepage Hero and the Contact section of the four lane pages, or retired terms). Netlify runs it before every build, so a failing check stops the deploy.
 - `npm run serve`: local preview at http://localhost:8080 with extensionless URLs and `_redirects` rules. Run `npm run build` first so the preview matches what Netlify will publish.
 
 ## Adding a tool
 
-Add one entry to `data/tools.json` (`name`, `date` as YYYY-MM-DD, `problem`, `line`, `link`, `era`, optional `flagship`), run `npm run check`, and push. Netlify renders it on the next deploy.
-
-The homepage shows every tool from `data/tools.json` and `data/library.json` as a chip under the era of work it replaces. Two more fields drive that: `era` (one of Recruitment and operations, Classrooms, Growth systems, Chrome extensions, Process and SOPs, missing means Process and SOPs) and `line` (one sentence shown on hover, on tap on a phone, and in the Workflow Log build log). A library entry's `users` figure, the public Chrome Web Store count, is shown as a small tag on its chip and on the Shipped page and Workflow Log, so update it in one place.
+Add one entry to `data/tools.json` (`name`, `date` as YYYY-MM-DD, `problem`, `line`, `link`, `era`, optional `flagship`), run `npm run check`, and push. Netlify renders it on the Shipped page and the Workflow Log on the next deploy. A library entry's `users` figure, the public Chrome Web Store count, is shown on both pages, so update it in one place.
 
 ## CV
 
-`scripts/cv.py` builds the two-page `assets/docs/soumik-chatterjee-cv.pdf` with ReportLab (`python3 scripts/cv.py`). After a rebuild, bump the `?v=` key on every CV link (`partials/nav.html` and the CV buttons on Home and About) so browsers fetch the new file.
+`scripts/cv.py` builds the two-page `assets/docs/soumik-chatterjee-cv.pdf` with ReportLab (`python3 scripts/cv.py`). After a rebuild, bump the `?v=` key on every CV link (`partials/nav.html` and the CV button on About) so browsers fetch the new file.
 
-## TriageOps demo video
+## Share images
 
-The featured TriageOps block on the homepage has a hidden video slot. Set `data-video` on the `figure.case-video` element in `index.html` to a self-hosted MP4 (and `data-poster` to a JPG if there is one) and it appears. A file on another host also needs a `media-src` directive naming that host added to the Content-Security-Policy in `_headers` (and `img-src` for a poster on another host).
+Each lane page has its own 1200 by 630 share image in `img/`, named `og-home.jpg`, `og-ai-training.jpg`, `og-ai-local-buzz.jpg` and `og-ai-local-buzz-kolkata.jpg`. Remake them when a headline or the count changes.

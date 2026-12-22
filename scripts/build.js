@@ -11,7 +11,7 @@
 //
 // Adding a tool = adding one entry to data/tools.json, then running this.
 // Adding a metric card = adding one entry to data/metrics.json.
-// The homepage groups every tool into an era chip row: set "era" (one of
+// A page with TOOLCHIPS markers groups every tool into an era chip row: set "era" (one of
 // ERAS below, missing means Process and SOPs) and "line" (one sentence for
 // the hover and tap description) on the entry. A library entry's "users"
 // figure, the Chrome Web Store count, is shown as a small tag on its chip.
@@ -32,15 +32,19 @@ const LIBRARY = JSON.parse(read('data/library.json'));
 const MAP_ATTRIB = '\n  <div class="fl-attrib">World map: Al MacDonald / Fritz Lekschas, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>';
 
 const PAGES = [
-  // The homepage is one long page and the nav jumps between its sections.
-  // On the other pages the nav links back to those sections, and "active"
-  // names the homepage section the page belongs to.
-  { file: 'index.html', active: 'home' },
+  // The nav links to the two lane pages, About and Contact. "active" names
+  // the nav link to mark on a page. "ownContact" is set on a page that ends
+  // with its own #contact section, so its Contact links stay on that page.
+  // Elsewhere they go to the homepage contact section.
+  { file: 'index.html', active: 'home', ownContact: true },
+  { file: 'ai-training.html', active: 'training', ownContact: true },
+  { file: 'ai-local-buzz.html', active: 'buzz', ownContact: true },
+  { file: 'ai-local-buzz-kolkata.html', active: 'buzz', ownContact: true },
   { file: 'about.html', active: 'about' },
-  { file: 'said.html', active: 'said' },
-  { file: 'shipped.html', active: 'work' },
-  { file: 'workflow-log.html', active: 'work' },
-  { file: 'god-crew.html', active: 'work' },
+  { file: 'said.html', active: 'none' },
+  { file: 'shipped.html', active: 'none' },
+  { file: 'workflow-log.html', active: 'none' },
+  { file: 'god-crew.html', active: 'none' },
   { file: 'privacy-virtual-background.html', active: 'privacy' },
   { file: '404.html', active: 'none' },
 ];
@@ -199,8 +203,8 @@ function renderPersonLd() {
         name: 'Soumik Chatterjee',
         url: `${SITE}/`,
         image: `${SITE}/img/soumik-portrait.jpg`,
-        jobTitle: 'AI RevOps Engineer',
-        description: 'AI RevOps Engineer at Floatbot and founder of CosmikWork, a one-person firm that works with clients worldwide on AI training, business automation and local business tech. Based in Kolkata. Works across Claude, OpenAI, Gemini and GitHub Copilot. Ex-Accenture, CampK12, Teach For India.',
+        jobTitle: ['AI Trainer', 'AI RevOps Engineer'],
+        description: 'AI trainer and builder based in Kolkata. Founder of CosmikWork, a one-person firm that runs in-person AI bootcamps for companies and takes small local businesses online with AI. AI RevOps Engineer at Floatbot. Works across Claude, OpenAI, Gemini and GitHub Copilot. Ex-Accenture, CampK12, Teach For India.',
         worksFor: [{ '@type': 'Organization', name: 'Floatbot', url: 'https://floatbot.ai' }, { '@type': 'Organization', name: 'CosmikWork', url: 'https://cosmik.work' }],
         email: ['mailto:soumik@cosmik.work', 'mailto:soumik2808@gmail.com'],
         address: {
@@ -211,7 +215,7 @@ function renderPersonLd() {
         },
         homeLocation: { '@type': 'Place', name: 'Kolkata, West Bengal, India' },
         alumniOf: ['Accenture', 'CampK12', 'Teach For India'].map((name) => ({ '@type': 'Organization', name })),
-        knowsAbout: ['Generative AI', 'AI agents', 'AI workflow automation', 'GTM systems', 'Retrieval augmented generation', 'Model Context Protocol', 'Claude', 'OpenAI', 'Gemini', 'GitHub Copilot', 'Python', 'Corporate training in Generative AI'],
+        knowsAbout: ['Corporate AI training', 'Generative AI', 'Claude', 'OpenAI', 'Gemini', 'GitHub Copilot', 'AI agents', 'AI workflow automation', 'Retrieval augmented generation', 'Model Context Protocol', 'Python', 'Websites for small local businesses'],
         sameAs: [
           'https://www.linkedin.com/in/soumikaispecialist/',
           'https://github.com/pymikofficial',
@@ -279,21 +283,21 @@ const SECTIONS = {
 };
 
 // ---- stamping ----
-// On the homepage the links are plain #section jumps and js/nav.js marks the
-// section in view. Elsewhere they point at /#section.
-function navTokens(active) {
-  const home = active === 'home';
-  const cls = (name) => (active === name ? 'active' : '');
+// The lane pages and About get their nav link marked. A page with its own
+// #contact section keeps the Contact links on the page, and js/nav.js marks
+// Contact once that section is in view.
+function navTokens(page) {
+  const cls = (name) => (page.active === name ? 'active' : '');
+  const cur = (name) => (page.active === name ? ' aria-current="page"' : '');
   return {
-    BASE: home ? '' : '/',
-    HOME_HREF: home ? '#hero' : '/',
-    MAP_CLASS: cls('map'),
-    WORK_CLASS: cls('work'),
-    BIP_CLASS: cls('build-in-public'),
-    TOOLS_CLASS: cls('tools'),
+    HOME_HREF: page.active === 'home' ? '#hero' : '/',
+    CONTACT_HREF: page.ownContact ? '#contact' : '/#contact',
+    TRAINING_CLASS: cls('training'),
+    TRAINING_CURRENT: cur('training'),
+    BUZZ_CLASS: cls('buzz'),
+    BUZZ_CURRENT: cur('buzz'),
     ABOUT_CLASS: cls('about'),
-    SAID_CLASS: cls('said'),
-    CONTACT_CLASS: cls('contact'),
+    ABOUT_CURRENT: cur('about'),
   };
 }
 
@@ -320,7 +324,7 @@ for (const page of PAGES) {
   const filePath = path.join(ROOT, page.file);
   const before = fs.readFileSync(filePath, 'utf8');
 
-  const nav = fill(NAV_PARTIAL, navTokens(page.active)).trim();
+  const nav = fill(NAV_PARTIAL, navTokens(page)).trim();
   const footer = fill(FOOTER_PARTIAL, { MAP_ATTRIB: page.mapAttrib ? MAP_ATTRIB : '' }).trim();
 
   if (!before.includes('<!-- PERSONLD:START -->')) throw new Error(`${page.file} is missing the <!-- PERSONLD:START/END --> markers`);
