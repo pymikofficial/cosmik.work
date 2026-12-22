@@ -1,33 +1,41 @@
 # Soumik Chatterjee
 
-> AI RevOps Engineer at Floatbot and founder of CosmikWork, a one-person firm based in Kolkata that works with clients worldwide, remote first and on site when the work needs it. CosmikWork covers AI training for colleges and companies, scaling businesses through tech, and local business tech. Built TriageOps, an AI service desk, with Claude Code.
+> Soumik Chatterjee is an AI trainer who builds, based in Kolkata. Through CosmikWork, his one-person firm, he runs in-person AI bootcamps for companies in India and abroad, and takes small local businesses online with AI under the name AI Local Buzz. He is also an AI RevOps Engineer at Floatbot.
 
-AI RevOps Engineer at Floatbot, full time, since Dec 2026, owning tools and automation for sales, marketing and other verticals, including HubSpot, Clay and Claude, and admin for the GTM team. An early result was a 6,000+ contact campaign tiered and fixed so the first 150+ emails went out with 0 bounces. Founder of CosmikWork since Feb 2026, with client work for God Crew (Toronto), Navgurukul Foundation and Vokido (UK). Gen AI Corporate Trainer since Sep 2026, with Simplilearn (Oxford Programmes in AI) and Masters' Union, and founder of the learning platform 99python.ai (https://www.99python.ai). Ex-Accenture, CampK12, Teach For India.
+CosmikWork has two lanes. AI Training is in-person AI bootcamps for companies, at the company's own office in India or abroad, with travel, stay and food covered by the host company. Live online sessions are available too. The curriculum runs from novice to expert in four levels, with Claude first and ChatGPT, Gemini and GitHub Copilot alongside, taught in English, Bengali or Hindi. AI Local Buzz takes tea stalls, salons and small shops online with AI, one at a time. Soumik builds each website with Claude, sorts out the Google listing and keeps both up to date. The count is 2 of 99 businesses in Kolkata so far, and the plan is to add more cities as his bootcamps travel.
 
-CosmikWork takes contract and invoiced work. AI Training, for colleges, universities, companies and training partners, paid by the institution. Scaling Businesses Through Tech, with lead and pipeline engines, workflow automation, and CRM, reporting and dashboards for founders and business teams. Local Business Tech and Other Work, with websites and social pages for local businesses, small automations and 99python.ai. Every job has a fixed scope and a fixed price. Scope is agreed on a call first.
+The plan is for each lane to feed the other. When a company hosts a bootcamp in its city, Soumik also helps one local business there go online.
 
-## Results
+## Background
 
-- TriageOps, an AI service desk for IT managed service providers, built solo with Claude Code and live in under an hour on 4 Nov 2026. Claude reads each ticket in under six seconds, fixed rules keep ransomware at the top, and 896 automated tests run on every push. Live demo at https://triageops.vercel.app.
-- 9 prospecting pipelines built within 90 days for CosmikWork client God Crew, Toronto, feeding one dashboard that tracks 2,314 prospects across 924 companies and $1.47M CAD of pipeline. The founder estimates 20 to 30 hours a month saved.
-- Recruitment and Operations Manager at CampK12 (2020 to 2023), with a 400+ instructor workforce matched to client accounts in India, the US, UK, UAE and Australia. Manual outreach down 30%, client retention above 90%.
-- Python automation frameworks for Bank of America and UCI Hospital at Accenture (Apr 2015 to Mar 2019). Post-deployment defects down 15%.
-- 31 hiring partners signed against a target of 25 for CosmikWork client Navgurukul Foundation, 2,093 companies contacted.
-- 14 live tools, 12 AI tools and 2 Chrome extensions, all free. Blur Background has 300+ users and Full Webpage Screenshot 30+.
-- 1,200+ students mentored since 2016. Teaching Assistant on the Oxford Programmes in AI via Simplilearn (part time), leading 2 Oxford Saïd Business School cohorts through 12 weekly live sessions.
+- Associated with the Oxford AI programmes at Simplilearn since Sep 2026, leading 2 Oxford Saïd Business School cohorts through 12 weekly live sessions. Guest trainer at Masters' Union. Founder of the learning platform 99python.ai (https://www.99python.ai).
+- 1,200+ learners mentored since 2016. Teach For India Fellow Leader (Apr 2024 to Mar 2026), 500+ students across two Kolkata schools.
+- Recruitment and Operations Manager at CampK12 (2020 to 2023), where he onboarded and trained a 400+ instructor workforce matched to client accounts in India, the US, UK, UAE and Australia. Manual outreach down 30%, client retention above 90%.
+- Python automation frameworks for Bank of America and UCI Hospital at Accenture (Apr 2015 to Mar 2019), and Python and machine learning knowledge sessions that grew to the whole delivery unit. Post-deployment defects down 15%.
+- AI RevOps Engineer at Floatbot, full time, since Dec 2026, owning tools and automation including HubSpot, Clay and Claude.
+- TriageOps, an AI service desk built solo with Claude Code, with 896 automated tests on every push. Live demo at https://triageops.vercel.app.
+- 9 prospecting pipelines built within 90 days for CosmikWork client God Crew, Toronto, feeding one dashboard that tracks 2,314 prospects across 924 companies and $1.47M CAD of pipeline.
+- 14 live tools, 12 AI tools and 2 Chrome extensions, all free. Blur Background has 300+ users.
 - B.Tech in Computer Science, CIEM (WBUT), 2014. PG Certificate in Data Science and Engineering, Great Lakes Institute, 2020. Preparing for Claude Certified Architect, Foundations and the OpenAI Foundations certifications.
+
+## AI Local Buzz, Kolkata
+
+- Jogadar Chayer Dokan, a tea stall by the 14 No. bus stand in Behala, over seventy years old. Website in Bengali and English at https://jogadar-chayer-dokan.netlify.app/
+- Trendy Family Salon, a family salon near South City Mall. Website with the price menu and WhatsApp booking at https://trendy-family-salon.netlify.app/
 
 ## Pages
 
-- [Home](https://cosmik.work/): one page that opens with a tree of what he does, his full-time job at Floatbot and the CosmikWork lanes, then selected work, the 14 tools, a short About, two quotes, the Build in public log and contact details
-- [Training programmes](https://cosmik.work/trainer): Gen AI and Claude training for business teams, tech teams and colleges
+- [Home](https://cosmik.work/): one line on Soumik, two doors to AI Training and AI Local Buzz, and contact details
+- [AI Training](https://cosmik.work/ai-training): in-person AI bootcamps for companies, the four-level curriculum, formats, teaching record and FAQ
+- [AI Local Buzz](https://cosmik.work/ai-local-buzz): the idea, the count, the places and how an owner can join
+- [AI Local Buzz, Kolkata](https://cosmik.work/ai-local-buzz/kolkata): the Kolkata businesses so far, each with before, what was built, how AI helped and now
 - [College outline](https://cosmik.work/colleges): Claude and OpenAI for students, four levels from novice to placement ready
 - [About](https://cosmik.work/about): where he has worked, with dates
+- [What people have written](https://cosmik.work/said): dated feedback from managers, clients and colleagues
 - [Shipped](https://cosmik.work/shipped): the 14 live tools
 - [God Crew case study](https://cosmik.work/god-crew): nine prospecting pipelines and one live sales dashboard at God Crew, Toronto, with the numbers
 - [Workflow Log](https://cosmik.work/workflow-log): the five measures he uses to judge a workflow, and a build log
-- [What people have written](https://cosmik.work/said): dated feedback from managers, clients and colleagues
-- [Contact](https://cosmik.work/#contact): book a 30 or 45 minute call, or email
+- [Contact](https://cosmik.work/#contact): book a call, message on WhatsApp or email
 - [CV](https://cosmik.work/assets/docs/soumik-chatterjee-cv.pdf): two-page PDF
 
 ## Contact

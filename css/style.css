@@ -1900,3 +1900,125 @@ html { scroll-padding-top: var(--nav-h); }
   #hero .btn-row .btn { padding-left: 8px; padding-right: 8px; font-size: .95rem; white-space: nowrap; }
   #hero .btn-row .btn-primary { flex: 1.25 1 0; }
 }
+
+/* =====================================================================
+   22 Dec 2026. Two lanes. The homepage is one line, two doors and
+   contact. AI Training and AI Local Buzz are pages of their own. Same
+   ink, cream and brick, same 1px rules and 4px corners as the rest.
+   ===================================================================== */
+
+/* Home hero: the line on the left, his portrait on the right. */
+#hero .home-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 56px; align-items: center; }
+#hero .home-hero .hero-face { grid-column: 2; grid-row: 1; width: clamp(170px, 19vw, 240px); height: auto; border-radius: 6px; border: 1px solid var(--line-dark); }
+#hero .home-hero-text { grid-column: 1; grid-row: 1; min-width: 0; }
+#hero h1.hero-title { max-width: 18ch; margin-bottom: 18px; }
+#hero .home-hero .hero-sub { margin: 0; max-width: 46ch; font-size: clamp(1.05rem, 1.5vw, 1.2rem); }
+@media (max-width: 760px) {
+  #hero .home-hero { grid-template-columns: 1fr; }
+  #hero .home-hero .hero-face { grid-column: 1; grid-row: 1; width: 84px; margin-bottom: 18px; }
+  #hero .home-hero-text { grid-row: 2; }
+}
+
+/* The two doors. Each whole box is one link. */
+#lanes.section-tight { padding-top: 8px; padding-bottom: clamp(32px, 4vw, 44px); }
+.doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.door { display: flex; flex-direction: column; min-height: 250px; padding: 30px 30px 26px; border: 1px solid var(--line-dark); border-top: 3px solid var(--accent); border-radius: 4px; background: var(--ink-2); color: var(--text-on-dark); text-decoration: none; transition: border-color .2s var(--ease); }
+.door:hover, .door:focus-visible { border-color: var(--text-on-dark-2); border-top-color: var(--accent-bright); }
+.door-kicker { font-size: 13px; color: var(--text-on-dark-2); margin-bottom: 12px; }
+.door-title { font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: clamp(2rem, 3.6vw, 2.9rem); line-height: 1.08; letter-spacing: -.015em; margin-bottom: 14px; }
+.door-text { color: var(--text-on-dark-2); font-size: 1.0625rem; line-height: 1.55; max-width: 40ch; }
+.door-go { margin-top: auto; padding-top: 26px; font-weight: 500; color: var(--accent); }
+.door-go span { display: inline-block; transition: transform .2s var(--ease); }
+.door:hover .door-go span, .door:focus-visible .door-go span { transform: translateX(4px); }
+@media (prefers-reduced-motion: reduce) { .door-go span { transition: none; } .door:hover .door-go span { transform: none; } }
+@media (max-width: 760px) {
+  .doors { grid-template-columns: 1fr; gap: 16px; }
+  .door { min-height: 0; padding: 24px 22px 22px; }
+  .door-go { padding-top: 20px; }
+}
+.doors-feed { margin-top: 30px; font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.15rem, 1.8vw, 1.35rem); line-height: 1.45; max-width: 54ch; color: var(--text-on-dark); }
+
+/* One thin line of proof. Items sit in a row and wrap, one per line on a phone. */
+.proof-line { list-style: none; margin: 28px 0 0; padding: 18px 0 0; border-top: 1px solid var(--line-dark); display: flex; flex-wrap: wrap; gap: 6px 30px; font-size: 14px; line-height: 1.5; color: var(--text-on-dark-2); }
+@media (max-width: 760px) { .proof-line { display: block; } .proof-line li { padding: 3px 0; } }
+
+/* Lane pages. A hero with one h1, then sections split by a rule. */
+section.section-tight.lp-hero { padding-top: 12px; padding-bottom: clamp(28px, 4vw, 44px); }
+.lp-hero h1.hero-title { max-width: 21ch; margin-bottom: 16px; }
+.lp-hero .hero-sub { margin: 0 0 22px; }
+section.section-tight.lp { padding-top: 0; padding-bottom: clamp(36px, 4.5vw, 56px); }
+.lp > .container { border-top: 1px solid var(--line-dark); padding-top: clamp(36px, 4.5vw, 56px); }
+.lp .section-sub { margin-top: 12px; margin-bottom: 0; }
+.lp .lane-block { border-top: 0; padding: 0; }
+#contact .close-sub a.text-link { font-size: inherit; }
+
+/* Numbers in a row, each over a rule. */
+.stat-row { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 32px; }
+.stat-row li { border-top: 1px solid var(--line-dark); padding-top: 14px; }
+.stat-row b { display: block; font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: clamp(1.7rem, 2.6vw, 2.2rem); line-height: 1.1; color: var(--text-on-dark); }
+.stat-row span { display: block; margin-top: 6px; color: var(--text-on-dark-2); font-size: .95rem; line-height: 1.45; max-width: 26ch; }
+.stat-row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 760px; }
+@media (max-width: 860px) { .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stat-row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 16px; } }
+@media (max-width: 480px) { .stat-row-3 { grid-template-columns: 1fr; gap: 0; } .stat-row-3 li { display: grid; grid-template-columns: 84px 1fr; column-gap: 12px; align-items: baseline; padding: 12px 0; } .stat-row-3 span { margin-top: 0; max-width: none; } }
+
+/* Curriculum. Four levels side by side, stacked on small screens. */
+.levels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 32px; margin-top: 32px; }
+.level { border-top: 1px solid var(--line-dark); padding-top: 16px; }
+.level-tag { font-size: 13px; color: var(--accent); margin-bottom: 6px; }
+.level h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: 1.4rem; line-height: 1.2; margin-bottom: 10px; }
+.level ul { list-style: none; margin: 0; padding: 0; }
+.level li { padding: 8px 0; border-top: 1px solid var(--line-dark); color: var(--text-on-dark-2); font-size: .98rem; line-height: 1.5; }
+.level li:first-child { border-top: 0; }
+.level-do { margin-top: 12px; font-size: .98rem; line-height: 1.5; color: var(--text-on-dark); }
+.level-do strong { font-weight: 600; }
+@media (max-width: 1100px) { .levels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .levels { grid-template-columns: 1fr; gap: 26px; } }
+
+/* Three quotes in a row on wide screens. */
+@media (min-width: 1100px) { .said-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; } }
+.said-grid-3 .said { margin-top: 0; }
+.lp .said-grid { margin-top: 28px; }
+
+/* AI Local Buzz. The count, then each business with its photo. */
+.biz-count { font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.5rem, 2.4vw, 1.9rem); line-height: 1.15; margin: 4px 0 10px; }
+.biz-bar { height: 6px; max-width: 520px; border-radius: 3px; background: var(--line-dark); overflow: hidden; }
+.biz-bar span { display: block; height: 100%; width: 2.02%; min-width: 10px; background: var(--accent); }
+.biz-list { list-style: none; padding: 0; margin: 0; }
+.biz { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 36px; padding: 36px 0; border-top: 1px solid var(--line-dark); }
+.biz:first-child { border-top: 0; padding-top: 0; }
+.biz img { display: block; width: 100%; height: auto; border-radius: 4px; border: 1px solid var(--line-dark); }
+.biz h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: clamp(1.5rem, 2.4vw, 1.9rem); line-height: 1.15; }
+.biz-meta { color: var(--text-on-dark-2); margin: 6px 0 12px; }
+.biz dl { margin: 0; }
+.biz dl > div { padding: 11px 0; border-top: 1px solid var(--line-dark); max-width: 62ch; }
+.biz dt { font-size: 13px; color: var(--accent); margin-bottom: 2px; }
+.biz dd { margin: 0; font-size: 1.0625rem; line-height: 1.55; }
+.biz .btn { margin-top: 16px; display: inline-flex; }
+@media (max-width: 700px) { .biz { grid-template-columns: 1fr; gap: 18px; padding: 28px 0; } .biz img { max-width: 420px; } }
+
+/* Lane hero with a portrait on the right, as on the homepage. */
+.lp-hero-split { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 56px; align-items: start; }
+.lp-hero-split .hero-face { width: clamp(170px, 19vw, 240px); height: auto; border-radius: 6px; border: 1px solid var(--line-dark); margin-top: 8px; }
+@media (max-width: 860px) { .lp-hero-split { grid-template-columns: 1fr; } .lp-hero-split .hero-face { display: none; } }
+
+/* Teaching record rows sit closer than the homepage cases did. */
+.record-list { margin-top: 30px; }
+.record-list .case { padding: 22px 0; gap: 12px 40px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
+.record-list .case:first-child { border-top: 1px solid var(--line-dark); }
+.record-list .case h3 { font-size: 1.35rem; margin-bottom: 0; }
+.record-list .case p:last-child { margin-bottom: 0; }
+.record-list .case .case-when { margin-bottom: 6px; }
+@media (max-width: 760px) { .record-list .case { grid-template-columns: 1fr; padding: 20px 0; } }
+
+/* Notes under a section, and links inside running text, read at text size. */
+.lp .section-more { max-width: 78ch; line-height: 1.6; color: var(--text-on-dark-2); }
+.lp .section-more .text-link, .lane-rows .text-link, .doors-feed .text-link { font-size: inherit; }
+.page-top.lp-hero .section-eyebrow { text-align: left; }
+.record-list .case:last-child { border-bottom: 0; padding-bottom: 0; }
+.buzz-cta { margin-top: 26px; }
+
+/* The smallest phones: the nav fits 320px without sideways scroll. */
+@media (max-width: 340px) {
+  .nav-right .nav-cta .dot { display: none; }
+  .nav-right .nav-cta { padding: .4rem .55rem; }
+}

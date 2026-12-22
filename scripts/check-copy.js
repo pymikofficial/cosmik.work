@@ -15,7 +15,8 @@
 // The privacy page body is a copy of the published extension policy, so only
 // its head is checked for style.
 // Phone numbers. The only number allowed is +91 84202 70119, and only in the
-// homepage Hero (as the WhatsApp button) and Contact sections and in scripts/cv.py. Link targets (href) are
+// homepage Hero and Contact sections, the Contact section of each lane page,
+// and in scripts/cv.py. Link targets (href) are
 // checked too, so a tel: or wa.me link elsewhere fails. Retired numbers are
 // blocked in every tracked text file, wherever they appear.
 
@@ -24,7 +25,8 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const FILES = [
-  'index.html', 'about.html', 'said.html', 'shipped.html', 'workflow-log.html', 'god-crew.html', '99.html',
+  'index.html', 'ai-training.html', 'ai-local-buzz.html', 'ai-local-buzz-kolkata.html', 'colleges.html',
+  'about.html', 'said.html', 'shipped.html', 'workflow-log.html', 'god-crew.html',
   'privacy-virtual-background.html', '404.html', 'partials/nav.html', 'partials/footer.html',
   'data/tools.json', 'data/metrics.json', 'data/library.json', 'llms.txt', 'robots.txt', 'sitemap.xml',
   'README.md', 'scripts/cv.py',
@@ -36,6 +38,10 @@ const PHONE_NUMBER = '8420270119';
 const PHONE_ALLOWED = new Map([
   ['scripts/cv.py', { number: PHONE_NUMBER }],
   ['index.html', { number: PHONE_NUMBER, sections: [/<section id="hero"[\s\S]*?<\/section>/, /<section id="contact"[\s\S]*?<\/section>/] }],
+  // The lane pages end with their own contact section, WhatsApp first.
+  ['ai-training.html', { number: PHONE_NUMBER, sections: [/<section id="contact"[\s\S]*?<\/section>/] }],
+  ['ai-local-buzz.html', { number: PHONE_NUMBER, sections: [/<section id="contact"[\s\S]*?<\/section>/] }],
+  ['ai-local-buzz-kolkata.html', { number: PHONE_NUMBER, sections: [/<section id="contact"[\s\S]*?<\/section>/] }],
 ]);
 // Retired numbers, blocked in every tracked text file. This file is skipped.
 const PHONE_BLOCKED = ['8240238610'];
