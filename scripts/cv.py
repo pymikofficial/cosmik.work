@@ -19,7 +19,7 @@ W = A4[0] - LM - RM
 doc = SimpleDocTemplate(OUT, pagesize=A4, leftMargin=LM, rightMargin=RM, topMargin=30, bottomMargin=28,
                         title='Soumik Chatterjee CV', author='Soumik Chatterjee')
 
-HL1 = 'AI RevOps and GTM Engineer | Founder, CosmikWork | Gen AI Corporate Trainer and Founder, 99python.ai'
+HL1 = 'Corporate AI Trainer Who Builds | AI RevOps and GTM Engineer | Founder, CosmikWork'
 HL2 = 'Claude, OpenAI, Gemini and GitHub Copilot | 10+ years across software, operations and teaching'
 hl_size = min(11.0, (W - 13) / max(stringWidth(HL1, 'Helvetica-Bold', 1), stringWidth(HL2, 'Helvetica-Bold', 1)))
 
@@ -93,13 +93,12 @@ S.append(Paragraph('Kolkata, India | soumik2808@gmail.com | +91 84202 70119<br/>
 # ---------- summary ----------
 section('SUMMARY')
 S.append(Paragraph(
-    'AI RevOps and GTM engineer with 10+ years across software engineering at Accenture, client operations, recruiting and teaching. '
-    'Owns tools, automation and RevOps at Floatbot, and through CosmikWork, his AI automation practice since Feb 2026, builds '
-    'Generative AI automation, agents and GTM systems for founders. Trains teams in Gen AI on the Oxford Programmes in AI with '
-    'Simplilearn and through his own learning platform 99python.ai. '
+    'AI trainer who builds, with 10+ years across software engineering at Accenture, client operations, recruiting and teaching. '
+    'Through CosmikWork, his one-person firm, he offers in-person AI bootcamps for companies and takes small local businesses online with AI. '
+    'Full time, he owns tools, automation and RevOps at Floatbot, so he teaches what he builds every day. '
     'Recent results include a <b>9-system growth engine</b> tracking a <b>$1.47M CAD pipeline</b> and saving the founder <b>20 to 30 hours a month</b>, '
     '<b>TriageOps</b> with <b>896 automated tests</b>, <b>14 live tools</b>, <b>90%+ client retention</b> for 3 years at CampK12 while recruiting, '
-    'onboarding and training a <b>400+ instructor workforce</b>, and <b>1,200+ students</b> mentored across schools, colleges and professional programmes.', body))
+    'onboarding and training a <b>400+ instructor workforce</b>, and <b>1,200+ students</b> mentored since 2016, 500+ of them in college.', body))
 
 # ---------- experience ----------
 section('EXPERIENCE')
@@ -114,8 +113,12 @@ role('AI RevOps Engineer', 'Dec 2026 to present',
     '<b>Claude flow for LinkedIn invites</b>.',
 ])
 
-role('Founder, AI Automation and GTM Systems', 'Feb 2026 to present',
-     'CosmikWork (Udyam-registered AI automation practice) | Kolkata and remote | Client engagements below', [
+role('Founder', 'Feb 2026 to present',
+     'CosmikWork (Udyam-registered one-person firm) | Kolkata, with clients worldwide | https://cosmik.work', [
+    '<b>AI Training</b>, in-person AI bootcamps for companies in India and abroad, also live online. Designed a curriculum of '
+    '<b>12 hands-on labs in 4 levels</b>, from novice to expert, with Claude as the main tool. %s' % L('https://cosmik.work/ai-training'),
+    '<b>AI Local Buzz</b>, small local businesses going online with AI. <b>2 of 99</b> Kolkata businesses so far, a tea stall and a '
+    'family salon. %s' % L('https://cosmik.work/ai-local-buzz'),
     '<b>God Crew</b> (Toronto, 24/7 biohazard and trauma scene cleanup), AI Specialist, Growth Systems and Automation. '
     'Built the growth engine from scratch with Apollo.io, n8n and Claude Code. <b>9 pipeline systems</b> feed one live sales dashboard tracking '
     '<b>2,314 prospects across 924 companies and $1,471,100 CAD</b>, saving the founder <b>20 to 30 hours a month</b>, built within 90 days. '
@@ -131,11 +134,11 @@ role('Founder, AI Automation and GTM Systems', 'Feb 2026 to present',
 
 role('Gen AI Corporate Trainer', 'Sep 2026 to present',
      'Independent | In English, Bengali and Hindi, in person and online | Claude, OpenAI, Gemini and GitHub Copilot', [
-    '<b>Simplilearn</b>, Teaching Assistant, Oxford Programmes in AI. Leads <b>2 Oxford Saïd Business School cohorts</b> through '
+    '<b>Simplilearn</b>, associated with the Oxford AI programmes. Leads <b>2 Oxford Saïd Business School cohorts</b> through '
     '<b>12 weekly live sessions</b>, forum support and project evaluation within <b>72 hours</b>.',
     '<b>Masters\' Union</b>, Guest Trainer. Paid <b>100-minute</b> live webinar, built live with Make.com and Claude Code.',
     '<b>99python.ai</b>, Founder. His own platform taking learners from zero to expert in Python and AI, through to Claude and OpenAI '
-    'certification prep, <b>99 lessons per course</b> with recaps in English, Bengali and Hindi, at <b>Rs 99 a month</b>. %s' % L('https://www.99python.ai'),
+    'certification prep, <b>99 lessons per course</b> with recaps in English, Bengali and Hindi. %s' % L('https://www.99python.ai'),
 ])
 
 role('Fellow Leader, Maths and Computer (Grades 5 to 12)', 'Apr 2024 to Mar 2026',
@@ -185,13 +188,6 @@ bullets([
     '<b>14 live tools</b> built solo, 12 of them with the Claude API, including Process Mapper, SOP Generator, Meeting Minutes Extractor '
     'and Executive Briefing Generator, plus two Chrome extensions with <b>330+ users</b> and public user reviews of Blur Background on the %s. %s' % (
         L('https://chromewebstore.google.com/detail/jdlienijidakhdofpcinjdomgpbecgle/reviews', 'Chrome Web Store'), L('https://cosmik.work/shipped')),
-])
-
-# ---------- training ----------
-section('TRAINING AND TEACHING')
-bullets([
-    '<b>Scale</b> 80 students taught daily and 500+ tracked at Teach For India, a 400+ instructor workforce trained at CampK12, '
-    '<b>500+ college students</b> mentored since 2016, <b>1,200+ students</b> in all.',
 ])
 
 # ---------- skills ----------
