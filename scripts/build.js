@@ -41,6 +41,7 @@ const PAGES = [
   { file: 'shipped.html', active: 'work' },
   { file: 'workflow-log.html', active: 'work' },
   { file: 'god-crew.html', active: 'work' },
+  { file: '99.html', active: 'none' },
   { file: 'privacy-virtual-background.html', active: 'privacy' },
   { file: '404.html', active: 'none' },
 ];
