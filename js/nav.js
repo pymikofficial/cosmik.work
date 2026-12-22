@@ -158,8 +158,9 @@
   update();
 })();
 
-// Theme switch. Light is the default. A visitor who picks dark keeps it on
-// every page and visit, through localStorage. The head of each page applies
+// Theme switch. Dark is the default. A visitor who picks light keeps it on
+// every page and visit, through localStorage under "theme-choice". The older
+// "theme" key is ignored, since it was saved when light was the default. The head of each page applies
 // the saved choice before first paint, so there is no flash.
 (function () {
   const btn = document.getElementById('themeToggle');
@@ -179,7 +180,7 @@
   if (!btn) return;
   btn.addEventListener('click', () => {
     const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    try { localStorage.setItem('theme', next); } catch (e) { /* private mode, the choice lasts for this page only */ }
+    try { localStorage.setItem('theme-choice', next); } catch (e) { /* private mode, the choice lasts for this page only */ }
     apply(next);
   });
 })();
