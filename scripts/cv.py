@@ -134,8 +134,8 @@ role('Founder', 'Feb 2026 to present',
 
 role('Gen AI Corporate Trainer', 'Sep 2026 to present',
      'Independent | In English, Bengali and Hindi, in person and online | Claude, OpenAI, Gemini and GitHub Copilot', [
-    '<b>Simplilearn</b>, associated with the Oxford AI programmes. Leads <b>2 Oxford Saïd Business School cohorts</b> through '
-    '<b>12 weekly live sessions</b>, forum support and project evaluation within <b>72 hours</b>.',
+    '<b>Simplilearn</b>, associated with the Oxford AI programmes. Takes <b>2 Oxford Saïd Business School cohorts</b> from '
+    'live induction through <b>12 weekly forum sessions</b> to project evaluation within <b>72 hours</b>.',
     '<b>Masters\' Union</b>, Guest Trainer. Paid <b>100-minute</b> live webinar, built live with Make.com and Claude Code.',
     '<b>99python.ai</b>, Founder. His own platform taking learners from zero to expert in Python and AI, through to Claude and OpenAI '
     'certification prep, <b>99 lessons per course</b> with recaps in English, Bengali and Hindi. %s' % L('https://www.99python.ai'),
