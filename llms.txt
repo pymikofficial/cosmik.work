@@ -8,7 +8,7 @@ The plan is for each lane to feed the other. When a company hosts a bootcamp in 
 
 ## Background
 
-- Associated with the Oxford AI programmes at Simplilearn since Sep 2026, leading 2 Oxford Saïd Business School cohorts through 12 weekly live sessions. Guest trainer at Masters' Union. Founder of the learning platform 99python.ai (https://www.99python.ai).
+- Associated with the Oxford AI programmes at Simplilearn since Sep 2026, taking 2 Oxford Saïd Business School cohorts from live induction through 12 weekly forum sessions to project evaluation. Guest trainer at Masters' Union. Founder of the learning platform 99python.ai (https://www.99python.ai).
 - 1,200+ learners mentored since 2016. Teach For India Fellow Leader (Apr 2024 to Mar 2026), 500+ students across two Kolkata schools.
 - Recruitment and Operations Manager at CampK12 (2020 to 2023), where he onboarded and trained a 400+ instructor workforce matched to client accounts in India, the US, UK, UAE and Australia. Manual outreach down 30%, client retention above 90%.
 - Python automation frameworks for Bank of America and UCI Hospital at Accenture (Apr 2015 to Mar 2019), and Python and machine learning knowledge sessions that grew to the whole delivery unit. Post-deployment defects down 15%.
