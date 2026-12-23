@@ -42,6 +42,7 @@ const PHONE_ALLOWED = new Map([
   ['ai-training.html', { number: PHONE_NUMBER, sections: [/<section id="contact"[\s\S]*?<\/section>/] }],
   ['ai-local-buzz.html', { number: PHONE_NUMBER, sections: [/<section id="contact"[\s\S]*?<\/section>/] }],
   ['ai-local-buzz-kolkata.html', { number: PHONE_NUMBER, sections: [/<section id="contact"[\s\S]*?<\/section>/] }],
+  ['colleges.html', { number: PHONE_NUMBER, sections: [/<section id="contact"[\s\S]*?<\/section>/] }],
 ]);
 // Retired numbers, blocked in every tracked text file. This file is skipped.
 const PHONE_BLOCKED = ['8240238610'];
