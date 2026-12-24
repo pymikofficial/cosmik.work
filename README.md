@@ -28,6 +28,10 @@ The nav is AI Training, AI Local Buzz, About, Contact and CV. Schools and colleg
 
 A place is a flat file in the repo root, `ai-local-buzz-<place>.html`, served at `/ai-local-buzz/<place>`. Copy the Kolkata page, add the three `_redirects` lines for the new place, add the file to `PAGES` in `scripts/build.js` and to `FILES` and `PHONE_ALLOWED` in `scripts/check-copy.js`, add a row under Places on `/ai-local-buzz`, and add the address to `sitemap.xml`.
 
+## Bengali pages
+
+`/ai-local-buzz/bn` (`ai-local-buzz-bn.html`) and `/campus/bn` (`campus-bn.html`) are Bengali copies of the two pages that shop owners and school trustees read. Only the page body is in Bengali, and each page links to its other language beside the breadcrumb. A change to the English page, including the count, must be made in the Bengali copy too.
+
 ## Commands
 
 - `npm run build`: stamps `partials/` into every page and renders `data/*.json` into Shipped and Workflow Log. Netlify runs this on deploy. Run it locally only to preview changes.

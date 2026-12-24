@@ -41,6 +41,10 @@ const PAGES = [
   { file: 'ai-local-buzz.html', active: 'buzz', ownContact: true },
   { file: 'ai-local-buzz-kolkata.html', active: 'buzz', ownContact: true },
   { file: 'campus.html', active: 'buzz', ownContact: true },
+  // Bengali copies of the two pages owners and trustees read. The body is in
+  // Bengali, the shared nav and footer stay in English.
+  { file: 'ai-local-buzz-bn.html', active: 'buzz', ownContact: true },
+  { file: 'campus-bn.html', active: 'buzz', ownContact: true },
   { file: 'about.html', active: 'about' },
   { file: 'said.html', active: 'none' },
   { file: 'shipped.html', active: 'none' },

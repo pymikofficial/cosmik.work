@@ -2036,3 +2036,12 @@ section.section-tight.lp { padding-top: 0; padding-bottom: clamp(36px, 4.5vw, 56
 .policy .policy-lead { margin-top: 24px; }
 .policy h2.policy-first { margin-top: 40px; }
 .policy .policy-note { margin-top: 40px; }
+
+/* Bengali pages. Bengali letters read smaller than Latin ones at the same
+   size and need more line height, and tight tracking breaks their joins. */
+main[lang="bn"], main[lang="bn"] * { letter-spacing: 0; }
+main[lang="bn"] .breadcrumb, main[lang="bn"] .section-eyebrow { font-size: 1rem; }
+main[lang="bn"] .btn { font-size: 1.05rem; }
+main[lang="bn"] .hero-sub, main[lang="bn"] .lane-rows dd, main[lang="bn"] .section-sub { line-height: 1.8; }
+main[lang="bn"] .hero-title, main[lang="bn"] .section-title, main[lang="bn"] .cta-title { line-height: 1.35; }
+main[lang="bn"] [lang="en"] { font-size: inherit; }
