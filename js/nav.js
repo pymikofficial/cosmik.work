@@ -176,7 +176,11 @@
     }
     window.dispatchEvent(new Event('themechange'));
   }
-  apply(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+  // The head script normally sets the saved choice before first paint. If it
+  // did not run, the saved choice is read here, so the theme is still right.
+  let saved = null;
+  try { saved = localStorage.getItem('theme-choice'); } catch (e) { /* private mode */ }
+  apply(root.getAttribute('data-theme') === 'light' || saved === 'light' ? 'light' : 'dark');
   if (!btn) return;
   btn.addEventListener('click', () => {
     const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';

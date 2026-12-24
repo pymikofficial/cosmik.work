@@ -34,7 +34,7 @@
   <meta name="twitter:image:alt" content="Soumik Chatterjee, the AI trainer who builds">
   <link rel="preload" href="/fonts/fraunces-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/style.css?v=20261222b">
+  <link rel="stylesheet" href="/css/style.css?v=20261224a">
   <script>try{if(localStorage.getItem('theme-choice')==='light'){document.documentElement.setAttribute('data-theme','light');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#F4F0E6')}}catch(e){}</script>
   <script type="application/ld+json">
   {
@@ -160,7 +160,7 @@
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "GBP"
+        "priceCurrency": "INR"
       },
       "author": {
         "@id": "https://cosmik.work/#person"
@@ -222,18 +222,18 @@
       <p class="breadcrumb"><a href="/">Home</a> / Privacy Policy</p>
     </div>
 
-    <section id="privacy" style="padding-top:20px;min-height:auto;" aria-labelledby="privacy-title">
-      <div class="container policy" style="max-width:720px;">
+    <section id="privacy" class="policy-sec" aria-labelledby="privacy-title">
+      <div class="container policy policy-narrow">
         <p class="section-eyebrow">Privacy Policy</p>
         <h1 class="cta-title" id="privacy-title">Blur Background, Free Virtual Camera</h1>
         <p class="policy-date">Last updated: October 25, 2026</p>
 
-        <p style="margin-top:24px;">This page explains, plainly, what this
+        <p class="policy-lead">This page explains, plainly, what this
         Chrome extension does with camera access and data. It describes the
         extension's actual technical behavior, it is not a legal document
         and should not be read as legal advice.</p>
 
-        <h2 style="margin-top:40px;">Camera access</h2>
+        <h2 class="policy-first">Camera access</h2>
         <p>The extension requests no special "camera" permission of its own.
         Camera access is granted by your browser to the website you are on
         (e.g. Google Meet, Zoom web) when that site calls
@@ -243,7 +243,7 @@
         it locally, and returns the blurred stream to the site in place of
         the raw one.</p>
 
-        <h2 style="margin-top:32px;">Where your video is processed</h2>
+        <h2>Where your video is processed</h2>
         <p>All video processing happens on-device, inside your browser,
         using Google's MediaPipe on-device machine learning model (a
         selfie-segmentation model bundled with the extension, not fetched
@@ -251,22 +251,22 @@
         frame-by-frame directly in your browser's own JavaScript/WebGL
         context.</p>
 
-        <h2 style="margin-top:32px;">What is not collected</h2>
+        <h2>What is not collected</h2>
         <p>No video, image, or audio data is recorded, stored, transmitted,
         or sent to any server, by this extension or its developer. Nothing
         about your camera feed ever leaves your device. The extension has
         no backend server to send data to.</p>
 
-        <h2 style="margin-top:32px;">Accounts and sign-in</h2>
+        <h2>Accounts and sign-in</h2>
         <p>No account, sign-in, or registration of any kind is required to
         use this extension.</p>
 
-        <h2 style="margin-top:32px;">Analytics and tracking</h2>
+        <h2>Analytics and tracking</h2>
         <p>The extension contains no analytics, telemetry, or tracking code
         of any kind. It does not monitor or report how, when, or where you
         use it.</p>
 
-        <h2 style="margin-top:32px;">Data stored locally</h2>
+        <h2>Data stored locally</h2>
         <p>The extension saves your blur on/off preference and blur
         intensity setting using Chrome's built-in
         <code>chrome.storage.sync</code> API, so your settings persist
@@ -281,11 +281,11 @@
         The counter is never sent anywhere, holds no video or call details,
         and is removed when you uninstall the extension.</p>
 
-        <h2 style="margin-top:32px;">Contact</h2>
+        <h2>Contact</h2>
         <p>Questions about this extension can be sent to Soumik Chatterjee
         at <a href="mailto:soumik2808@gmail.com">soumik2808@gmail.com</a>.</p>
 
-        <p class="hero-meta" style="margin-top:40px;">This policy describes
+        <p class="hero-meta policy-note">This policy describes
         the extension's actual technical behavior as of the date above. It
         is not legal advice and does not constitute a compliance statement
         under any specific privacy law.</p>
@@ -309,7 +309,7 @@
 </footer>
 <!-- FOOTER:END -->
 
-  <script src="/js/nav.js?v=20261222c"></script>
+  <script src="/js/nav.js?v=20261224a"></script>
   <script src="/js/stars.js?v=20261213a" defer></script>
 
 </body>

@@ -12,8 +12,10 @@ The site has two lanes and nothing else is sold on it. No page shows a price.
 - `/ai-training` (`ai-training.html`). In-person AI bootcamps for companies. Formats, the 12 hands-on labs in four levels, teaching record, builds, testimonials, FAQ and contact. The old `/trainer` address redirects here.
 - `/ai-local-buzz` (`ai-local-buzz.html`). The idea, the running count, the list of places and how an owner can join.
 - `/ai-local-buzz/kolkata` (`ai-local-buzz-kolkata.html`). The Kolkata businesses, each with before, what was built, how AI helped and now.
+- `/campus` (`campus.html`). Schools and colleges, under AI Local Buzz. What Soumik looks after, the trust promises, the two plans with no amounts, and contact. A school or college is never described as a business on any page. `/schools` redirects here.
+- `/colleges` (`colleges.html`). The standalone AI training outline for colleges, linked from `/campus` and `/ai-training`. It has its own stylesheet, `css/colleges.css`, and is not stamped by `scripts/build.js`.
 
-The nav is AI Training, AI Local Buzz, About, Contact and CV. Colleges, Testimonials, Tools and the God Crew case study stay live and are linked from the footer. Each of the four pages above ends with its own `#contact` section, so its Contact links stay on the page. On every other page they go to `/#contact`. That is set per page with `ownContact` in `scripts/build.js`. Dark is the default theme, and the toggle keeps a visitor's choice of light. `_redirects` sends /contact, /contact.html and the retired workflows paths to `/#contact`. The privacy page keeps its address, the Chrome Web Store links to it.
+The nav is AI Training, AI Local Buzz, About, Contact and CV. Schools and colleges, Testimonials, Tools and the God Crew case study stay live and are linked from the footer. Each lane page and `/campus` ends with its own `#contact` section, so its Contact links stay on the page. On every other page they go to `/#contact`. That is set per page with `ownContact` in `scripts/build.js`. Dark is the default theme, and the toggle keeps a visitor's choice of light. `_redirects` sends /contact, /contact.html and the retired workflows paths to `/#contact`. The privacy page keeps its address, the Chrome Web Store links to it.
 
 ## Adding a business to AI Local Buzz
 
@@ -42,4 +44,8 @@ Add one entry to `data/tools.json` (`name`, `date` as YYYY-MM-DD, `problem`, `li
 
 ## Share images
 
-Each lane page has its own 1200 by 630 share image in `img/`, named `og-home.jpg`, `og-ai-training.jpg`, `og-ai-local-buzz.jpg` and `og-ai-local-buzz-kolkata.jpg`. Remake them when a headline or the count changes.
+Each lane page has its own 1200 by 630 share image in `img/`, named `og-home.jpg`, `og-ai-training.jpg`, `og-ai-local-buzz.jpg`, `og-ai-local-buzz-kolkata.jpg`, `og-campus.jpg` and `og-colleges.jpg`. Remake them when a headline or the count changes.
+
+## Security policy
+
+`_headers` sends a Content-Security-Policy that allows no inline style and no inline script, apart from the small theme script in the head of every page, which it allows by hash. So styles go in `css/`, scripts go in `js/`, and no page carries a `style="..."` attribute. `scripts/build.js` checks this on every build and stops the deploy if a page drifts. After a change to `css/style.css` or `js/nav.js`, bump the `?v=` key on its link in every page. `/.well-known/security.txt` gives the contact for reporting a problem, and its Expires date needs moving forward once a year.

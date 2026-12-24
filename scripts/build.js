@@ -183,7 +183,7 @@ function renderToolsLd() {
         operatingSystem: isExtension(t) ? 'Chrome' : 'Web',
         ...(t.date ? { datePublished: t.date } : {}),
         description: t.problem || t.desc,
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' },
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
         creator: { '@id': `${SITE}/#person` },
       },
     })),
@@ -232,7 +232,7 @@ function renderPersonLd() {
         operatingSystem: 'Web',
         datePublished: '2026-11-04',
         description: 'An AI service desk for IT managed service providers. Claude triages each ticket, sets its priority and team, and drafts the reply from the provider\'s own runbooks.',
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'GBP' },
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
         author: { '@id': `${SITE}/#person` },
         creator: { '@id': `${SITE}/#person` },
       },
@@ -319,6 +319,27 @@ function replaceBetween(source, startMarker, endMarker, replacement) {
   const after = source.slice(end);
   return `${before}\n${replacement}\n${after}`;
 }
+
+// ---- security policy guard ----
+// _headers refuses inline styles and every inline script except the theme
+// script in each page head, which it allows by hash. A page that drifts from
+// that would break silently in the browser, so the build stops here instead.
+(function checkSecurityPolicy() {
+  const crypto = require('crypto');
+  const headers = read('_headers');
+  const allowed = (headers.match(/'sha256-[^']+'/g) || []).map((h) => h.slice(1, -1));
+  for (const file of fs.readdirSync(ROOT).filter((f) => f.endsWith('.html'))) {
+    const html = read(file);
+    if (/<style[\s>]/i.test(html) || /\sstyle="/i.test(html)) throw new Error(`${file} has an inline style, which the Content-Security-Policy in _headers blocks. Move it to a stylesheet.`);
+    if (/\son[a-z]+="/i.test(html)) throw new Error(`${file} has an inline event handler, which the Content-Security-Policy in _headers blocks.`);
+    const inline = html.match(/<script(?![^>]*\bsrc=)(?![^>]*ld\+json)[^>]*>[\s\S]*?<\/script>/gi) || [];
+    for (const tag of inline) {
+      const body = tag.replace(/^<script[^>]*>/i, '').replace(/<\/script>$/i, '');
+      const hash = 'sha256-' + crypto.createHash('sha256').update(body, 'utf8').digest('base64');
+      if (!allowed.includes(hash)) throw new Error(`${file} has an inline script that _headers does not allow. Update the hash in _headers to ${hash}, or move the script to a file.`);
+    }
+  }
+})();
 
 let changed = 0;
 for (const page of PAGES) {

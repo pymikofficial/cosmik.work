@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <link rel="canonical" href="https://cosmik.work/colleges">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Claude and OpenAI for Students | Training Outline by Soumik Chatterjee</title>
+<title>Claude and OpenAI Training for Colleges, Students and Faculty</title>
 <meta name="description" content="A hands-on Claude and OpenAI programme for CSE, IT, AI and BCA students, from novice to advanced, with portfolio projects and placement-ready skills.">
+<meta name="author" content="Soumik Chatterjee">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Soumik Chatterjee">
 <meta property="og:locale" content="en_GB">
@@ -25,45 +27,56 @@
 <meta name="theme-color" content="#0B0F1A">
 <script>try{if(localStorage.getItem('theme-choice')==='light'){document.documentElement.setAttribute('data-theme','light');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#F4F0E6')}}catch(e){}</script>
 <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/img/favicon-180.png">
 <link rel="preload" href="/fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-  @font-face{font-family:'Fraunces';font-style:normal;font-weight:600 700;font-display:swap;src:url(/fonts/fraunces-latin-600-normal.woff2) format('woff2')}
-  @font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
-  @font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
-  @font-face{font-family:'Inter Tight';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/inter-tight-latin-600-normal.woff2) format('woff2')}
-  :root { color-scheme:dark; --ink:#F2EEE3; --soft:#C9CBD3; --muted:#A9ACB8; --paper:#0B0F1A; --card:#121829; --line:rgba(242,238,227,.16); --accent:#E8785A; --accentsoft:rgba(232,120,90,.14); --teal:#E8785A; --tealsoft:rgba(232,120,90,.14); --btn:#F2EEE3; --btntext:#0B0F1A; }
-  [data-theme="light"] { color-scheme:light; --ink:#141826; --soft:#3D4457; --muted:#4F5463; --paper:#F4F0E6; --card:#FBF9F4; --line:rgba(20,24,38,.14); --accent:#A63F22; --accentsoft:rgba(166,63,34,.1); --teal:#A63F22; --tealsoft:rgba(166,63,34,.1); --btn:#141826; --btntext:#F4F0E6; }
-  .bar { display:flex; justify-content:space-between; align-items:center; padding:18px 0 0; }
-  .bar a { font-weight:600; text-decoration:none; }
-  .bar button { font:inherit; font-size:15px; color:var(--ink); background:none; border:1px solid var(--line); border-radius:6px; padding:8px 14px; cursor:pointer; }
-  [data-theme="light"] .to-light, :root:not([data-theme="light"]) .to-dark { display:none; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:var(--paper); line-height:1.6; font-size:17px; }
-  h1,h2,h3 { font-family:"Fraunces",Georgia,"Times New Roman",serif; line-height:1.2; margin:0; }
-  a { color:inherit; }
-  .wrap { max-width:1000px; margin:0 auto; padding:0 24px; }
-  .hero { padding:72px 0 48px; }
-  .eyebrow { display:inline-block; font-size:14px; font-weight:600; color:var(--teal); background:var(--tealsoft); padding:6px 12px; border-radius:999px; }
-  .hero h1 { font-size:clamp(32px,5vw,52px); margin:18px 0; }
-  .hero h1 em { font-style:normal; color:var(--accent); }
-  .lead { font-size:19px; color:var(--soft); max-width:760px; }
-  section { padding:40px 0; border-top:1px solid var(--line); }
-  h2 { font-size:30px; margin-bottom:18px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; }
-  .card h3 { font-size:21px; margin-bottom:6px; }
-  .tag { display:inline-block; font-size:13px; font-weight:600; color:var(--accent); background:var(--accentsoft); padding:4px 10px; border-radius:999px; margin-bottom:10px; }
-  ul { padding-left:20px; margin:8px 0 0; }
-  li { margin:4px 0; }
-  .project { margin-top:12px; font-size:15px; color:var(--teal); font-weight:600; }
-  .cta { display:inline-block; margin:8px 12px 0 0; padding:12px 20px; border-radius:999px; background:var(--btn); color:var(--btntext); text-decoration:none; font-weight:600; }
-  .cta.alt { background:#B5452B; color:#fff; }
-  footer { padding:32px 0 56px; color:var(--muted); font-size:15px; border-top:1px solid var(--line); }
-</style>
+<link rel="stylesheet" href="/css/colleges.css?v=20261224a">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://cosmik.work/colleges#webpage",
+      "url": "https://cosmik.work/colleges",
+      "name": "Claude and OpenAI Training for Colleges, Students and Faculty",
+      "isPartOf": { "@id": "https://cosmik.work/#website" },
+      "about": { "@id": "https://cosmik.work/#person" },
+      "primaryImageOfPage": "https://cosmik.work/img/og-colleges.jpg",
+      "inLanguage": "en-GB"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://cosmik.work/" },
+        { "@type": "ListItem", "position": 2, "name": "Schools and colleges", "item": "https://cosmik.work/campus" },
+        { "@type": "ListItem", "position": 3, "name": "College outline", "item": "https://cosmik.work/colleges" }
+      ]
+    },
+    {
+      "@type": "Course",
+      "@id": "https://cosmik.work/colleges#course",
+      "name": "Claude and OpenAI for students, novice to advanced",
+      "description": "A hands-on programme for CSE, IT, AI, Data Science, BCA and MCA students, in four levels from AI foundations to placement readiness, with a project at every level.",
+      "url": "https://cosmik.work/colleges",
+      "provider": { "@type": "Organization", "name": "CosmikWork", "url": "https://cosmik.work" },
+      "inLanguage": ["en", "bn", "hi"]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://cosmik.work/#person",
+      "name": "Soumik Chatterjee",
+      "url": "https://cosmik.work/",
+      "jobTitle": ["AI Trainer", "AI RevOps Engineer"]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="wrap">
-  <div class="bar"><a href="/">cosmik.work</a><button id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false"><span class="to-light">Light</span><span class="to-dark">Dark</span></button></div>
+  <header class="bar"><a href="/">cosmik.work</a><button id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false"><span class="to-light">Light</span><span class="to-dark">Dark</span></button></header>
+  <main id="main-content">
   <div class="hero">
     <span class="eyebrow">Training outline for colleges and universities</span>
     <h1>Claude and OpenAI for students, <em>novice to advanced</em></h1>
@@ -151,7 +164,7 @@
       <div class="card"><h3>Semester track</h3><p>36 to 48 hours across 6 to 8 weeks. All four levels, capstone and demo day.</p></div>
       <div class="card"><h3>Faculty programme</h3><p>Claude and ChatGPT for teaching, assessment design and research, for CSE and allied faculty.</p></div>
     </div>
-    <p class="lead" style="margin-top:20px">On campus in Kolkata, on campus anywhere in India or abroad, or live online. For training outside Kolkata, the host covers travel, food, stay and Wi-Fi. Each module is tuned to the batch, from first-year students to final-year placement batches.</p>
+    <p class="lead lead-gap">On campus in Kolkata, on campus anywhere in India or abroad, or live online. For training outside Kolkata, the host covers travel, food, stay and Wi-Fi. Each module is tuned to the batch, from first-year students to final-year placement batches.</p>
   </section>
 
   <section>
@@ -169,11 +182,12 @@
     <a class="cta" href="https://wa.me/918420270119" target="_blank" rel="noopener">Message on WhatsApp</a>
     <a class="cta" href="https://calendly.com/soumik2808/intro-call-with-soumik" target="_blank" rel="noopener">Book a call</a>
     <a class="cta" href="mailto:soumik@cosmik.work">soumik@cosmik.work</a>
-    <a class="cta alt" href="https://www.linkedin.com/in/soumikaispecialist/">LinkedIn</a>
+    <a class="cta alt" href="https://www.linkedin.com/in/soumikaispecialist/" target="_blank" rel="noopener">LinkedIn</a>
   </section>
 
-  <footer>Soumik Chatterjee · CosmikWork · <a href="https://cosmik.work">https://cosmik.work</a></footer>
+  </main>
+  <footer>Soumik Chatterjee · CosmikWork · <a href="https://cosmik.work">https://cosmik.work</a> · <a href="/campus">Website and social pages for a campus</a></footer>
 </div>
-<script src="/js/nav.js?v=20261222c"></script>
+<script src="/js/nav.js?v=20261224a"></script>
 </body>
 </html>

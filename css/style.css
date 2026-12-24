@@ -2026,3 +2026,13 @@ section.section-tight.lp { padding-top: 0; padding-bottom: clamp(36px, 4.5vw, 56
 /* Curriculum labs. Name on its own line, what it covers under it. */
 .level-for { color: var(--text-on-dark-2); font-size: .95rem; line-height: 1.5; margin-bottom: 6px; }
 .level li strong { display: block; color: var(--text-on-dark); font-weight: 600; }
+
+/* Small helpers that replace inline style attributes, so the security policy
+   in _headers can refuse every inline style. */
+.nowrap { white-space: nowrap; }
+.nf-wide { width: 100%; }
+.policy-sec { padding-top: 20px; min-height: auto; }
+.policy-narrow { max-width: 720px; }
+.policy .policy-lead { margin-top: 24px; }
+.policy h2.policy-first { margin-top: 40px; }
+.policy .policy-note { margin-top: 40px; }

@@ -47,6 +47,7 @@ https://workflows.cosmik.work/*   https://cosmik.work/#contact   301!
 /growth-log   /workflow-log   301
 /said         /said.html         200
 /colleges     /colleges.html     200
+/colleges.html  /colleges        301!
 /campus       /campus.html       200
 /campus.html  /campus            301!
 /schools      /campus            301
