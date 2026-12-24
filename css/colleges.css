@@ -1,0 +1,34 @@
+/* Styles for /colleges, the standalone training outline for colleges. */
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:600 700;font-display:swap;src:url(/fonts/fraunces-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/inter-tight-latin-600-normal.woff2) format('woff2')}
+:root { color-scheme:dark; --ink:#F2EEE3; --soft:#C9CBD3; --muted:#A9ACB8; --paper:#0B0F1A; --card:#121829; --line:rgba(242,238,227,.16); --accent:#E8785A; --accentsoft:rgba(232,120,90,.14); --teal:#E8785A; --tealsoft:rgba(232,120,90,.14); --btn:#F2EEE3; --btntext:#0B0F1A; }
+[data-theme="light"] { color-scheme:light; --ink:#141826; --soft:#3D4457; --muted:#4F5463; --paper:#F4F0E6; --card:#FBF9F4; --line:rgba(20,24,38,.14); --accent:#A63F22; --accentsoft:rgba(166,63,34,.1); --teal:#A63F22; --tealsoft:rgba(166,63,34,.1); --btn:#141826; --btntext:#F4F0E6; }
+.bar { display:flex; justify-content:space-between; align-items:center; padding:18px 0 0; }
+.bar a { font-weight:600; text-decoration:none; }
+.bar button { font:inherit; font-size:15px; color:var(--ink); background:none; border:1px solid var(--line); border-radius:6px; padding:8px 14px; cursor:pointer; }
+[data-theme="light"] .to-light, :root:not([data-theme="light"]) .to-dark { display:none; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:"Inter Tight",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:var(--paper); line-height:1.6; font-size:17px; }
+h1,h2,h3 { font-family:"Fraunces",Georgia,"Times New Roman",serif; line-height:1.2; margin:0; }
+a { color:inherit; }
+.wrap { max-width:1000px; margin:0 auto; padding:0 24px; }
+.hero { padding:72px 0 48px; }
+.eyebrow { display:inline-block; font-size:14px; font-weight:600; color:var(--teal); background:var(--tealsoft); padding:6px 12px; border-radius:999px; }
+.hero h1 { font-size:clamp(32px,5vw,52px); margin:18px 0; }
+.hero h1 em { font-style:normal; color:var(--accent); }
+.lead { font-size:19px; color:var(--soft); max-width:760px; }
+section { padding:40px 0; border-top:1px solid var(--line); }
+h2 { font-size:30px; margin-bottom:18px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; }
+.card h3 { font-size:21px; margin-bottom:6px; }
+.tag { display:inline-block; font-size:13px; font-weight:600; color:var(--accent); background:var(--accentsoft); padding:4px 10px; border-radius:999px; margin-bottom:10px; }
+ul { padding-left:20px; margin:8px 0 0; }
+li { margin:4px 0; }
+.project { margin-top:12px; font-size:15px; color:var(--teal); font-weight:600; }
+.cta { display:inline-block; margin:8px 12px 0 0; padding:12px 20px; border-radius:999px; background:var(--btn); color:var(--btntext); text-decoration:none; font-weight:600; }
+.cta.alt { background:#B5452B; color:#fff; }
+footer { padding:32px 0 56px; color:var(--muted); font-size:15px; border-top:1px solid var(--line); }
+.lead-gap { margin-top:20px; }

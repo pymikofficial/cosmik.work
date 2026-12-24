@@ -47,6 +47,13 @@ https://workflows.cosmik.work/*   https://cosmik.work/#contact   301!
 /growth-log   /workflow-log   301
 /said         /said.html         200
 /colleges     /colleges.html     200
+/colleges.html  /colleges        301!
+/campus       /campus.html       200
+/campus/bn    /campus-bn.html    200
+/campus-bn.html  /campus/bn      301!
+/campus-bn    /campus/bn         301!
+/campus.html  /campus            301!
+/schools      /campus            301
 
 # The two lanes. Each place under AI Local Buzz is a flat file in the repo
 # root, ai-local-buzz-<place>.html, served at /ai-local-buzz/<place>. A new
@@ -56,6 +63,9 @@ https://workflows.cosmik.work/*   https://cosmik.work/#contact   301!
 /ai-local-buzz                /ai-local-buzz.html           200
 /ai-local-buzz.html           /ai-local-buzz                301!
 /ai-local-buzz/kolkata        /ai-local-buzz-kolkata.html   200
+/ai-local-buzz/bn             /ai-local-buzz-bn.html        200
+/ai-local-buzz-bn.html        /ai-local-buzz/bn             301!
+/ai-local-buzz-bn             /ai-local-buzz/bn             301!
 /ai-local-buzz-kolkata.html   /ai-local-buzz/kolkata        301!
 /ai-local-buzz-kolkata        /ai-local-buzz/kolkata        301!
 

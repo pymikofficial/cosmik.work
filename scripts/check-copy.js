@@ -25,7 +25,7 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const FILES = [
-  'index.html', 'ai-training.html', 'ai-local-buzz.html', 'ai-local-buzz-kolkata.html', 'colleges.html',
+  'index.html', 'ai-training.html', 'ai-local-buzz.html', 'ai-local-buzz-kolkata.html', 'campus.html', 'colleges.html', 'ai-local-buzz-bn.html', 'campus-bn.html',
   'about.html', 'said.html', 'shipped.html', 'workflow-log.html', 'god-crew.html',
   'privacy-virtual-background.html', '404.html', 'partials/nav.html', 'partials/footer.html',
   'data/tools.json', 'data/metrics.json', 'data/library.json', 'llms.txt', 'robots.txt', 'sitemap.xml',
@@ -42,6 +42,9 @@ const PHONE_ALLOWED = new Map([
   ['ai-training.html', { number: PHONE_NUMBER, sections: [/<section id="contact"[\s\S]*?<\/section>/] }],
   ['ai-local-buzz.html', { number: PHONE_NUMBER, sections: [/<section id="contact"[\s\S]*?<\/section>/] }],
   ['ai-local-buzz-kolkata.html', { number: PHONE_NUMBER, sections: [/<section id="contact"[\s\S]*?<\/section>/] }],
+  ['campus.html', { number: PHONE_NUMBER, sections: [/<section id="contact"[\s\S]*?<\/section>/] }],
+  ['ai-local-buzz-bn.html', { number: PHONE_NUMBER, sections: [/<section id="contact"[\s\S]*?<\/section>/] }],
+  ['campus-bn.html', { number: PHONE_NUMBER, sections: [/<section id="contact"[\s\S]*?<\/section>/] }],
   ['colleges.html', { number: PHONE_NUMBER, sections: [/<section id="contact"[\s\S]*?<\/section>/] }],
 ]);
 // Retired numbers, blocked in every tracked text file. This file is skipped.
