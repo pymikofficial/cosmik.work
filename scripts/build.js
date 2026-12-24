@@ -40,6 +40,7 @@ const PAGES = [
   { file: 'ai-training.html', active: 'training', ownContact: true },
   { file: 'ai-local-buzz.html', active: 'buzz', ownContact: true },
   { file: 'ai-local-buzz-kolkata.html', active: 'buzz', ownContact: true },
+  { file: 'campus.html', active: 'buzz', ownContact: true },
   { file: 'about.html', active: 'about' },
   { file: 'said.html', active: 'none' },
   { file: 'shipped.html', active: 'none' },
