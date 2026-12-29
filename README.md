@@ -29,7 +29,7 @@ Host rules do not run on a deploy preview, so look at the pages there under `/ai
 
 1. Add a 800 by 1000 `.webp` photo to `img/local-buzz/`.
 2. Copy one `<li class="biz">` block in `ai-local-buzz-kolkata.html` and fill in Before, Built, How AI helped and Now. Add the business to the `ItemList` in the page head too.
-3. Raise the count everywhere it appears. That is the hero of both AI Local Buzz pages, the Places row, the second door on the homepage, the page descriptions, the share images and `llms.txt`. Set the bar width in `.biz-bar span` in `css/style.css` to the count as a share of 99.
+3. Raise the count everywhere it appears. That is the hero of both AI Local Buzz pages, the Places row, the second door on the homepage, the page descriptions, the share images and `llms.txt`. Set the bar width in `.biz-bar span` in `css/style.css` to the count as a share of 99. The hero of both AI Local Buzz pages counts out of the first 10 shops, with its bar in `.biz-bar-ten span`. After the 10th shop, move the count and the struck launch price to the next step.
 4. Use only what the owner has agreed to show.
 
 ## Adding a place to AI Local Buzz

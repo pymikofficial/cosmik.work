@@ -1992,6 +1992,14 @@ section.section-tight.lp { padding-top: 0; padding-bottom: clamp(36px, 4.5vw, 56
 .offer-inc { margin: 12px 0 0; line-height: 1.55; }
 .offer-later { margin: 8px 0 0; color: var(--text-on-dark-2); line-height: 1.55; }
 .lane-body .offer { margin-top: 0; }
+.offer-steps { margin: 14px 0 0; }
+.offer-steps > div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid var(--line-dark); }
+.offer-steps dt { color: var(--text-on-dark-2); }
+.offer-steps dd { margin: 0; white-space: nowrap; }
+.offer-steps > div:first-child dt, .offer-steps > div:first-child dd { color: var(--text-on-dark); font-weight: 600; }
+/* The bar out of the first 10 shops. Raise the width by 10% with each shop. */
+.biz-bar-ten span { width: 20%; }
+.biz-goal { margin: 8px 0 0; font-size: .95rem; color: var(--text-on-dark-2); }
 .biz-list { list-style: none; padding: 0; margin: 0; }
 .biz { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 36px; padding: 36px 0; border-top: 1px solid var(--line-dark); }
 .biz:first-child { border-top: 0; padding-top: 0; }
