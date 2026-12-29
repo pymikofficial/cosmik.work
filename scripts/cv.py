@@ -195,7 +195,8 @@ section('SKILLS')
 for line in [
     '<b>AI engineering</b> Generative AI, agentic AI and workflow design, prompt engineering, RAG, evals, MCP tool integration, '
     'model comparison across Claude, OpenAI and Gemini, context management, automated testing',
-    '<b>GTM and business systems</b> outbound prospecting, lead enrichment, CRM pipelines, KPI dashboards, process mapping, SOPs',
+    '<b>GTM and business systems</b> outbound prospecting, lead enrichment, CRM pipelines, KPI dashboards, process mapping, SOPs. '
+    'Automation and CRM tools include Make.com (2 years), n8n (1 year) and HubSpot (1 year).',
     '<b>Training</b> delivered in English and Bengali (native) and Hindi (fluent), curriculum design, live build sessions, learner assessment and tracking, team handover and training',
     '<b>Data science and ML</b> statistics and hypothesis testing, regression, tree models and boosting, clustering, time series, '
     'neural networks, NLP and transformers, from the Great Lakes PG and project work',
