@@ -6,7 +6,7 @@ Static site. Netlify runs `npm run build` on every deploy, which runs the copy c
 
 ## Two lanes
 
-The site has two lanes and nothing else is sold on it. Only the AI Local Buzz page and its Bengali version show prices (`#plans`). No other page does.
+The site has two lanes and nothing else is sold on it. Only the AI Local Buzz page and its Bengali version show prices (the `.offer` block in the hero and in `#plans`, change both together). No other page does.
 
 - `/` (`index.html`). One line on Soumik, two doors, one line on how the lanes feed each other, one line of proof, then Contact with the Calendly button.
 - `/ai-training` (`ai-training.html`). In-person AI bootcamps for companies. Formats, the 12 hands-on labs in four levels, teaching record, builds, testimonials, FAQ and contact. The old `/trainer` address redirects here.
