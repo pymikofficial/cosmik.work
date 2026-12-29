@@ -1981,17 +1981,41 @@ section.section-tight.lp { padding-top: 0; padding-bottom: clamp(36px, 4.5vw, 56
 
 /* AI Local Buzz. The count, then each business with its photo. */
 .biz-count { font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.5rem, 2.4vw, 1.9rem); line-height: 1.15; margin: 4px 0 10px; }
-.biz-bar { height: 6px; max-width: 520px; border-radius: 3px; background: var(--line-dark); overflow: hidden; }
-.biz-bar span { display: block; height: 100%; width: 2.02%; min-width: 10px; background: var(--accent); }
-/* The launch price. The later price is crossed out beside the price now. */
-.offer { max-width: 560px; margin: 24px 0 26px; padding: 18px 20px 20px; border: 1px solid var(--accent); border-radius: 6px; background: var(--ink-2); }
-.offer-tag { color: var(--accent-bright); font-weight: 600; margin: 0 0 8px; }
-.offer-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin: 0; font-family: 'Fraunces', Georgia, serif; line-height: 1.15; }
-.offer-price s { color: var(--text-on-dark-2); font-size: 1.25rem; }
-.offer-price strong { color: var(--text-on-dark); font-weight: 600; font-size: clamp(1.9rem, 5vw, 2.5rem); }
-.offer-inc { margin: 12px 0 0; line-height: 1.55; }
-.offer-later { margin: 8px 0 0; color: var(--text-on-dark-2); line-height: 1.55; }
-.lane-body .offer { margin-top: 0; }
+/* Thin bars drawn with <progress>, so the width comes from the count in
+   data/local-buzz.json and needs no inline style. */
+.biz-bar, .tier-bar { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 4px; border: 0; border-radius: 2px; background: var(--line-dark); overflow: hidden; }
+.biz-bar { max-width: 520px; }
+.biz-bar::-webkit-progress-bar, .tier-bar::-webkit-progress-bar { background: transparent; }
+.biz-bar::-webkit-progress-value, .tier-bar::-webkit-progress-value { background: var(--accent); }
+.biz-bar::-moz-progress-bar, .tier-bar::-moz-progress-bar { background: var(--accent); }
+
+/* The launch price, then the five price steps. */
+.offer { margin: 36px 0 0; }
+.offer-tag { color: var(--accent-bright); font-weight: 600; margin: 0 0 6px; }
+.offer-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; margin: 0; font-family: 'Fraunces', Georgia, serif; line-height: 1.15; }
+.offer-price s { color: var(--text-on-dark-2); font-size: 1.35rem; }
+.offer-price strong { color: var(--text-on-dark); font-weight: 600; font-size: clamp(2.1rem, 6vw, 3rem); }
+.offer-inc { margin: 10px 0 0; line-height: 1.55; }
+.tiers { list-style: none; counter-reset: tier; max-width: 680px; margin: 32px 0 0; padding: 0; }
+.tiers li { counter-increment: tier; display: grid; grid-template-columns: 14px 8.5em 9.5em minmax(0, 1fr); column-gap: 14px; padding: 9px 0; line-height: 1.5; color: var(--text-on-dark-2); }
+.tiers li::before { content: counter(tier); }
+.tiers .tier-on { padding-bottom: 16px; color: var(--text-on-dark); }
+.tier-on .tier-shops, .tier-on .tier-price { font-weight: 600; }
+.tier-price { white-space: nowrap; }
+.tier-price small { margin-left: 4px; font-size: 13px; }
+.tier-fill { padding-top: .65em; }
+.tier-note, .tier-names { display: block; font-size: 14px; line-height: 1.5; color: var(--text-on-dark-2); }
+.tier-note { margin-top: 10px; color: var(--text-on-dark); }
+.tier-names { margin-top: 2px; }
+.tier-names a { display: block; width: fit-content; padding: 2px 0; color: inherit; text-decoration: none; }
+.tier-names a:hover, .tier-names a:focus-visible { color: var(--accent-bright); }
+.tier-stay { margin: 14px 0 0; font-size: .95rem; line-height: 1.55; color: var(--text-on-dark-2); }
+@media (max-width: 640px) {
+  .tiers li { grid-template-columns: 14px minmax(0, 1fr) auto; padding: 10px 0; }
+  .tier-price { text-align: right; }
+  .tier-fill { grid-column: 2 / -1; padding-top: 8px; }
+}
+.biz { scroll-margin-top: calc(var(--nav-h) + 12px); }
 .biz-list { list-style: none; padding: 0; margin: 0; }
 .biz { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 36px; padding: 36px 0; border-top: 1px solid var(--line-dark); }
 .biz:first-child { border-top: 0; padding-top: 0; }
@@ -2051,6 +2075,7 @@ section.section-tight.lp { padding-top: 0; padding-bottom: clamp(36px, 4.5vw, 56
 main[lang="bn"], main[lang="bn"] * { letter-spacing: 0; }
 main[lang="bn"] .breadcrumb, main[lang="bn"] .section-eyebrow { font-size: 1rem; }
 main[lang="bn"] .btn { font-size: 1.05rem; }
-main[lang="bn"] .hero-sub, main[lang="bn"] .offer-inc, main[lang="bn"] .offer-later, main[lang="bn"] .lane-rows dd, main[lang="bn"] .section-sub { line-height: 1.8; }
+main[lang="bn"] .hero-sub, main[lang="bn"] .lane-rows dd, main[lang="bn"] .section-sub { line-height: 1.8; }
 main[lang="bn"] .hero-title, main[lang="bn"] .section-title, main[lang="bn"] .cta-title { line-height: 1.35; }
 main[lang="bn"] [lang="en"] { font-size: inherit; }
+main[lang="bn"] .tier-names { font-size: 14px; }
