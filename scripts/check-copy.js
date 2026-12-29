@@ -38,12 +38,13 @@ const PHONE_NUMBER = '8420270119';
 const PHONE_ALLOWED = new Map([
   ['scripts/cv.py', { number: PHONE_NUMBER }],
   ['index.html', { number: PHONE_NUMBER, sections: [/<section id="hero"[\s\S]*?<\/section>/, /<section id="contact"[\s\S]*?<\/section>/] }],
-  // The lane pages end with their own contact section, WhatsApp first.
+  // The lane pages have their own contact section, WhatsApp first. The two
+  // AI Local Buzz first pages also open WhatsApp from the menu and the top.
   ['ai-training.html', { number: PHONE_NUMBER, sections: [/<section id="contact"[\s\S]*?<\/section>/] }],
-  ['ai-local-buzz.html', { number: PHONE_NUMBER, sections: [/<section id="contact"[\s\S]*?<\/section>/] }],
+  ['ai-local-buzz.html', { number: PHONE_NUMBER, sections: [/<!-- NAV:START -->[\s\S]*?<!-- NAV:END -->/, /<!-- HERO -->[\s\S]*?<\/section>/, /<section id="contact"[\s\S]*?<\/section>/] }],
   ['ai-local-buzz-kolkata.html', { number: PHONE_NUMBER, sections: [/<section id="contact"[\s\S]*?<\/section>/] }],
   ['campus.html', { number: PHONE_NUMBER, sections: [/<section id="contact"[\s\S]*?<\/section>/] }],
-  ['ai-local-buzz-bn.html', { number: PHONE_NUMBER, sections: [/<section id="contact"[\s\S]*?<\/section>/] }],
+  ['ai-local-buzz-bn.html', { number: PHONE_NUMBER, sections: [/<!-- NAV:START -->[\s\S]*?<!-- NAV:END -->/, /<!-- HERO -->[\s\S]*?<\/section>/, /<section id="contact"[\s\S]*?<\/section>/] }],
   ['campus-bn.html', { number: PHONE_NUMBER, sections: [/<section id="contact"[\s\S]*?<\/section>/] }],
   ['colleges.html', { number: PHONE_NUMBER, sections: [/<section id="contact"[\s\S]*?<\/section>/] }],
 ]);

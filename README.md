@@ -10,7 +10,7 @@ The site has two lanes and nothing else is sold on it. Only the AI Local Buzz pa
 
 - `/` (`index.html`). One line on Soumik, two doors, one line on how the lanes feed each other, one line of proof, then Contact with the Calendly button.
 - `/ai-training` (`ai-training.html`). In-person AI bootcamps for companies. Formats, the 12 hands-on labs in four levels, teaching record, builds, testimonials, FAQ and contact. The old `/trainer` address redirects here.
-- `https://ailocalbuzz.cosmik.work/` (`ai-local-buzz.html`). The idea, the running count, the list of places and how an owner can join.
+- `https://ailocalbuzz.cosmik.work/` (`ai-local-buzz.html`). What a shop gets, what it costs, what the owner does and how to start, then the shops already online and the part for schools and colleges.
 - `https://ailocalbuzz.cosmik.work/kolkata` (`ai-local-buzz-kolkata.html`). The Kolkata businesses, each with before, what was built, how AI helped and now.
 - `https://ailocalbuzz.cosmik.work/campus` (`campus.html`). Schools and colleges, under AI Local Buzz. What Soumik looks after, the trust promises, the two plans with no amounts, and contact. A school or college is never described as a business on any page. `/schools` redirects here. Training for engineering colleges is mentioned here in words, with no link.
 - `/colleges` (`colleges.html`). The standalone AI training outline for colleges, linked from `/ai-training`. It has its own stylesheet, `css/colleges.css`, and is not stamped by `scripts/build.js`.
@@ -34,7 +34,7 @@ Host rules do not run on a deploy preview, so look at the pages there under `/ai
 
 ## Adding a place to AI Local Buzz
 
-A place is a flat file in the repo root, `ai-local-buzz-<place>.html`, served at `https://ailocalbuzz.cosmik.work/<place>`. Copy the Kolkata page, add the `_redirects` lines for the new place, including its host rule, add the path to `OWN` in `scripts/build.js`, add the file to `PAGES` in `scripts/build.js` and to `FILES` and `PHONE_ALLOWED` in `scripts/check-copy.js`, add a row under Places on the first page, and add the address to `sitemap-ailocalbuzz.xml`.
+A place is a flat file in the repo root, `ai-local-buzz-<place>.html`, served at `https://ailocalbuzz.cosmik.work/<place>`. Copy the Kolkata page, add the `_redirects` lines for the new place, including its host rule, add the path to `OWN` in `scripts/build.js`, add the file to `PAGES` in `scripts/build.js` and to `FILES` and `PHONE_ALLOWED` in `scripts/check-copy.js`, add a link under Shops already online on the first page, and add the address to `sitemap-ailocalbuzz.xml`.
 
 ## Bengali pages
 

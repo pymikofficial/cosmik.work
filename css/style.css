@@ -2015,6 +2015,21 @@ section.section-tight.lp { padding-top: 0; padding-bottom: clamp(36px, 4.5vw, 56
   .tier-price { text-align: right; }
   .tier-fill { grid-column: 2 / -1; padding-top: 8px; }
 }
+.tier-lead { margin: 0; font-size: 1.0625rem; line-height: 1.55; color: var(--text-on-dark-2); }
+.tier-lead + .tiers { margin-top: 14px; }
+
+/* The first page. One small line under a button, and the shops with a photo. */
+.buzz-aside { margin: 18px 0 0; line-height: 1.6; color: var(--text-on-dark-2); }
+.buzz-aside .text-link { font-size: inherit; }
+.buzz-ways.ways-list { margin: 22px 0 0; }
+.buzz-ways div:last-child { border-bottom: 0; }
+.shop-list { list-style: none; margin: 0; padding: 0; }
+.shop-list li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 20px; align-items: start; padding: 20px 0; border-top: 1px solid var(--line-dark); max-width: 68ch; }
+.shop-list li:first-child { border-top: 0; padding-top: 2px; }
+.shop-list img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.shop-list h3 { font-size: 1.0625rem; font-weight: 600; margin-bottom: 4px; }
+.shop-list h3 a { color: inherit; }
+.shop-list p { line-height: 1.55; color: var(--text-on-dark-2); }
 .biz { scroll-margin-top: calc(var(--nav-h) + 12px); }
 .biz-list { list-style: none; padding: 0; margin: 0; }
 .biz { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 36px; padding: 36px 0; border-top: 1px solid var(--line-dark); }
@@ -2075,7 +2090,7 @@ section.section-tight.lp { padding-top: 0; padding-bottom: clamp(36px, 4.5vw, 56
 main[lang="bn"], main[lang="bn"] * { letter-spacing: 0; }
 main[lang="bn"] .breadcrumb, main[lang="bn"] .section-eyebrow { font-size: 1rem; }
 main[lang="bn"] .btn { font-size: 1.05rem; }
-main[lang="bn"] .hero-sub, main[lang="bn"] .lane-rows dd, main[lang="bn"] .section-sub { line-height: 1.8; }
+main[lang="bn"] .hero-sub, main[lang="bn"] .lane-rows dd, main[lang="bn"] .shop-list p, main[lang="bn"] .buzz-aside, main[lang="bn"] .tier-lead, main[lang="bn"] .section-sub { line-height: 1.8; }
 main[lang="bn"] .hero-title, main[lang="bn"] .section-title, main[lang="bn"] .cta-title { line-height: 1.35; }
 main[lang="bn"] [lang="en"] { font-size: inherit; }
 main[lang="bn"] .tier-names { font-size: 14px; }

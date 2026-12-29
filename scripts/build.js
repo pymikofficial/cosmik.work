@@ -292,55 +292,63 @@ function renderBuzzLd() {
 // covers its place in the list.
 const BUZZ_TEXT = {
   en: {
-    tag: 'Launch price for the first 10 shops',
-    full: 'Full price, ', now: 'Launch price, ',
+    tag: 'Price for the first 10 shops',
+    full: 'Full price, ', now: 'Price now, ',
     rs: (p) => `Rs ${p}`, month: (p) => `Rs ${p} a month`,
-    inc: 'Everything included, website and social media.',
+    inc: (left) => `Everything is included. ${left} places left.`,
+    lead: 'Each price is for one month. The price goes up as more shops are added.',
     range: (t) => (t.to ? `Shops ${t.from} to ${t.to}` : `Shop ${t.from} onward`),
     note: (added, left) => `${added} added, ${left} places left`,
     fullNote: 'Full price',
-    stay: 'The price stays the same while the plan is active.',
+    stay: 'A shop keeps its price while its plan is active. Its website stays live too.',
   },
   bn: {
-    tag: 'প্রথম 10টা দোকানের জন্য শুরুর দাম',
-    full: 'পুরো দাম ', now: 'শুরুর দাম ',
+    tag: 'প্রথম 10টা দোকানের দাম',
+    full: 'পুরো দাম ', now: 'এখনকার দাম ',
     rs: (p) => `${p} টাকা`, month: (p) => `মাসে ${p} টাকা`,
-    inc: 'সবকিছু সমেত, ওয়েবসাইট আর সোশ্যাল মিডিয়া।',
+    inc: (left) => `এই দামেই সবকিছু। ${left}টা জায়গা বাকি।`,
+    lead: 'সব দাম এক মাসের। যত দোকান যোগ হয়, দাম তত বাড়ে।',
     range: (t) => (t.to ? `দোকান ${t.from} থেকে ${t.to}` : `দোকান ${t.from} থেকে`),
     note: (added, left) => `${added}টা যোগ হয়েছে, ${left}টা জায়গা বাকি`,
     fullNote: 'পুরো দাম',
-    stay: 'প্ল্যান যতদিন চালু, দাম ততদিন একই থাকে।',
+    stay: 'প্ল্যান যতদিন চালু, দোকানের দাম একই থাকে। ওয়েবসাইটও ততদিন লাইভ থাকে।',
   },
 };
-function renderBuzzPrice(page) {
+// The price near the top of the page. The full list of steps sits lower down.
+function renderBuzzOffer(page) {
   const { shops, tiers } = LOCAL_BUZZ;
   const x = BUZZ_TEXT[page.lang];
   if (shops.length >= tiers[0].to) throw new Error('The launch price places are all taken. Change the launch wording in BUZZ_TEXT in scripts/build.js to the next price step.');
+  return `      <div class="offer" data-testid="buzz-offer">
+        <p class="offer-tag">${x.tag}</p>
+        <p class="offer-price"><s><span class="visually-hidden">${x.full}</span>${x.rs(tiers[tiers.length - 1].price)}</s> <strong><span class="visually-hidden">${x.now}</span>${x.month(tiers[0].price)}</strong></p>
+        <p class="offer-inc">${x.inc(tiers[0].to - shops.length)}</p>
+      </div>`;
+}
+function renderBuzzTiers(page) {
+  const { shops, tiers } = LOCAL_BUZZ;
+  const x = BUZZ_TEXT[page.lang];
   const full = tiers[tiers.length - 1];
   const rows = tiers.map((t) => {
     const here = shops.slice(t.from - 1, t.to || undefined);
     const size = t.to ? t.to - t.from + 1 : 1;
     const names = here.map((s) => `<a href="/kolkata#${esc(s.id)}">${esc(s.name)}</a>`).join('');
     const note = here.length ? `
-            <span class="tier-note">${x.note(here.length, size - here.length)}</span>
-            <span class="tier-names" lang="en">${names}</span>` : '';
-    return `        <li${t === tiers[0] ? ' class="tier-on"' : ''}>
-          <span class="tier-shops">${x.range(t)}</span>
-          <span class="tier-price">${x.rs(t.price)}${t === full ? ` <small>${x.fullNote}</small>` : ''}</span>
-          <span class="tier-fill">
-            <progress class="tier-bar" max="${size}" value="${here.length}" aria-hidden="true"></progress>${note}
-          </span>
-        </li>`;
+              <span class="tier-note">${x.note(here.length, size - here.length)}</span>
+              <span class="tier-names" lang="en">${names}</span>` : '';
+    return `          <li${t === tiers[0] ? ' class="tier-on"' : ''}>
+            <span class="tier-shops">${x.range(t)}</span>
+            <span class="tier-price">${x.rs(t.price)}${t === full ? ` <small>${x.fullNote}</small>` : ''}</span>
+            <span class="tier-fill">
+              <progress class="tier-bar" max="${size}" value="${here.length}" aria-hidden="true"></progress>${note}
+            </span>
+          </li>`;
   }).join('\n');
-  return `      <div class="offer" data-testid="buzz-offer">
-        <p class="offer-tag">${x.tag}</p>
-        <p class="offer-price"><s><span class="visually-hidden">${x.full}</span>${x.rs(full.price)}</s> <strong><span class="visually-hidden">${x.now}</span>${x.month(tiers[0].price)}</strong></p>
-        <p class="offer-inc">${x.inc}</p>
-      </div>
-      <ol class="tiers" data-testid="buzz-tiers">
+  return `          <p class="tier-lead">${x.lead}</p>
+          <ol class="tiers" data-testid="buzz-tiers">
 ${rows}
-      </ol>
-      <p class="tier-stay">${x.stay}</p>`;
+          </ol>
+          <p class="tier-stay">${x.stay}</p>`;
 }
 function renderBuzzCount() {
   const { shops, goal } = LOCAL_BUZZ;
@@ -380,7 +388,8 @@ ${i}</div>`;
 }
 
 const SECTIONS = {
-  BUZZPRICE: renderBuzzPrice,
+  BUZZOFFER: renderBuzzOffer,
+  BUZZTIERS: renderBuzzTiers,
   BUZZCOUNT: renderBuzzCount,
   TOOLS: renderToolCards,
   TOOLCHIPS: renderToolChips,
@@ -412,6 +421,12 @@ function navTokens(page) {
   };
 }
 
+// On the two first pages the button in the menu opens WhatsApp with the same
+// ready message as the main button. The other pages keep their contact part.
+const BUZZ_HOME_LABELS = {
+  en: { CONTACT: 'How to start', CTA: 'WhatsApp' },
+  bn: { CONTACT: 'কীভাবে শুরু', CTA: 'WhatsApp' },
+};
 const BUZZ_LABELS = {
   en: { KOLKATA: 'Kolkata businesses', CAMPUS: 'Schools and colleges', CONTACT: 'Contact', CTA: 'Message Soumik' },
   bn: { KOLKATA: 'কলকাতার ব্যবসা', CAMPUS: 'স্কুল ও কলেজ', CONTACT: 'যোগাযোগ', CTA: 'মেসেজ করুন' },
@@ -420,8 +435,13 @@ function buzzTokens(page) {
   const cls = (name) => (page.active === name ? 'active' : '');
   const cur = (name) => (page.active === name ? ' aria-current="page"' : '');
   const bn = page.lang === 'bn';
-  const labels = Object.fromEntries(Object.entries(BUZZ_LABELS[page.lang]).map(([k, v]) => [`L_${k}`, bn ? `<span lang="bn">${v}</span>` : v]));
+  const home = page.active === 'home';
+  const wa = home && read(page.file).match(/href="(https:\/\/wa\.me\/[^"]+)"[^>]*data-testid="contact-cta-whatsapp"/);
+  if (home && !wa) throw new Error(`${page.file} has no WhatsApp button in its contact part`);
+  const labels = Object.fromEntries(Object.entries({ ...BUZZ_LABELS[page.lang], ...(home ? BUZZ_HOME_LABELS[page.lang] : {}) }).map(([k, v]) => [`L_${k}`, bn ? `<span lang="bn">${v}</span>` : v]));
   return {
+    CTA_LINK: wa ? `href="${wa[1]}" target="_blank" rel="noopener"` : 'href="#contact"',
+    CTA_SECTION: wa ? '' : ' data-section="contact"',
     BUZZ_HREF: bn ? '/bn' : '/',
     CAMPUS_HREF: bn ? '/campus/bn' : '/campus',
     HOME_CLASS: cls('home'),
