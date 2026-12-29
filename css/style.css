@@ -2021,7 +2021,9 @@ section.section-tight.lp { padding-top: 0; padding-bottom: clamp(36px, 4.5vw, 56
 /* The first page. One small line under a button, and the shops with a photo. */
 .buzz-aside { margin: 18px 0 0; line-height: 1.6; color: var(--text-on-dark-2); }
 .buzz-aside .text-link { font-size: inherit; }
-.buzz-ways.ways-list { margin: 22px 0 0; }
+.buzz-ways.ways-list { margin: 28px 0 0; }
+.buzz-ways dd { color: var(--text-on-dark-2); }
+.buzz-ways .text-link { font-size: 1.0625rem; }
 .buzz-ways div:last-child { border-bottom: 0; }
 .shop-list { list-style: none; margin: 0; padding: 0; }
 .shop-list li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 20px; align-items: start; padding: 20px 0; border-top: 1px solid var(--line-dark); max-width: 68ch; }
