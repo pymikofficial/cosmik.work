@@ -2096,3 +2096,26 @@ main[lang="bn"] .hero-sub, main[lang="bn"] .lane-rows dd, main[lang="bn"] .shop-
 main[lang="bn"] .hero-title, main[lang="bn"] .section-title, main[lang="bn"] .cta-title { line-height: 1.35; }
 main[lang="bn"] [lang="en"] { font-size: inherit; }
 main[lang="bn"] .tier-names { font-size: 14px; }
+
+/* AI Local Buzz. English and Bengali side by side in the top bar, the current
+   one filled. On a phone English shortens to EN so the bar stays on one line. */
+.lang-switch { display: inline-flex; align-items: center; height: 34px; padding: 2px; border: 1px solid var(--line-dark); border-radius: 6px; font-size: 13px; line-height: 1; white-space: nowrap; }
+.lang-switch > * { position: relative; display: inline-flex; align-items: center; height: 100%; padding: 0 10px; border-radius: 4px; color: var(--text-on-dark-2); text-decoration: none; }
+.lang-switch > [aria-current] { background: rgba(242, 238, 227, .16); color: var(--text-on-dark); font-weight: 600; }
+[data-theme="light"] .lang-switch > [aria-current] { background: rgba(20, 24, 38, .12); }
+.lang-switch a:hover { color: var(--text-on-dark); }
+.lang-switch a::after { content: ""; position: absolute; inset: -8px 0; }
+.lang-short { display: none; }
+@media (max-width: 560px) {
+  .lang-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .lang-short { display: inline; }
+  .lang-switch { height: 32px; }
+  .lang-switch > * { padding: 0 7px; }
+  .lang-switch ~ .nav-cta .cta-more { display: none; }
+}
+@media (max-width: 420px) {
+  .lang-switch ~ .nav-cta .dot { display: none; }
+  .lang-switch ~ .nav-cta { padding: .4rem .6rem; }
+  .lang-switch > * { padding: 0 6px; }
+}
+@media (max-width: 350px) { .lang-switch ~ .theme-toggle { display: none; } }

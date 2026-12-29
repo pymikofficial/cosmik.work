@@ -428,9 +428,21 @@ const BUZZ_HOME_LABELS = {
   bn: { CONTACT: 'কীভাবে শুরু', CTA: 'WhatsApp' },
 };
 const BUZZ_LABELS = {
-  en: { KOLKATA: 'Kolkata businesses', CAMPUS: 'Schools and colleges', CONTACT: 'Contact', CTA: 'Message Soumik' },
+  en: { KOLKATA: 'Kolkata businesses', CAMPUS: 'Schools and colleges', CONTACT: 'Contact', CTA: 'Message<span class="cta-more"> Soumik</span>' },
   bn: { KOLKATA: 'কলকাতার ব্যবসা', CAMPUS: 'স্কুল ও কলেজ', CONTACT: 'যোগাযোগ', CTA: 'মেসেজ করুন' },
 };
+// The English and Bengali switch in the top bar. It leads to the same page in
+// the other language. A page with one language only has no switch.
+const BUZZ_LANG_PAIRS = { home: { en: '/', bn: '/bn' }, campus: { en: '/campus', bn: '/campus/bn' } };
+function renderLangSwitch(page) {
+  const pair = BUZZ_LANG_PAIRS[page.active];
+  if (!pair) return '';
+  const names = { en: '<span class="lang-long">English</span><span class="lang-short" aria-hidden="true">EN</span>', bn: 'বাংলা' };
+  const items = ['en', 'bn'].map((l) => (l === page.lang
+    ? `<span lang="${l}" aria-current="true">${names[l]}</span>`
+    : `<a href="${pair[l]}" lang="${l}" hreflang="${l}" data-testid="nav-lang-${l}">${names[l]}</a>`));
+  return `\n    <div class="lang-switch" role="group" aria-label="${page.lang === 'bn' ? 'ভাষা' : 'Language'}">${items.join('')}</div>`;
+}
 function buzzTokens(page) {
   const cls = (name) => (page.active === name ? 'active' : '');
   const cur = (name) => (page.active === name ? ' aria-current="page"' : '');
@@ -442,6 +454,7 @@ function buzzTokens(page) {
   return {
     CTA_LINK: wa ? `href="${wa[1]}" target="_blank" rel="noopener"` : 'href="#contact"',
     CTA_SECTION: wa ? '' : ' data-section="contact"',
+    LANG_SWITCH: renderLangSwitch(page),
     BUZZ_HREF: bn ? '/bn' : '/',
     CAMPUS_HREF: bn ? '/campus/bn' : '/campus',
     HOME_CLASS: cls('home'),
