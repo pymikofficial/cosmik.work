@@ -1992,13 +1992,24 @@ section.section-tight.lp { padding-top: 0; padding-bottom: clamp(36px, 4.5vw, 56
 .offer-inc { margin: 12px 0 0; line-height: 1.55; }
 .offer-later { margin: 8px 0 0; color: var(--text-on-dark-2); line-height: 1.55; }
 .lane-body .offer { margin-top: 0; }
-.offer-steps { margin: 14px 0 0; }
-.offer-steps > div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid var(--line-dark); }
-.offer-steps dt { color: var(--text-on-dark-2); }
-.offer-steps dd { margin: 0; white-space: nowrap; }
-.offer-steps > div:first-child dt, .offer-steps > div:first-child dd { color: var(--text-on-dark); font-weight: 600; }
+/* The five price steps. Each has a number, a bar for the shops added and its price. */
+.tiers { list-style: none; counter-reset: tier; margin: 16px 0 0; padding: 0; }
+.tiers li { counter-increment: tier; display: grid; grid-template-columns: 26px 9.2em minmax(0, 1fr) 5.4em; gap: 4px 12px; align-items: center; padding: 11px 0; border-top: 1px solid var(--line-dark); color: var(--text-on-dark-2); }
+.tiers li::before { content: counter(tier); width: 24px; height: 24px; border: 1px solid var(--line-dark); border-radius: 50%; font-size: 13px; line-height: 22px; text-align: center; }
+.tiers .tier-on { color: var(--text-on-dark); font-weight: 600; }
+.tiers .tier-on::before { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tier-bar { display: block; height: 8px; border-radius: 4px; background: var(--line-dark); overflow: hidden; }
+.tier-bar span { display: block; height: 100%; background: var(--accent); }
+.tier-note { display: block; margin-top: 4px; font-size: 13px; line-height: 1.3; font-weight: 400; color: var(--text-on-dark-2); }
+.tier-price { text-align: right; white-space: nowrap; }
+.offer-later .text-link { font-size: inherit; white-space: nowrap; }
+main[lang="bn"] .tiers li { grid-template-columns: 26px 11em minmax(0, 1fr) 5.8em; }
+@media (max-width: 520px) {
+  .tiers li, main[lang="bn"] .tiers li { grid-template-columns: 26px minmax(0, 1fr) auto; }
+  .tier-fill { grid-column: 2 / -1; grid-row: 2; }
+}
 /* The bar out of the first 10 shops. Raise the width by 10% with each shop. */
-.biz-bar-ten span { width: 20%; }
+.biz-bar-ten span, .tier-bar span { width: 20%; }
 .biz-goal { margin: 8px 0 0; font-size: .95rem; color: var(--text-on-dark-2); }
 .biz-list { list-style: none; padding: 0; margin: 0; }
 .biz { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 36px; padding: 36px 0; border-top: 1px solid var(--line-dark); }
