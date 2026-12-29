@@ -4,6 +4,8 @@
 // Zero-dependency local preview server that mimics the Netlify setup:
 // extensionless URLs resolve to .html files, and 301/200 rules in
 // _redirects are honored so the retired cosmik.work paths can be tested.
+// Rules that name a host run when the request carries that Host header, e.g.
+// curl -H 'Host: ailocalbuzz.cosmik.work' http://localhost:8080/bn
 // Usage: node scripts/serve.js [port]   (default 8080)
 
 const http = require('http');
@@ -34,17 +36,18 @@ const rules = fs.readFileSync(path.join(ROOT, '_redirects'), 'utf8')
   .map((l) => l.trim())
   .filter((l) => l && !l.startsWith('#'))
   .map((l) => {
-    const [from, to, status] = l.split(/\s+/);
-    return { from, to, status: parseInt(status, 10) || 301 };
-  })
-  // Host-qualified rules (the old storefront subdomain) never match locally.
-  .filter((r) => r.from.startsWith('/'));
+    const [rawFrom, to, status] = l.split(/\s+/);
+    const m = rawFrom.match(/^https?:\/\/([^/]+)(\/.*)$/);
+    return { host: m ? m[1] : null, from: m ? m[2] : rawFrom, to, status: parseInt(status, 10) || 301 };
+  });
 
 // Netlify matching, first rule wins: exact paths, and "/dir/*" as a prefix.
-function matchRule(urlPath) {
-  return rules.find((r) => (r.from.endsWith('/*')
+function matchRule(urlPath, host) {
+  const rule = rules.find((r) => (!r.host || r.host === host) && (r.from.endsWith('/*')
     ? urlPath === r.from.slice(0, -2) || urlPath.startsWith(r.from.slice(0, -1))
     : r.from === urlPath));
+  if (!rule || !rule.to.includes(':splat')) return rule;
+  return { ...rule, to: rule.to.replace(':splat', urlPath.slice(rule.from.length - 1)) };
 }
 const NOT_FOUND = path.join(ROOT, '404.html');
 
@@ -56,7 +59,7 @@ function send(res, status, file) {
 http.createServer((req, res) => {
   let urlPath = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
 
-  const rule = matchRule(urlPath);
+  const rule = matchRule(urlPath, (req.headers.host || '').split(':')[0]);
   if (rule && rule.status === 404) {
     send(res, 404, NOT_FOUND);
     console.log(`404 ${urlPath} (rule)`);

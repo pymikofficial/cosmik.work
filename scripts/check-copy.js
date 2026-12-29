@@ -27,7 +27,7 @@ const ROOT = path.join(__dirname, '..');
 const FILES = [
   'index.html', 'ai-training.html', 'ai-local-buzz.html', 'ai-local-buzz-kolkata.html', 'campus.html', 'colleges.html', 'ai-local-buzz-bn.html', 'campus-bn.html',
   'about.html', 'said.html', 'shipped.html', 'workflow-log.html', 'god-crew.html',
-  'privacy-virtual-background.html', '404.html', 'partials/nav.html', 'partials/footer.html',
+  'privacy-virtual-background.html', '404.html', 'partials/nav.html', 'partials/footer.html', 'partials/nav-buzz.html', 'partials/footer-buzz.html',
   'data/tools.json', 'data/metrics.json', 'data/library.json', 'llms.txt', 'robots.txt', 'sitemap.xml',
   'README.md', 'scripts/cv.py',
 ];

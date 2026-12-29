@@ -10,12 +10,20 @@ The site has two lanes and nothing else is sold on it. No page shows a price.
 
 - `/` (`index.html`). One line on Soumik, two doors, one line on how the lanes feed each other, one line of proof, then Contact with the Calendly button.
 - `/ai-training` (`ai-training.html`). In-person AI bootcamps for companies. Formats, the 12 hands-on labs in four levels, teaching record, builds, testimonials, FAQ and contact. The old `/trainer` address redirects here.
-- `/ai-local-buzz` (`ai-local-buzz.html`). The idea, the running count, the list of places and how an owner can join.
-- `/ai-local-buzz/kolkata` (`ai-local-buzz-kolkata.html`). The Kolkata businesses, each with before, what was built, how AI helped and now.
-- `/campus` (`campus.html`). Schools and colleges, under AI Local Buzz. What Soumik looks after, the trust promises, the two plans with no amounts, and contact. A school or college is never described as a business on any page. `/schools` redirects here.
-- `/colleges` (`colleges.html`). The standalone AI training outline for colleges, linked from `/campus` and `/ai-training`. It has its own stylesheet, `css/colleges.css`, and is not stamped by `scripts/build.js`.
+- `https://ailocalbuzz.cosmik.work/` (`ai-local-buzz.html`). The idea, the running count, the list of places and how an owner can join.
+- `https://ailocalbuzz.cosmik.work/kolkata` (`ai-local-buzz-kolkata.html`). The Kolkata businesses, each with before, what was built, how AI helped and now.
+- `https://ailocalbuzz.cosmik.work/campus` (`campus.html`). Schools and colleges, under AI Local Buzz. What Soumik looks after, the trust promises, the two plans with no amounts, and contact. A school or college is never described as a business on any page. `/schools` redirects here. Training for engineering colleges is mentioned here in words, with no link.
+- `/colleges` (`colleges.html`). The standalone AI training outline for colleges, linked from `/ai-training`. It has its own stylesheet, `css/colleges.css`, and is not stamped by `scripts/build.js`.
 
-The nav is AI Training, AI Local Buzz, About, Contact and CV. Schools and colleges, Testimonials, Tools and the God Crew case study stay live and are linked from the footer. Each lane page and `/campus` ends with its own `#contact` section, so its Contact links stay on the page. On every other page they go to `/#contact`. That is set per page with `ownContact` in `scripts/build.js`. Dark is the default theme, and the toggle keeps a visitor's choice of light. `_redirects` sends /contact, /contact.html and the retired workflows paths to `/#contact`. The privacy page keeps its address, the Chrome Web Store links to it.
+The nav is AI Training, AI Local Buzz, About, Contact and CV. Schools and colleges, Testimonials, Tools and the God Crew case study stay live and are linked from the footer. Each lane page ends with its own `#contact` section, so its Contact links stay on the page. On every other page they go to `/#contact`. That is set per page with `ownContact` in `scripts/build.js`. The AI Local Buzz pages have a nav of their own. Dark is the default theme, and the toggle keeps a visitor's choice of light. `_redirects` sends /contact, /contact.html and the retired workflows paths to `/#contact`. The privacy page keeps its address, the Chrome Web Store links to it.
+
+## The AI Local Buzz address
+
+AI Local Buzz has its own address, so a shop owner who opens it does not run into the training or contract work. `ailocalbuzz.cosmik.work` is a domain alias on this same Netlify project, and the host rules near the top of `_redirects` decide what it serves. It has five pages, `/`, `/bn`, `/kolkata`, `/campus` and `/campus/bn`. Any other path there goes to `/`. The old addresses on `cosmik.work`, such as `/ai-local-buzz` and `/campus`, redirect to it.
+
+The five pages use `partials/nav-buzz.html` and `partials/footer-buzz.html`, their own structured data (`BUZZLD` in `scripts/build.js`), `robots-ailocalbuzz.txt` and `sitemap-ailocalbuzz.xml`. `scripts/build.js` stops the build if one of them links to another lane, LinkedIn, Calendly or GitHub.
+
+Host rules do not run on a deploy preview, so look at the pages there under `/ai-local-buzz`, `/kolkata`, `/bn` and `/campus`. To test the rules, run `npm run serve` and send the host by hand, `curl -H 'Host: ailocalbuzz.cosmik.work' http://localhost:8080/bn`.
 
 ## Adding a business to AI Local Buzz
 
@@ -26,11 +34,11 @@ The nav is AI Training, AI Local Buzz, About, Contact and CV. Schools and colleg
 
 ## Adding a place to AI Local Buzz
 
-A place is a flat file in the repo root, `ai-local-buzz-<place>.html`, served at `/ai-local-buzz/<place>`. Copy the Kolkata page, add the three `_redirects` lines for the new place, add the file to `PAGES` in `scripts/build.js` and to `FILES` and `PHONE_ALLOWED` in `scripts/check-copy.js`, add a row under Places on `/ai-local-buzz`, and add the address to `sitemap.xml`.
+A place is a flat file in the repo root, `ai-local-buzz-<place>.html`, served at `https://ailocalbuzz.cosmik.work/<place>`. Copy the Kolkata page, add the `_redirects` lines for the new place, including its host rule, add the path to `OWN` in `scripts/build.js`, add the file to `PAGES` in `scripts/build.js` and to `FILES` and `PHONE_ALLOWED` in `scripts/check-copy.js`, add a row under Places on the first page, and add the address to `sitemap-ailocalbuzz.xml`.
 
 ## Bengali pages
 
-`/ai-local-buzz/bn` (`ai-local-buzz-bn.html`) and `/campus/bn` (`campus-bn.html`) are Bengali copies of the two pages that shop owners and school trustees read. Only the page body is in Bengali, and each page links to its other language beside the breadcrumb. A change to the English page, including the count, must be made in the Bengali copy too.
+`/bn` (`ai-local-buzz-bn.html`) and `/campus/bn` (`campus-bn.html`) are Bengali copies of the two pages that shop owners and school trustees read. Only the page body is in Bengali, and each page links to its other language beside the breadcrumb. A change to the English page, including the count, must be made in the Bengali copy too.
 
 ## Commands
 
