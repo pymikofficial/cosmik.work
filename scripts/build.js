@@ -22,9 +22,14 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://cosmik.work';
+// AI Local Buzz has its own address, served from this same project by the host
+// rules in _redirects.
+const BUZZ_SITE = 'https://ailocalbuzz.cosmik.work';
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const NAV_PARTIAL = read('partials/nav.html');
 const FOOTER_PARTIAL = read('partials/footer.html');
+const BUZZ_NAV_PARTIAL = read('partials/nav-buzz.html');
+const BUZZ_FOOTER_PARTIAL = read('partials/footer-buzz.html');
 const TOOLS = JSON.parse(read('data/tools.json'));
 const METRICS = JSON.parse(read('data/metrics.json'));
 const LIBRARY = JSON.parse(read('data/library.json'));
@@ -38,13 +43,15 @@ const PAGES = [
   // Elsewhere they go to the homepage contact section.
   { file: 'index.html', active: 'home', ownContact: true },
   { file: 'ai-training.html', active: 'training', ownContact: true },
-  { file: 'ai-local-buzz.html', active: 'buzz', ownContact: true },
-  { file: 'ai-local-buzz-kolkata.html', active: 'buzz', ownContact: true },
-  { file: 'campus.html', active: 'buzz', ownContact: true },
-  // Bengali copies of the two pages owners and trustees read. The body is in
-  // Bengali, the shared nav and footer stay in English.
-  { file: 'ai-local-buzz-bn.html', active: 'buzz', ownContact: true },
-  { file: 'campus-bn.html', active: 'buzz', ownContact: true },
+  // The AI Local Buzz pages live at their own address and carry their own nav,
+  // footer and structured data ("lane"), with no link to the other lanes.
+  // "lang" picks the nav labels. The Bengali copies are the two pages owners
+  // and trustees read.
+  { file: 'ai-local-buzz.html', lane: 'buzz', active: 'home', lang: 'en' },
+  { file: 'ai-local-buzz-kolkata.html', lane: 'buzz', active: 'kolkata', lang: 'en' },
+  { file: 'campus.html', lane: 'buzz', active: 'campus', lang: 'en' },
+  { file: 'ai-local-buzz-bn.html', lane: 'buzz', active: 'home', lang: 'bn' },
+  { file: 'campus-bn.html', lane: 'buzz', active: 'campus', lang: 'bn' },
   { file: 'about.html', active: 'about' },
   { file: 'said.html', active: 'none' },
   { file: 'shipped.html', active: 'none' },
@@ -245,6 +252,40 @@ function renderPersonLd() {
   return `<script type="application/ld+json">\n${JSON.stringify(ld, null, 2)}\n</script>`;
 }
 
+// The AI Local Buzz pages describe only AI Local Buzz and its founder.
+function renderBuzzLd() {
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': `${BUZZ_SITE}/#website`,
+        name: 'AI Local Buzz',
+        url: `${BUZZ_SITE}/`,
+        inLanguage: ['en-GB', 'bn'],
+      },
+      {
+        '@type': 'ProfessionalService',
+        '@id': `${BUZZ_SITE}/#service`,
+        name: 'AI Local Buzz',
+        url: `${BUZZ_SITE}/`,
+        image: `${BUZZ_SITE}/img/og-ai-local-buzz.jpg`,
+        description: 'Websites, Google listings and social pages for small local businesses, schools and colleges, built and looked after with AI by Soumik Chatterjee in Kolkata.',
+        email: 'mailto:soumik@cosmik.work',
+        founder: { '@type': 'Person', name: 'Soumik Chatterjee' },
+        areaServed: { '@type': 'City', name: 'Kolkata' },
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Kolkata',
+          addressRegion: 'West Bengal',
+          addressCountry: 'IN',
+        },
+      },
+    ],
+  };
+  return `<script type="application/ld+json">\n${JSON.stringify(ld, null, 2)}\n</script>`;
+}
+
 // Homepage: every tool as a chip under its era, newest first inside a group.
 // The chip links to the tool. The sibling span is the hover and tap
 // description, wired to the link with aria-describedby. A "users" figure is
@@ -283,6 +324,7 @@ const SECTIONS = {
   BUILDLOG: renderBuildLog,
   TOOLSLD: renderToolsLd,
   PERSONLD: renderPersonLd,
+  BUZZLD: renderBuzzLd,
   LIBRARY: renderLibrary,
   EXTENSIONS: renderExtensions,
 };
@@ -306,6 +348,28 @@ function navTokens(page) {
   };
 }
 
+const BUZZ_LABELS = {
+  en: { KOLKATA: 'Kolkata businesses', CAMPUS: 'Schools and colleges', CONTACT: 'Contact', CTA: 'Message Soumik' },
+  bn: { KOLKATA: 'কলকাতার ব্যবসা', CAMPUS: 'স্কুল ও কলেজ', CONTACT: 'যোগাযোগ', CTA: 'মেসেজ করুন' },
+};
+function buzzTokens(page) {
+  const cls = (name) => (page.active === name ? 'active' : '');
+  const cur = (name) => (page.active === name ? ' aria-current="page"' : '');
+  const bn = page.lang === 'bn';
+  const labels = Object.fromEntries(Object.entries(BUZZ_LABELS[page.lang]).map(([k, v]) => [`L_${k}`, bn ? `<span lang="bn">${v}</span>` : v]));
+  return {
+    BUZZ_HREF: bn ? '/bn' : '/',
+    CAMPUS_HREF: bn ? '/campus/bn' : '/campus',
+    HOME_CLASS: cls('home'),
+    HOME_CURRENT: cur('home'),
+    KOLKATA_CLASS: cls('kolkata'),
+    KOLKATA_CURRENT: cur('kolkata'),
+    CAMPUS_CLASS: cls('campus'),
+    CAMPUS_CURRENT: cur('campus'),
+    ...labels,
+  };
+}
+
 function fill(template, tokens) {
   return template.replace(/\{\{(\w+)\}\}/g, (_, key) => {
     if (!(key in tokens)) throw new Error(`Missing token ${key} in partial`);
@@ -323,6 +387,23 @@ function replaceBetween(source, startMarker, endMarker, replacement) {
   const after = source.slice(end);
   return `${before}\n${replacement}\n${after}`;
 }
+
+// ---- lane guard ----
+// A shop owner who opens AI Local Buzz should not be led into the training or
+// contract work. A link from these pages to anything but their own addresses,
+// a business in the list, or the contact options stops the build.
+(function checkBuzzLinks() {
+  const OWN = new Set(['/', '/bn', '/kolkata', '/campus', '/campus/bn']);
+  for (const page of PAGES.filter((p) => p.lane === 'buzz')) {
+    const body = read(page.file).replace(/<!-- (NAV|FOOTER):START -->[\s\S]*?<!-- \1:END -->/g, '').split('<body>')[1];
+    for (const [, href] of (body + BUZZ_NAV_PARTIAL + BUZZ_FOOTER_PARTIAL).matchAll(/href="([^"]+)"/g)) {
+      if (href.startsWith('#') || href.startsWith('{{') || OWN.has(href)) continue;
+      if (/^(mailto:soumik@cosmik\.work|tel:|https:\/\/wa\.me\/)/.test(href)) continue;
+      if (/^https:\/\//.test(href) && !/cosmik\.work|linkedin\.com|calendly\.com|github\.com/.test(href)) continue;
+      throw new Error(`${page.file} links to ${href}, which leads out of AI Local Buzz`);
+    }
+  }
+})();
 
 // ---- security policy guard ----
 // _headers refuses inline styles and every inline script except the theme
@@ -350,10 +431,12 @@ for (const page of PAGES) {
   const filePath = path.join(ROOT, page.file);
   const before = fs.readFileSync(filePath, 'utf8');
 
-  const nav = fill(NAV_PARTIAL, navTokens(page)).trim();
-  const footer = fill(FOOTER_PARTIAL, { MAP_ATTRIB: page.mapAttrib ? MAP_ATTRIB : '' }).trim();
+  const buzz = page.lane === 'buzz';
+  const nav = (buzz ? fill(BUZZ_NAV_PARTIAL, buzzTokens(page)) : fill(NAV_PARTIAL, navTokens(page))).trim();
+  const footer = (buzz ? fill(BUZZ_FOOTER_PARTIAL, buzzTokens(page)) : fill(FOOTER_PARTIAL, { MAP_ATTRIB: page.mapAttrib ? MAP_ATTRIB : '' })).trim();
 
-  if (!before.includes('<!-- PERSONLD:START -->')) throw new Error(`${page.file} is missing the <!-- PERSONLD:START/END --> markers`);
+  const ldMarker = buzz ? 'BUZZLD' : 'PERSONLD';
+  if (!before.includes(`<!-- ${ldMarker}:START -->`)) throw new Error(`${page.file} is missing the <!-- ${ldMarker}:START/END --> markers`);
   let html = replaceBetween(before, '<!-- NAV:START -->', '<!-- NAV:END -->', nav);
   html = replaceBetween(html, '<!-- FOOTER:START -->', '<!-- FOOTER:END -->', footer);
 
