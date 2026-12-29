@@ -2078,3 +2078,4 @@ main[lang="bn"] .btn { font-size: 1.05rem; }
 main[lang="bn"] .hero-sub, main[lang="bn"] .lane-rows dd, main[lang="bn"] .section-sub { line-height: 1.8; }
 main[lang="bn"] .hero-title, main[lang="bn"] .section-title, main[lang="bn"] .cta-title { line-height: 1.35; }
 main[lang="bn"] [lang="en"] { font-size: inherit; }
+main[lang="bn"] .tier-names { font-size: 14px; }
