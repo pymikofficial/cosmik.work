@@ -1,12 +1,12 @@
 <nav id="nav" aria-label="Primary">
-  <a href="/" class="logo" data-testid="nav-logo" aria-label="AI Local Buzz home">ailocal<span>buzz</span></a>
+  <a href="{{BUZZ_HREF}}" class="logo" data-testid="nav-logo" aria-label="AI Local Buzz home">ailocal<span>buzz</span></a>
   <div class="nav-links">
     <a href="/kolkata" class="{{KOLKATA_CLASS}}"{{KOLKATA_CURRENT}} data-testid="nav-kolkata">{{L_KOLKATA}}</a>
     <a href="{{CAMPUS_HREF}}" class="{{CAMPUS_CLASS}}"{{CAMPUS_CURRENT}} data-testid="nav-campus">{{L_CAMPUS}}</a>
     <a href="#contact" class="" data-section="contact" data-testid="nav-contact">{{L_CONTACT}}</a>
   </div>
   <div class="nav-right">
-    <a href="#contact" class="nav-cta" data-testid="nav-cta"><span class="dot" aria-hidden="true"></span>{{L_CTA}}</a>
+    <a {{CTA_LINK}} class="nav-cta" data-testid="nav-cta"><span class="dot" aria-hidden="true"></span>{{L_CTA}}</a>
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" aria-pressed="false" data-testid="theme-toggle">
       <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
       <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/></svg>
@@ -25,6 +25,6 @@
     <a href="{{BUZZ_HREF}}" class="{{HOME_CLASS}}"{{HOME_CURRENT}} data-testid="mnav-buzz">AI Local Buzz</a>
     <a href="/kolkata" class="{{KOLKATA_CLASS}}"{{KOLKATA_CURRENT}} data-testid="mnav-kolkata">{{L_KOLKATA}}</a>
     <a href="{{CAMPUS_HREF}}" class="{{CAMPUS_CLASS}}"{{CAMPUS_CURRENT}} data-testid="mnav-campus">{{L_CAMPUS}}</a>
-    <a href="#contact" class="mobile-menu-cta" data-section="contact" data-testid="mnav-cta">{{L_CTA}} &#8594;</a>
+    <a {{CTA_LINK}} class="mobile-menu-cta"{{CTA_SECTION}} data-testid="mnav-cta">{{L_CTA}} &#8594;</a>
   </nav>
 </div>
