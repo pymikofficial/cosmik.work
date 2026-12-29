@@ -6,7 +6,7 @@ Static site. Netlify runs `npm run build` on every deploy, which runs the copy c
 
 ## Two lanes
 
-The site has two lanes and nothing else is sold on it. Only the AI Local Buzz page and its Bengali version show prices (the `.offer` block in the hero and in `#plans`, change both together). No other page does.
+The site has two lanes and nothing else is sold on it. Only the AI Local Buzz page and its Bengali version show prices (stamped from `data/local-buzz.json` and `BUZZ_TEXT` in `scripts/build.js`). No other page does.
 
 - `/` (`index.html`). One line on Soumik, two doors, one line on how the lanes feed each other, one line of proof, then Contact with the Calendly button.
 - `/ai-training` (`ai-training.html`). In-person AI bootcamps for companies. Formats, the 12 hands-on labs in four levels, teaching record, builds, testimonials, FAQ and contact. The old `/trainer` address redirects here.
@@ -29,7 +29,7 @@ Host rules do not run on a deploy preview, so look at the pages there under `/ai
 
 1. Add a 800 by 1000 `.webp` photo to `img/local-buzz/`.
 2. Copy one `<li class="biz">` block in `ai-local-buzz-kolkata.html` and fill in Before, Built, How AI helped and Now. Add the business to the `ItemList` in the page head too.
-3. Raise the count everywhere it appears. That is the hero of both AI Local Buzz pages, the Places row, the second door on the homepage, the page descriptions, the share images and `llms.txt`. Set the bar width in `.biz-bar span` in `css/style.css` to the count as a share of 99. The hero of both AI Local Buzz pages counts out of the first 10 shops, with its bar, and the first bar in the price steps, in `.biz-bar-ten span, .tier-bar span`. Change the "2 added, 8 left" words with it. After the 10th shop, move the count and the launch price to the next step.
+3. Add the shop to `shops` in `data/local-buzz.json`, in the same order as the page. That one list drives the count, the bars and the names on both AI Local Buzz pages and the count on the Kolkata page. The price steps live there too. Then raise the count in the Kolkata page descriptions, its share image, its `ItemList` and `llms.txt` by hand. The build stops once the first 10 places are taken, because the launch wording has to change.
 4. Use only what the owner has agreed to show.
 
 ## Adding a place to AI Local Buzz
@@ -56,7 +56,7 @@ Add one entry to `data/tools.json` (`name`, `date` as YYYY-MM-DD, `problem`, `li
 
 ## Share images
 
-Each lane page has its own 1200 by 630 share image in `img/`, named `og-home.jpg`, `og-ai-training.jpg`, `og-ai-local-buzz.jpg`, `og-ai-local-buzz-kolkata.jpg`, `og-campus.jpg` and `og-colleges.jpg`. Remake them when a headline or the count changes.
+Each lane page has its own 1200 by 630 share image in `img/`, named `og-home.jpg`, `og-ai-training.jpg`, `og-ai-local-buzz-v2.jpg`, `og-ai-local-buzz-kolkata.jpg`, `og-campus.jpg` and `og-colleges.jpg`. Remake them when a headline or the count changes.
 
 ## Security policy
 

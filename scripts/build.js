@@ -33,6 +33,7 @@ const BUZZ_FOOTER_PARTIAL = read('partials/footer-buzz.html');
 const TOOLS = JSON.parse(read('data/tools.json'));
 const METRICS = JSON.parse(read('data/metrics.json'));
 const LIBRARY = JSON.parse(read('data/library.json'));
+const LOCAL_BUZZ = JSON.parse(read('data/local-buzz.json'));
 
 const MAP_ATTRIB = '\n  <div class="fl-attrib">World map: Al MacDonald / Fritz Lekschas, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>';
 
@@ -269,7 +270,7 @@ function renderBuzzLd() {
         '@id': `${BUZZ_SITE}/#service`,
         name: 'AI Local Buzz',
         url: `${BUZZ_SITE}/`,
-        image: `${BUZZ_SITE}/img/og-ai-local-buzz.jpg`,
+        image: `${BUZZ_SITE}/img/og-ai-local-buzz-v2.jpg`,
         description: 'Websites, Google listings and social pages for small local businesses, schools and colleges, built and looked after with AI by Soumik Chatterjee in Kolkata.',
         email: 'mailto:soumik@cosmik.work',
         founder: { '@type': 'Person', name: 'Soumik Chatterjee' },
@@ -284,6 +285,67 @@ function renderBuzzLd() {
     ],
   };
   return `<script type="application/ld+json">\n${JSON.stringify(ld, null, 2)}\n</script>`;
+}
+
+// AI Local Buzz prices. The shops in data/local-buzz.json drive every count,
+// bar and name here and on the Kolkata page. A shop fills the price step that
+// covers its place in the list.
+const BUZZ_TEXT = {
+  en: {
+    tag: 'Launch price for the first 10 shops',
+    full: 'Full price, ', now: 'Launch price, ',
+    rs: (p) => `Rs ${p}`, month: (p) => `Rs ${p} a month`,
+    inc: 'Everything included, website and social media.',
+    range: (t) => (t.to ? `Shops ${t.from} to ${t.to}` : `Shop ${t.from} onward`),
+    note: (added, left) => `${added} added, ${left} places left`,
+    fullNote: 'Full price',
+    stay: 'The price stays the same while the plan is active.',
+  },
+  bn: {
+    tag: 'প্রথম 10টা দোকানের জন্য শুরুর দাম',
+    full: 'পুরো দাম ', now: 'শুরুর দাম ',
+    rs: (p) => `${p} টাকা`, month: (p) => `মাসে ${p} টাকা`,
+    inc: 'সবকিছু সমেত, ওয়েবসাইট আর সোশ্যাল মিডিয়া।',
+    range: (t) => (t.to ? `দোকান ${t.from} থেকে ${t.to}` : `দোকান ${t.from} থেকে`),
+    note: (added, left) => `${added}টা যোগ হয়েছে, ${left}টা জায়গা বাকি`,
+    fullNote: 'পুরো দাম',
+    stay: 'প্ল্যান যতদিন চালু, দাম ততদিন একই থাকে।',
+  },
+};
+function renderBuzzPrice(page) {
+  const { shops, tiers } = LOCAL_BUZZ;
+  const x = BUZZ_TEXT[page.lang];
+  if (shops.length >= tiers[0].to) throw new Error('The launch price places are all taken. Change the launch wording in BUZZ_TEXT in scripts/build.js to the next price step.');
+  const full = tiers[tiers.length - 1];
+  const rows = tiers.map((t) => {
+    const here = shops.slice(t.from - 1, t.to || undefined);
+    const size = t.to ? t.to - t.from + 1 : 1;
+    const names = here.map((s) => `<a href="/kolkata#${esc(s.id)}">${esc(s.name)}</a>`).join('');
+    const note = here.length ? `
+            <span class="tier-note">${x.note(here.length, size - here.length)}</span>
+            <span class="tier-names" lang="en">${names}</span>` : '';
+    return `        <li${t === tiers[0] ? ' class="tier-on"' : ''}>
+          <span class="tier-shops">${x.range(t)}</span>
+          <span class="tier-price">${x.rs(t.price)}${t === full ? ` <small>${x.fullNote}</small>` : ''}</span>
+          <span class="tier-fill">
+            <progress class="tier-bar" max="${size}" value="${here.length}" aria-hidden="true"></progress>${note}
+          </span>
+        </li>`;
+  }).join('\n');
+  return `      <div class="offer" data-testid="buzz-offer">
+        <p class="offer-tag">${x.tag}</p>
+        <p class="offer-price"><s><span class="visually-hidden">${x.full}</span>${x.rs(full.price)}</s> <strong><span class="visually-hidden">${x.now}</span>${x.month(tiers[0].price)}</strong></p>
+        <p class="offer-inc">${x.inc}</p>
+      </div>
+      <ol class="tiers" data-testid="buzz-tiers">
+${rows}
+      </ol>
+      <p class="tier-stay">${x.stay}</p>`;
+}
+function renderBuzzCount() {
+  const { shops, goal } = LOCAL_BUZZ;
+  return `      <p class="biz-count">${shops.length} of ${goal}</p>
+      <progress class="biz-bar" max="${goal}" value="${shops.length}" aria-hidden="true"></progress>`;
 }
 
 // Homepage: every tool as a chip under its era, newest first inside a group.
@@ -318,6 +380,8 @@ ${i}</div>`;
 }
 
 const SECTIONS = {
+  BUZZPRICE: renderBuzzPrice,
+  BUZZCOUNT: renderBuzzCount,
   TOOLS: renderToolCards,
   TOOLCHIPS: renderToolChips,
   METRICS: renderMetricCards,
@@ -397,12 +461,20 @@ function replaceBetween(source, startMarker, endMarker, replacement) {
   for (const page of PAGES.filter((p) => p.lane === 'buzz')) {
     const body = read(page.file).replace(/<!-- (NAV|FOOTER):START -->[\s\S]*?<!-- \1:END -->/g, '').split('<body>')[1];
     for (const [, href] of (body + BUZZ_NAV_PARTIAL + BUZZ_FOOTER_PARTIAL).matchAll(/href="([^"]+)"/g)) {
-      if (href.startsWith('#') || href.startsWith('{{') || OWN.has(href)) continue;
+      if (href.startsWith('#') || href.startsWith('{{') || OWN.has(href.split('#')[0])) continue;
       if (/^(mailto:soumik@cosmik\.work|tel:|https:\/\/wa\.me\/)/.test(href)) continue;
       if (/^https:\/\//.test(href) && !/cosmik\.work|linkedin\.com|calendly\.com|github\.com/.test(href)) continue;
       throw new Error(`${page.file} links to ${href}, which leads out of AI Local Buzz`);
     }
   }
+})();
+
+// Each shop in data/local-buzz.json needs its entry on the Kolkata page.
+(function checkBuzzShops() {
+  const html = read('ai-local-buzz-kolkata.html');
+  const ids = [...html.matchAll(/<li class="biz" id="([^"]+)"/g)].map((m) => m[1]);
+  const want = LOCAL_BUZZ.shops.map((s) => s.id);
+  if (ids.join() !== want.join()) throw new Error(`data/local-buzz.json lists ${want.join(', ')} but ai-local-buzz-kolkata.html has ${ids.join(', ')}. Keep both in the same order.`);
 })();
 
 // ---- security policy guard ----
@@ -443,7 +515,7 @@ for (const page of PAGES) {
   // Data sections are optional per page: render only the markers present.
   for (const [name, render] of Object.entries(SECTIONS)) {
     if (html.includes(`<!-- ${name}:START -->`)) {
-      html = replaceBetween(html, `<!-- ${name}:START -->`, `<!-- ${name}:END -->`, render());
+      html = replaceBetween(html, `<!-- ${name}:START -->`, `<!-- ${name}:END -->`, render(page));
     }
   }
 

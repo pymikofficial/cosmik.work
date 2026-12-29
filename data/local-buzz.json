@@ -1,0 +1,14 @@
+{
+  "goal": 99,
+  "shops": [
+    { "id": "jogadar-chayer-dokan", "name": "Jogadar Chayer Dokan" },
+    { "id": "trendy-family-salon", "name": "Trendy Family Salon" }
+  ],
+  "tiers": [
+    { "from": 1, "to": 10, "price": "2,800" },
+    { "from": 11, "to": 20, "price": "3,700" },
+    { "from": 21, "to": 30, "price": "4,600" },
+    { "from": 31, "to": 40, "price": "5,500" },
+    { "from": 41, "to": null, "price": "10,000" }
+  ]
+}
