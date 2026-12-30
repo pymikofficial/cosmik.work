@@ -287,68 +287,27 @@ function renderBuzzLd() {
   return `<script type="application/ld+json">\n${JSON.stringify(ld, null, 2)}\n</script>`;
 }
 
-// AI Local Buzz prices. The shops in data/local-buzz.json drive every count,
-// bar and name here and on the Kolkata page. A shop fills the price step that
-// covers its place in the list.
+// AI Local Buzz price. One price for every shop, from data/local-buzz.json.
+// The shops there drive the count and the bar on the Kolkata page.
 const BUZZ_TEXT = {
   en: {
-    tag: 'Price for the first 10 shops',
     full: 'Full price, ', now: 'Price now, ',
     rs: (p) => `Rs ${p}`, month: (p) => `Rs ${p} a month`,
-    inc: (left) => `Everything is included. ${left} places left.`,
-    lead: 'Each price is for one month. The price goes up as more shops are added.',
-    range: (t) => (t.to ? `Shops ${t.from} to ${t.to}` : `Shop ${t.from} onward`),
-    note: (added, left) => `${added} added, ${left} places left`,
-    fullNote: 'Full price',
-    stay: 'A shop keeps its price while its plan is active. Its website stays live too.',
+    inc: 'Everything is included.',
   },
   bn: {
-    tag: 'প্রথম 10টা দোকানের দাম',
     full: 'পুরো দাম ', now: 'এখনকার দাম ',
     rs: (p) => `${p} টাকা`, month: (p) => `মাসে ${p} টাকা`,
-    inc: (left) => `এই দামেই সবকিছু। ${left}টা জায়গা বাকি।`,
-    lead: 'সব দাম এক মাসের। যত দোকান যোগ হয়, দাম তত বাড়ে।',
-    range: (t) => (t.to ? `দোকান ${t.from} থেকে ${t.to}` : `দোকান ${t.from} থেকে`),
-    note: (added, left) => `${added}টা যোগ হয়েছে, ${left}টা জায়গা বাকি`,
-    fullNote: 'পুরো দাম',
-    stay: 'প্ল্যান যতদিন চালু, দোকানের দাম একই থাকে। ওয়েবসাইটও ততদিন লাইভ থাকে।',
+    inc: 'এই দামেই সবকিছু।',
   },
 };
-// The price near the top of the page. The full list of steps sits lower down.
 function renderBuzzOffer(page) {
-  const { shops, tiers } = LOCAL_BUZZ;
+  const { price } = LOCAL_BUZZ;
   const x = BUZZ_TEXT[page.lang];
-  if (shops.length >= tiers[0].to) throw new Error('The launch price places are all taken. Change the launch wording in BUZZ_TEXT in scripts/build.js to the next price step.');
   return `      <div class="offer" data-testid="buzz-offer">
-        <p class="offer-tag">${x.tag}</p>
-        <p class="offer-price"><s><span class="visually-hidden">${x.full}</span>${x.rs(tiers[tiers.length - 1].price)}</s> <strong><span class="visually-hidden">${x.now}</span>${x.month(tiers[0].price)}</strong></p>
-        <p class="offer-inc">${x.inc(tiers[0].to - shops.length)}</p>
+        <p class="offer-price"><s><span class="visually-hidden">${x.full}</span>${x.rs(price.full)}</s> <strong><span class="visually-hidden">${x.now}</span>${x.month(price.now)}</strong></p>
+        <p class="offer-inc">${x.inc}</p>
       </div>`;
-}
-function renderBuzzTiers(page) {
-  const { shops, tiers } = LOCAL_BUZZ;
-  const x = BUZZ_TEXT[page.lang];
-  const full = tiers[tiers.length - 1];
-  const rows = tiers.map((t) => {
-    const here = shops.slice(t.from - 1, t.to || undefined);
-    const size = t.to ? t.to - t.from + 1 : 1;
-    const names = here.map((s) => `<a href="/kolkata#${esc(s.id)}">${esc(s.name)}</a>`).join('');
-    const note = here.length ? `
-              <span class="tier-note">${x.note(here.length, size - here.length)}</span>
-              <span class="tier-names" lang="en">${names}</span>` : '';
-    return `          <li${t === tiers[0] ? ' class="tier-on"' : ''}>
-            <span class="tier-shops">${x.range(t)}</span>
-            <span class="tier-price">${x.rs(t.price)}${t === full ? ` <small>${x.fullNote}</small>` : ''}</span>
-            <span class="tier-fill">
-              <progress class="tier-bar" max="${size}" value="${here.length}" aria-hidden="true"></progress>${note}
-            </span>
-          </li>`;
-  }).join('\n');
-  return `          <p class="tier-lead">${x.lead}</p>
-          <ol class="tiers" data-testid="buzz-tiers">
-${rows}
-          </ol>
-          <p class="tier-stay">${x.stay}</p>`;
 }
 function renderBuzzCount() {
   const { shops, goal } = LOCAL_BUZZ;
@@ -389,7 +348,6 @@ ${i}</div>`;
 
 const SECTIONS = {
   BUZZOFFER: renderBuzzOffer,
-  BUZZTIERS: renderBuzzTiers,
   BUZZCOUNT: renderBuzzCount,
   TOOLS: renderToolCards,
   TOOLCHIPS: renderToolChips,
