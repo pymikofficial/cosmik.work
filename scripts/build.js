@@ -287,26 +287,24 @@ function renderBuzzLd() {
   return `<script type="application/ld+json">\n${JSON.stringify(ld, null, 2)}\n</script>`;
 }
 
-// AI Local Buzz price. One price for every shop, from data/local-buzz.json.
+// AI Local Buzz price. One range for every business, from data/local-buzz.json.
 // The shops there drive the count and the bar on the Kolkata page.
 const BUZZ_TEXT = {
   en: {
-    full: 'Full price, ', now: 'Price now, ',
-    rs: (p) => `Rs ${p}`, month: (p) => `Rs ${p} a month`,
-    inc: 'Everything is included.',
+    range: (a, b) => `Rs ${a} to Rs ${b} a month`,
+    inc: (a) => `Everything is included. A small shop pays Rs ${a}. A bigger business pays more, based on its size and the work each month. Every owner gets one fixed price in writing before any work starts.`,
   },
   bn: {
-    full: 'পুরো দাম ', now: 'এখনকার দাম ',
-    rs: (p) => `${p} টাকা`, month: (p) => `মাসে ${p} টাকা`,
-    inc: 'এই দামেই সবকিছু।',
+    range: (a, b) => `মাসে ${a} থেকে ${b} টাকা`,
+    inc: (a) => `এই দামেই সবকিছু। ছোট দোকানের জন্য মাসে ${a} টাকা। বড় ব্যবসার দাম বেশি, ব্যবসার মাপ আর মাসের কাজ অনুযায়ী। কাজ শুরুর আগে প্রত্যেক মালিক লিখিতভাবে একটা বাঁধা দাম পান।`,
   },
 };
 function renderBuzzOffer(page) {
   const { price } = LOCAL_BUZZ;
   const x = BUZZ_TEXT[page.lang];
   return `      <div class="offer" data-testid="buzz-offer">
-        <p class="offer-price"><s><span class="visually-hidden">${x.full}</span>${x.rs(price.full)}</s> <strong><span class="visually-hidden">${x.now}</span>${x.month(price.now)}</strong></p>
-        <p class="offer-inc">${x.inc}</p>
+        <p class="offer-price"><strong>${x.range(price.from, price.to)}</strong></p>
+        <p class="offer-inc">${x.inc(price.from)}</p>
       </div>`;
 }
 function renderBuzzCount() {
