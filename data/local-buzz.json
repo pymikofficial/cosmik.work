@@ -4,5 +4,5 @@
     { "id": "jogadar-chayer-dokan", "name": "Jogadar Chayer Dokan" },
     { "id": "trendy-family-salon", "name": "Trendy Family Salon" }
   ],
-  "price": { "full": "10,000", "now": "5,500" }
+  "price": { "from": "5,500", "to": "28,000" }
 }

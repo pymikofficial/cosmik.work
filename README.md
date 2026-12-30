@@ -29,7 +29,7 @@ Host rules do not run on a deploy preview, so look at the pages there under `/ai
 
 1. Add a 800 by 1000 `.webp` photo to `img/local-buzz/`.
 2. Copy one `<li class="biz">` block in `ai-local-buzz-kolkata.html` and fill in Before, Built, How AI helped and Now. Add the business to the `ItemList` in the page head too.
-3. Add the shop to `shops` in `data/local-buzz.json`, in the same order as the page. That one list drives the count and the bar on the Kolkata page. The one price lives there too. Then raise the count in the Kolkata page descriptions, its share image, its `ItemList` and `llms.txt` by hand.
+3. Add the shop to `shops` in `data/local-buzz.json`, in the same order as the page. That one list drives the count and the bar on the Kolkata page. The price range lives there too. Then raise the count in the Kolkata page descriptions, its share image, its `ItemList` and `llms.txt` by hand.
 4. Use only what the owner has agreed to show.
 
 ## Adding a place to AI Local Buzz
