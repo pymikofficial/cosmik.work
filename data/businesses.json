@@ -74,7 +74,7 @@
       "status": "now",
       "since": "2026-12",
       "did": "Made its website with the price of every service. Customers book on WhatsApp from it. Designed its steel visiting card, which opens the prices, photos and booking when someone scans it.",
-      "pic": { "src": "card-trendy-family-salon", "alt": "Steel visiting card for Trendy Family Salon, front and back, black with gold letters. The front has a pair of scissors in steel, the back has a QR code." },
+      "pic": { "src": "card-trendy-family-salon-v2", "alt": "Steel visiting card for Trendy Family Salon, front and back, black with gold letters. The front has a pair of scissors in steel, the back has a QR code." },
       "link": { "href": "https://trendy-family-salon.netlify.app/", "label": "Visit the website" }
     },
     {
@@ -84,8 +84,8 @@
       "place": "Durgapur Expressway, West Bengal, India",
       "status": "now",
       "since": "2026-12",
-      "did": "Making one website for the whole plaza. Designed its steel visiting card in the style of a highway sign.",
-      "pic": { "src": "card-food-express", "alt": "Steel visiting card for Food Express, front and back. The front looks like a green highway sign, the back like a blue one with a QR code." }
+      "did": "Making one website for the whole plaza. Designed its steel visiting card, with a road on the front and a highway sign on the back.",
+      "pic": { "src": "card-food-express-v2", "alt": "Steel visiting card for Food Express, front and back. The front has the logo above a road with a yellow line, the back looks like a green highway sign with a QR code." }
     },
     {
       "id": "curry-patta",
