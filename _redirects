@@ -118,6 +118,10 @@ https://workflows.cosmik.work/*   https://cosmik.work/#contact   301!
 /campus.html  /campus            301!
 /schools      /campus            301
 
+# The page behind the QR on the metal visiting card. The address is on steel, so it stays for good.
+/card         /card.html         200
+/card.html    /card              301!
+
 # The training page.
 /ai-training                  /ai-training.html             200
 /ai-training.html             /ai-training                  301!
