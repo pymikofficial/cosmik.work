@@ -44,7 +44,8 @@
       "place": "India",
       "status": "now",
       "since": "2026-11",
-      "did": "Building its online training platform."
+      "did": "Building its online training platform. Designed its steel visiting card.",
+      "pic": { "src": "card-transcend", "alt": "Steel visiting card for Transcend, front and back. The front is navy with five rising arrows, the back has a QR code." }
     },
     {
       "id": "360-automation-ai",
@@ -72,7 +73,8 @@
       "place": "Kolkata, India",
       "status": "now",
       "since": "2026-12",
-      "did": "Made its website with the price of every service. Customers book on WhatsApp from it.",
+      "did": "Made its website with the price of every service. Customers book on WhatsApp from it. Designed its steel visiting card, which opens the prices, photos and booking when someone scans it.",
+      "pic": { "src": "card-trendy-family-salon", "alt": "Steel visiting card for Trendy Family Salon, front and back, black with gold letters. The front has a pair of scissors in steel, the back has a QR code." },
       "link": { "href": "https://trendy-family-salon.netlify.app/", "label": "Visit the website" }
     },
     {
@@ -82,7 +84,8 @@
       "place": "Durgapur Expressway, West Bengal, India",
       "status": "now",
       "since": "2026-12",
-      "did": "Making one website for the whole plaza."
+      "did": "Making one website for the whole plaza. Designed its steel visiting card in the style of a highway sign.",
+      "pic": { "src": "card-food-express", "alt": "Steel visiting card for Food Express, front and back. The front looks like a green highway sign, the back like a blue one with a QR code." }
     },
     {
       "id": "curry-patta",
@@ -91,7 +94,8 @@
       "place": "Kolkata, India",
       "status": "now",
       "since": "2027-01",
-      "did": "Made its website in English, Bengali and Hindi, with its tea and its dosa side by side.",
+      "did": "Made its website in English, Bengali and Hindi, with its tea and its dosa side by side. Designed its steel visiting card, which opens the menu, the map and WhatsApp when someone scans it.",
+      "pic": { "src": "card-curry-patta", "alt": "Steel visiting card for Curry Patta, front and back. The front has a clay cup of hot tea, the back has a QR code." },
       "link": { "href": "https://curry-patta-behala.netlify.app/", "label": "Visit the website" }
     }
   ]

@@ -91,6 +91,9 @@ validate(LIBRARY, ['name', 'tag', 'desc', 'link', 'date'], 'data/library.json');
 // (with "since", the month the work started, as YYYY-MM) or "done" (with
 // "when", the year or years). A business that has not agreed to be named has
 // "private": true and no "name", and its card shows what it is and where.
+// "pic" puts one picture in the card, open to see without a click. Its "src"
+// names two files in /img, src-640.webp and src-1200.webp, both 3 wide to 2
+// high, and "alt" says what the picture shows.
 const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 if (!Array.isArray(BUSINESSES) || !BUSINESSES.length) throw new Error('data/businesses.json needs a "businesses" list');
 BUSINESSES.forEach((b, i) => {
@@ -108,6 +111,12 @@ BUSINESSES.forEach((b, i) => {
     throw new Error(`${where} status must be "now" or "done"`);
   }
   if (b.link !== undefined && (!/^https:\/\//.test(b.link.href || '') || typeof b.link.label !== 'string' || !b.link.label.trim())) throw new Error(`${where} link needs an https "href" and a "label"`);
+  if (b.pic !== undefined) {
+    if (!/^[a-z0-9-]+$/.test(b.pic.src || '') || typeof b.pic.alt !== 'string' || !b.pic.alt.trim()) throw new Error(`${where} pic needs a "src" in small letters, digits and hyphens, and an "alt"`);
+    for (const w of [640, 1200]) {
+      if (!fs.existsSync(path.join(ROOT, 'img', `${b.pic.src}-${w}.webp`))) throw new Error(`${where} pic is missing the file img/${b.pic.src}-${w}.webp`);
+    }
+  }
   (b.facts || []).forEach((f) => {
     if (typeof f.n !== 'string' || !f.n.trim() || typeof f.t !== 'string' || !f.t.trim()) throw new Error(`${where} has a fact without "n" (the figure) or "t" (what it counts)`);
   });
@@ -375,8 +384,11 @@ function renderBusinesses() {
     const link = b.link
       ? `\n${i}      <p class="biz-go"><a class="text-link" href="${esc(b.link.href)}" target="_blank" rel="noopener" data-testid="biz-link-${esc(b.id)}">${esc(b.link.label)} <span aria-hidden="true">&#8599;</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>`
       : '';
+    const pic = b.pic
+      ? `\n${i}    <figure class="biz-pic"><img src="/img/${esc(b.pic.src)}-640.webp" srcset="/img/${esc(b.pic.src)}-640.webp 640w, /img/${esc(b.pic.src)}-1200.webp 1200w" sizes="(min-width: 901px) 450px, calc(100vw - 80px)" alt="${esc(b.pic.alt)}" width="1200" height="800" loading="lazy" decoding="async"></figure>`
+      : '';
     return `${i}<li class="biz-item ${b.status === 'now' ? 'is-now' : 'is-done'}" id="${esc(b.id)}">
-${i}  <article class="biz-card">
+${i}  <article class="biz-card${b.pic ? ' has-pic' : ''}">
 ${i}    <div class="biz-id">
 ${i}      <p class="biz-when">${esc(bizWhen(b))}</p>
 ${i}      <h3 class="biz-name">${esc(title)}</h3>
@@ -384,7 +396,7 @@ ${i}      <p class="biz-kind">${esc(sub)}</p>
 ${i}    </div>
 ${i}    <div class="biz-work">
 ${i}      <p class="biz-did">${esc(b.did)}</p>${facts}${link}
-${i}    </div>
+${i}    </div>${pic}
 ${i}  </article>
 ${i}</li>`;
   }).join('\n');
