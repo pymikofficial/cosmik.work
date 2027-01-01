@@ -60,7 +60,7 @@ Add one entry to `data/tools.json` (`name`, `date` as YYYY-MM-DD, `problem`, `li
 
 ## Share images
 
-Each lane page has its own 1200 by 630 share image in `img/`, named `og-home.jpg`, `og-ai-training.jpg`, `og-ai-local-buzz-v2.jpg`, `og-ai-local-buzz-kolkata.jpg`, `og-campus.jpg` and `og-colleges-v2.jpg`. Remake them when a headline or the count changes.
+Each lane page has its own 1200 by 630 share image in `img/`, named `og-home-v2.jpg`, `og-ai-training.jpg`, `og-ai-local-buzz-v2.jpg`, `og-ai-local-buzz-kolkata.jpg`, `og-campus.jpg` and `og-colleges-v2.jpg`. Remake them when a headline or the count changes.
 
 ## Security policy
 
