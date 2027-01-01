@@ -2,7 +2,7 @@
 
 > Soumik Chatterjee is an AI trainer who builds, based in Kolkata. Through CosmikWork, his one-person firm, he runs AI training for companies and universities in India and abroad, and helps businesses of any size get online, win customers and save time under the name Business Growth. He is also an AI RevOps Engineer at Floatbot.
 
-CosmikWork has two lanes. AI Training is in-person AI bootcamps for companies and programmes for colleges and universities, at the host's own office or campus in India or abroad, with travel, stay and food covered by the host. Live online sessions are available too. The curriculum is 12 hands-on labs of 3 hours each in four levels, from novice to expert, with Claude as the main tool and ChatGPT, Microsoft Copilot or Gemini where the company already uses one. It is taught in English, Bengali or Hindi. Business Growth is for businesses of any size, in any country, for a fixed monthly fee. It has three parts, a website, Google listing and social pages that are looked after every month, customer pipelines that find the right buyers and book calls, and time-saving systems for the work a team repeats every week. It has its own address, https://growth.cosmik.work/. AI Local Buzz is the part of it for tea stalls, salons and small shops in Kolkata, taken online with AI, one at a time. Soumik builds each website with Claude, sorts out the Google listing, sets up the social pages and keeps them up to date. AI Local Buzz has its own address, https://ailocalbuzz.cosmik.work/. The count is 2 of 99 businesses in Kolkata so far, and the plan is to add more cities as his bootcamps travel. For schools and colleges he builds and runs the website, Google listing and social pages of the campus, and engineering colleges can add AI training for students and faculty.
+CosmikWork has two lanes. AI Training is in-person AI bootcamps for companies and programmes for colleges and universities, at the host's own office or campus in India or abroad, with travel, stay and food covered by the host. Live online sessions are available too. The curriculum is 12 hands-on labs of 3 hours each in four levels, from novice to expert, with Claude as the main tool and ChatGPT, Microsoft Copilot or Gemini where the company already uses one. It is taught in English, Bengali or Hindi. Business Growth is for businesses of any size, in any country, for a fixed monthly fee. It has three parts, a website, Google listing and social pages that are looked after every month, customer pipelines that find the right buyers and book calls, and time-saving systems for the work a team repeats every week. It has its own address, https://growth.cosmik.work/, and that page has one card for every business he works with or has worked with, from a tea stall in Kolkata to an emergency cleanup company in Toronto. For schools and colleges he builds and runs the website, Google listing and social pages of the campus, and engineering colleges can add AI training for students and faculty.
 
 The plan is for each lane to feed the other. When a company hosts a bootcamp in its city, Soumik also helps one local business there go online.
 
@@ -18,20 +18,21 @@ The plan is for each lane to feed the other. When a company hosts a bootcamp in 
 - 14 live tools, 12 AI tools and 2 Chrome extensions, all free. Blur Background has 300+ users.
 - B.Tech in Computer Science, CIEM (WBUT), 2014. PG Certificate in Data Science and Engineering, Great Lakes Institute, 2020. Preparing for Claude Certified Architect, Foundations and the OpenAI Foundations certifications.
 
-## AI Local Buzz, Kolkata
+## Business Growth, some of the businesses
 
-- Jogadar Chayer Dokan, a tea stall by the 14 No. bus stand in Behala, over seventy years old. Website in Bengali and English at https://jogadar-chayer-dokan.netlify.app/
-- Trendy Family Salon, a family salon near South City Mall. Website with the services menu and WhatsApp booking at https://trendy-family-salon.netlify.app/
+- God Crew, an emergency cleanup company in Toronto. Nine pipelines feeding one live sales dashboard, with 60+ qualified calls booked a month. Case study at https://cosmik.work/god-crew
+- Navgurukul Foundation, an education nonprofit in India. A placement drive that reached 2,093 companies and signed 31 hiring partners against a target of 25.
+- Jogadar Chayer Dokan, a tea stall by the 14 No. bus stand in Behala, Kolkata, over seventy years old. Website in Bengali and English at https://jogadar-chayer-dokan.netlify.app/
+- Trendy Family Salon, a family salon near South City Mall, Kolkata. Website with the services menu and WhatsApp booking at https://trendy-family-salon.netlify.app/
+- Curry Patta, a dosa and tea shop in Behala, Kolkata. Website in English, Bengali and Hindi at https://curry-patta-behala.netlify.app/
 
 ## Pages
 
 - [Home](https://cosmik.work/): one line on Soumik, two doors to AI Training and Business Growth, and contact details
 - [AI Training](https://cosmik.work/ai-training): in-person AI bootcamps for companies, the 12 hands-on labs, formats, teaching record and FAQ
-- [Business Growth](https://growth.cosmik.work/): get online, get customers and save time, with results so far and how the work runs
-- [AI Local Buzz](https://ailocalbuzz.cosmik.work/): the idea, the count, the places and how an owner can join
-- [AI Local Buzz, Kolkata](https://ailocalbuzz.cosmik.work/kolkata): the Kolkata businesses so far, each with before, what was built, how AI helped and now
-- [Schools and colleges](https://ailocalbuzz.cosmik.work/campus): website, Google listing and social pages for a campus, built and looked after with AI
-- [AI Local Buzz in Bengali](https://ailocalbuzz.cosmik.work/bn) and [Schools and colleges in Bengali](https://ailocalbuzz.cosmik.work/campus/bn): the same two pages in Bengali
+- [Business Growth](https://growth.cosmik.work/): get online, get customers and save time, with one card for every business he works with or has worked with, and how the work runs
+- [Schools and colleges](https://cosmik.work/campus): website, Google listing and social pages for a campus, built and looked after with AI
+- [Schools and colleges in Bengali](https://cosmik.work/campus/bn): the same page in Bengali
 - [College programmes](https://colleges.cosmik.work/): AI and Machine Learning for engineering students in 20 days and 100 hours, and shorter Claude and OpenAI formats
 - [About](https://cosmik.work/about): where he has worked, with dates
 - [What people have written](https://cosmik.work/said): dated feedback from managers, clients and colleagues

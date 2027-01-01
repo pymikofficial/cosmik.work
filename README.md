@@ -6,47 +6,43 @@ Static site. Netlify runs `npm run build` on every deploy, which runs the copy c
 
 ## Two lanes
 
-The site has two lanes and nothing else is sold on it. Only the AI Local Buzz page and its Bengali version show prices (stamped from `data/local-buzz.json` and `BUZZ_TEXT` in `scripts/build.js`). No other page does.
+The site has two lanes and nothing else is sold on it. No page shows a price.
 
 - `/` (`index.html`). One line on Soumik, two doors, one line on how the lanes feed each other, one line of proof, then Contact with the Calendly button.
 - `/ai-training` (`ai-training.html`). In-person AI bootcamps for companies. Formats, the 12 hands-on labs in four levels, teaching record, builds, testimonials, FAQ and contact. The old `/trainer` address redirects here.
-- `https://ailocalbuzz.cosmik.work/` (`ai-local-buzz.html`). What a shop gets, what it costs, what the owner does and how to start, then the shops already online and the part for schools and colleges.
-- `https://ailocalbuzz.cosmik.work/kolkata` (`ai-local-buzz-kolkata.html`). The Kolkata businesses, each with before, what was built, how AI helped and now.
-- `https://ailocalbuzz.cosmik.work/campus` (`campus.html`). Schools and colleges, under AI Local Buzz. What Soumik looks after, the trust promises, the two plans with no amounts, and contact. A school or college is never described as a business on any page. `/schools` redirects here. Training for engineering colleges is mentioned here in words, with no link.
+- `https://growth.cosmik.work/` (`growth.html`). Business Growth. What Soumik does in three steps, one card for every business he works with or has worked with, what a business gets, how it works, who does the work and contact.
+- `/campus` (`campus.html`) and `/campus/bn` (`campus-bn.html`). Schools and colleges, in English and Bengali. What Soumik looks after, the trust promises, the two plans with no amounts, and contact. A school or college is never described as a business on any page. `/schools` redirects here. Training for engineering colleges is mentioned here in words, with no link. The page has its own nav and footer (`partials/nav-campus.html` and `partials/footer-campus.html`) and its own structured data (`CAMPUSLD` in `scripts/build.js`), and the build stops if it links to another lane.
 - `https://colleges.cosmik.work/` (`colleges.html`) and `https://colleges.cosmik.work/krm` (`krm.html`). The college lane, at its own address. The first page carries the 20 day, 100 hour AI and ML programme and the shorter Claude and OpenAI formats. The second is one proposal page, kept out of search. Both are whole pages in the notebook look, with `css/notebook.css` and `js/programme.js`. `scripts/build.js` does not stamp them and only checks that they link to nothing outside the lane.
 
-The nav is AI Training, Business Growth, About, Contact and CV. Schools and colleges, Testimonials, Tools and the God Crew case study stay live and are linked from the footer. Each lane page ends with its own `#contact` section, so its Contact links stay on the page. On every other page they go to `/#contact`. That is set per page with `ownContact` in `scripts/build.js`. The AI Local Buzz pages have a nav of their own. Dark is the default theme, and the toggle keeps a visitor's choice of light. `_redirects` sends /contact, /contact.html and the retired workflows paths to `/#contact`. The privacy page keeps its address, the Chrome Web Store links to it.
+The nav is AI Training, Business Growth, About, Contact and CV. Schools and colleges, Testimonials, Tools and the God Crew case study stay live and are linked from the footer. Each lane page ends with its own `#contact` section, so its Contact links stay on the page. On every other page they go to `/#contact`. That is set per page with `ownContact` in `scripts/build.js`. Business Growth and the page for schools and colleges have a nav of their own. Dark is the default theme, and the toggle keeps a visitor's choice of light. `_redirects` sends /contact, /contact.html and the retired workflows paths to `/#contact`. The privacy page keeps its address, the Chrome Web Store links to it.
 
 ## The Business Growth address
 
-Business Growth is the second door on the homepage, for businesses of any size in any country. It lives at `https://growth.cosmik.work/` (`growth.html`), a domain alias on this same Netlify project, with host rules in `_redirects`, its own `partials/nav-growth.html` and `partials/footer-growth.html`, its own structured data (`GROWTHLD` in `scripts/build.js`), `css/growth.css`, `robots-growth.txt` and `sitemap-growth.xml`. The page shows no price and does not name the tools used. `scripts/build.js` stops the build if the page links to another lane. AI Local Buzz stays at its own address as the Kolkata shops part of this lane, linked from the homepage and the footer.
+Business Growth is the second door on the homepage, for businesses of any size in any country. It lives at `https://growth.cosmik.work/` (`growth.html`), a domain alias on this same Netlify project, with host rules in `_redirects`, its own `partials/nav-growth.html` and `partials/footer-growth.html`, its own structured data (`GROWTHLD` in `scripts/build.js`), `css/growth.css`, `robots-growth.txt` and `sitemap-growth.xml`. The page shows no price and does not name the tools used. It does not use the word AI or the word local either, since some clients are not at ease with AI and the lane is not only for small shops. `scripts/build.js` stops the build if the page uses either word or links to another lane.
 
-## The AI Local Buzz address
+Host rules do not run on a deploy preview. To test them, run `npm run serve` and send the host by hand, `curl -H 'Host: growth.cosmik.work' http://localhost:8080/`.
 
-AI Local Buzz has its own address, so a shop owner who opens it does not run into the training or contract work. `ailocalbuzz.cosmik.work` is a domain alias on this same Netlify project, and the host rules near the top of `_redirects` decide what it serves. It has five pages, `/`, `/bn`, `/kolkata`, `/campus` and `/campus/bn`. Any other path there goes to `/`. The old addresses on `cosmik.work`, such as `/ai-local-buzz` and `/campus`, redirect to it.
+AI Local Buzz was the earlier name for the Kolkata shops. It was folded into Business Growth on 1 Jan 2027, with no target count. The name is not used on any page. Its old address, `ailocalbuzz.cosmik.work`, is kept as a domain alias only so that old links land on Business Growth, through the rules near the top of `_redirects`.
 
-The five pages use `partials/nav-buzz.html` and `partials/footer-buzz.html`, their own structured data (`BUZZLD` in `scripts/build.js`), `robots-ailocalbuzz.txt` and `sitemap-ailocalbuzz.xml`. `scripts/build.js` stops the build if one of them links to another lane, LinkedIn, Calendly or GitHub.
+## Adding a business
 
-Host rules do not run on a deploy preview, so look at the pages there under `/ai-local-buzz`, `/kolkata`, `/bn` and `/campus`. To test the rules, run `npm run serve` and send the host by hand, `curl -H 'Host: ailocalbuzz.cosmik.work' http://localhost:8080/bn`.
+Every business Soumik works with or has worked with is one entry in `data/businesses.json`. That one list drives the cards, the count in the heading and the split between working now and worked with on the Business Growth page, the count on the second door of the homepage, and the count on the CV.
 
-## Adding a business to AI Local Buzz
+1. Add the business at the end of `businesses`, since the list is kept in the order the work started.
+2. Fill in `id`, `name`, `kind` (what the business is, in two or three plain words), `place` and `did` (one or two short sentences on the work). Add `facts` where there are figures, each with `n` for the figure and `t` for what it counts, and `link` where there is a public page to show.
+3. Set `status` to `now` while the work is going on, with `since` as the month it started, written as `YYYY-MM`. When the work ends, change `status` to `done` and replace `since` with `when`, the year.
+4. A business that has not agreed to be named gets `"private": true` and no `name`. Its card then shows what it is and where. This repo is public, so such a name stays out of every file here.
+5. Run `npm run build`, then `python3 scripts/cv.py` so the CV carries the new count, and push.
 
-1. Add a 800 by 1000 `.webp` photo to `img/local-buzz/`.
-2. Copy one `<li class="biz">` block in `ai-local-buzz-kolkata.html` and fill in Before, Built, How AI helped and Now. Add the business to the `ItemList` in the page head too.
-3. Add the shop to `shops` in `data/local-buzz.json`, in the same order as the page. That one list drives the count and the bar on the Kolkata page. The price range lives there too. Then raise the count in the Kolkata page descriptions, its share image, its `ItemList` and `llms.txt` by hand.
-4. Use only what the owner has agreed to show.
+The count also sits in the About section on LinkedIn, which is changed by hand.
 
-## Adding a place to AI Local Buzz
+## Bengali page
 
-A place is a flat file in the repo root, `ai-local-buzz-<place>.html`, served at `https://ailocalbuzz.cosmik.work/<place>`. Copy the Kolkata page, add the `_redirects` lines for the new place, including its host rule, add the path to `OWN` in `scripts/build.js`, add the file to `PAGES` in `scripts/build.js` and to `FILES` and `PHONE_ALLOWED` in `scripts/check-copy.js`, add a link under Shops already online on the first page, and add the address to `sitemap-ailocalbuzz.xml`.
-
-## Bengali pages
-
-`/bn` (`ai-local-buzz-bn.html`) and `/campus/bn` (`campus-bn.html`) are Bengali copies of the two pages that shop owners and school trustees read. Only the page body is in Bengali, and the switch in the top bar leads to the same page in the other language. A change to the English page, including the count, must be made in the Bengali copy too.
+`/campus/bn` (`campus-bn.html`) is the Bengali copy of the page for schools and colleges, the one trustees read. Only the page body is in Bengali, and the switch in the top bar leads to the same page in the other language. A change to the English page must be made in the Bengali copy too.
 
 ## Commands
 
-- `npm run build`: stamps `partials/` into every page and renders `data/*.json` into Shipped and Workflow Log. Netlify runs this on deploy. Run it locally only to preview changes.
+- `npm run build`: stamps `partials/` into every page and renders `data/*.json` into Business Growth, the homepage, Shipped and Workflow Log. Netlify runs this on deploy. Run it locally only to preview changes.
 - `npm run check`: copy linter for the house rules (no em or en dashes, semicolons, colons in prose, contractions, first or second person, US spellings, exclamation marks, phone numbers outside the homepage Hero and the Contact section of the four lane pages, or retired terms). Netlify runs it before every build, so a failing check stops the deploy.
 - `npm run serve`: local preview at http://localhost:8080 with extensionless URLs and `_redirects` rules. Run `npm run build` first so the preview matches what Netlify will publish.
 
@@ -60,7 +56,7 @@ Add one entry to `data/tools.json` (`name`, `date` as YYYY-MM-DD, `problem`, `li
 
 ## Share images
 
-Each lane page has its own 1200 by 630 share image in `img/`, named `og-home-v2.jpg`, `og-ai-training.jpg`, `og-ai-local-buzz-v2.jpg`, `og-ai-local-buzz-kolkata.jpg`, `og-campus.jpg` and `og-colleges-v2.jpg`. Remake them when a headline or the count changes.
+Each lane page has its own 1200 by 630 share image in `img/`, named `og-home-v2.jpg`, `og-ai-training.jpg`, `og-growth.jpg`, `og-campus-v2.jpg` and `og-colleges-v2.jpg`. Remake them when a headline changes.
 
 ## Security policy
 

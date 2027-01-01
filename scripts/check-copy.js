@@ -25,10 +25,10 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const FILES = [
-  'index.html', 'ai-training.html', 'growth.html', 'ai-local-buzz.html', 'ai-local-buzz-kolkata.html', 'campus.html', 'colleges.html', 'krm.html', 'ai-local-buzz-bn.html', 'campus-bn.html',
+  'index.html', 'ai-training.html', 'growth.html', 'campus.html', 'colleges.html', 'krm.html', 'campus-bn.html',
   'about.html', 'said.html', 'shipped.html', 'workflow-log.html', 'god-crew.html',
-  'privacy-virtual-background.html', '404.html', 'partials/nav.html', 'partials/footer.html', 'partials/nav-buzz.html', 'partials/footer-buzz.html', 'partials/nav-growth.html', 'partials/footer-growth.html',
-  'data/tools.json', 'data/metrics.json', 'data/library.json', 'llms.txt', 'robots.txt', 'sitemap.xml',
+  'privacy-virtual-background.html', '404.html', 'partials/nav.html', 'partials/footer.html', 'partials/nav-campus.html', 'partials/footer-campus.html', 'partials/nav-growth.html', 'partials/footer-growth.html',
+  'data/businesses.json', 'data/tools.json', 'data/metrics.json', 'data/library.json', 'llms.txt', 'robots.txt', 'sitemap.xml',
   'README.md', 'scripts/cv.py',
 ];
 const POLICY_BODY_EXEMPT = new Set(['privacy-virtual-background.html']);
@@ -38,13 +38,9 @@ const PHONE_NUMBER = '8420270119';
 const PHONE_ALLOWED = new Map([
   ['scripts/cv.py', { number: PHONE_NUMBER }],
   ['index.html', { number: PHONE_NUMBER, sections: [/<section id="hero"[\s\S]*?<\/section>/, /<section id="contact"[\s\S]*?<\/section>/] }],
-  // The lane pages have their own contact section, WhatsApp first. The two
-  // AI Local Buzz first pages also open WhatsApp from the menu and the top.
+  // The lane pages have their own contact section, WhatsApp first.
   ['ai-training.html', { number: PHONE_NUMBER, sections: [/<section id="contact"[\s\S]*?<\/section>/] }],
-  ['ai-local-buzz.html', { number: PHONE_NUMBER, sections: [/<!-- NAV:START -->[\s\S]*?<!-- NAV:END -->/, /<!-- HERO -->[\s\S]*?<\/section>/, /<section id="contact"[\s\S]*?<\/section>/] }],
-  ['ai-local-buzz-kolkata.html', { number: PHONE_NUMBER, sections: [/<section id="contact"[\s\S]*?<\/section>/] }],
   ['campus.html', { number: PHONE_NUMBER, sections: [/<section id="contact"[\s\S]*?<\/section>/] }],
-  ['ai-local-buzz-bn.html', { number: PHONE_NUMBER, sections: [/<!-- NAV:START -->[\s\S]*?<!-- NAV:END -->/, /<!-- HERO -->[\s\S]*?<\/section>/, /<section id="contact"[\s\S]*?<\/section>/] }],
   ['campus-bn.html', { number: PHONE_NUMBER, sections: [/<section id="contact"[\s\S]*?<\/section>/] }],
   // Business Growth opens WhatsApp from the top of the page and from its contact part.
   ['growth.html', { number: PHONE_NUMBER, sections: [/<!-- HERO -->[\s\S]*?<\/section>/, /<section id="contact"[\s\S]*?<\/section>/] }],

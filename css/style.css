@@ -1903,7 +1903,7 @@ html { scroll-padding-top: var(--nav-h); }
 
 /* =====================================================================
    22 Dec 2026. Two lanes. The homepage is one line, two doors and
-   contact. AI Training and AI Local Buzz are pages of their own. Same
+   contact. AI Training and Business Growth are pages of their own. Same
    ink, cream and brick, same 1px rules and 4px corners as the rest.
    ===================================================================== */
 
@@ -1979,49 +1979,9 @@ section.section-tight.lp { padding-top: 0; padding-bottom: clamp(36px, 4.5vw, 56
 .said-grid-3 .said { margin-top: 0; }
 .lp .said-grid { margin-top: 28px; }
 
-/* AI Local Buzz. The count, then each business with its photo. */
-.biz-count { font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.5rem, 2.4vw, 1.9rem); line-height: 1.15; margin: 4px 0 10px; }
-/* Thin bars drawn with <progress>, so the width comes from the count in
-   data/local-buzz.json and needs no inline style. */
-.biz-bar { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 4px; border: 0; border-radius: 2px; background: var(--line-dark); overflow: hidden; }
-.biz-bar { max-width: 520px; }
-.biz-bar::-webkit-progress-bar { background: transparent; }
-.biz-bar::-webkit-progress-value { background: var(--accent); }
-.biz-bar::-moz-progress-bar { background: var(--accent); }
-
-/* The price of AI Local Buzz, near the top of the page. */
-.offer { margin: 36px 0 0; }
-.offer-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; margin: 0; font-family: 'Fraunces', Georgia, serif; line-height: 1.15; }
-.offer-price strong { color: var(--text-on-dark); font-weight: 600; font-size: clamp(1.7rem, 5.6vw, 2.8rem); text-wrap: balance; }
-.offer-inc { margin: 12px 0 0; max-width: 34rem; line-height: 1.55; }
-
-/* The first page. One small line under a button, and the shops with a photo. */
-.buzz-aside { margin: 18px 0 0; line-height: 1.6; color: var(--text-on-dark-2); }
-.buzz-aside .text-link { font-size: inherit; }
-.buzz-ways.ways-list { margin: 28px 0 0; }
-.buzz-ways dd { color: var(--text-on-dark-2); }
-.buzz-ways .text-link { font-size: 1.0625rem; }
-.buzz-ways div:last-child { border-bottom: 0; }
-.shop-list { list-style: none; margin: 0; padding: 0; }
-.shop-list li { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 20px; align-items: start; padding: 20px 0; border-top: 1px solid var(--line-dark); max-width: 68ch; }
-.shop-list li:first-child { border-top: 0; padding-top: 2px; }
-.shop-list img { display: block; width: 100%; height: auto; border-radius: 4px; }
-.shop-list h3 { font-size: 1.0625rem; font-weight: 600; margin-bottom: 4px; }
-.shop-list h3 a { color: inherit; }
-.shop-list p { line-height: 1.55; color: var(--text-on-dark-2); }
-.biz { scroll-margin-top: calc(var(--nav-h) + 12px); }
-.biz-list { list-style: none; padding: 0; margin: 0; }
-.biz { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 36px; padding: 36px 0; border-top: 1px solid var(--line-dark); }
-.biz:first-child { border-top: 0; padding-top: 0; }
-.biz img { display: block; width: 100%; height: auto; border-radius: 4px; border: 1px solid var(--line-dark); }
-.biz h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: clamp(1.5rem, 2.4vw, 1.9rem); line-height: 1.15; }
-.biz-meta { color: var(--text-on-dark-2); margin: 6px 0 12px; }
-.biz dl { margin: 0; }
-.biz dl > div { padding: 11px 0; border-top: 1px solid var(--line-dark); max-width: 62ch; }
-.biz dt { font-size: 13px; color: var(--accent); margin-bottom: 2px; }
-.biz dd { margin: 0; font-size: 1.0625rem; line-height: 1.55; }
-.biz .btn { margin-top: 16px; display: inline-flex; }
-@media (max-width: 700px) { .biz { grid-template-columns: 1fr; gap: 18px; padding: 28px 0; } .biz img { max-width: 420px; } }
+/* One small line under the two doors on the homepage. */
+.doors-also { margin: 18px 0 0; line-height: 1.6; color: var(--text-on-dark-2); }
+.doors-also .text-link { font-size: inherit; }
 
 /* Lane hero with a portrait on the right, as on the homepage. */
 .lp-hero-split { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 56px; align-items: start; }
@@ -2042,7 +2002,7 @@ section.section-tight.lp { padding-top: 0; padding-bottom: clamp(36px, 4.5vw, 56
 .lp .section-more .text-link, .lane-rows .text-link, .doors-feed .text-link { font-size: inherit; }
 .page-top.lp-hero .section-eyebrow { text-align: left; }
 .record-list .case:last-child { border-bottom: 0; padding-bottom: 0; }
-.buzz-cta { margin-top: 26px; }
+.lead-cta { margin-top: 26px; }
 
 /* The smallest phones: the nav fits 320px without sideways scroll. */
 @media (max-width: 340px) {
@@ -2069,11 +2029,11 @@ section.section-tight.lp { padding-top: 0; padding-bottom: clamp(36px, 4.5vw, 56
 main[lang="bn"], main[lang="bn"] * { letter-spacing: 0; }
 main[lang="bn"] .breadcrumb, main[lang="bn"] .section-eyebrow { font-size: 1rem; }
 main[lang="bn"] .btn { font-size: 1.05rem; }
-main[lang="bn"] .hero-sub, main[lang="bn"] .lane-rows dd, main[lang="bn"] .shop-list p, main[lang="bn"] .buzz-aside, main[lang="bn"] .section-sub { line-height: 1.8; }
+main[lang="bn"] .hero-sub, main[lang="bn"] .lane-rows dd, main[lang="bn"] .section-sub { line-height: 1.8; }
 main[lang="bn"] .hero-title, main[lang="bn"] .section-title, main[lang="bn"] .cta-title { line-height: 1.35; }
 main[lang="bn"] [lang="en"] { font-size: inherit; }
 
-/* AI Local Buzz. English and Bengali side by side in the top bar, the current
+/* Schools and colleges. English and Bengali side by side in the top bar, the current
    one filled. On a phone English shortens to EN so the bar stays on one line. */
 .lang-switch { display: inline-flex; align-items: center; height: 34px; padding: 2px; border: 1px solid var(--line-dark); border-radius: 6px; font-size: 13px; line-height: 1; white-space: nowrap; }
 .lang-switch > * { position: relative; display: inline-flex; align-items: center; height: 100%; padding: 0 10px; border-radius: 4px; color: var(--text-on-dark-2); text-decoration: none; }

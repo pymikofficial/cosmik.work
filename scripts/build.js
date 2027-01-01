@@ -9,6 +9,9 @@
 // Output is plain static HTML committed to git: Netlify just serves the
 // files as-is, and crawlers see every card without running any JS.
 //
+// Adding a business = adding one entry to data/businesses.json, then running
+// this. That one list drives the cards and the counts on the Business Growth
+// page, the count on the homepage and the count on the CV.
 // Adding a tool = adding one entry to data/tools.json, then running this.
 // Adding a metric card = adding one entry to data/metrics.json.
 // A page with TOOLCHIPS markers groups every tool into an era chip row: set "era" (one of
@@ -22,22 +25,20 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const SITE = 'https://cosmik.work';
-// AI Local Buzz has its own address, served from this same project by the host
-// rules in _redirects.
-const BUZZ_SITE = 'https://ailocalbuzz.cosmik.work';
-// Business Growth, the lane for businesses of any size, has its own address too.
+// Business Growth, the lane for businesses of any size, has its own address,
+// served from this same project by the host rules in _redirects.
 const GROWTH_SITE = 'https://growth.cosmik.work';
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const NAV_PARTIAL = read('partials/nav.html');
 const FOOTER_PARTIAL = read('partials/footer.html');
-const BUZZ_NAV_PARTIAL = read('partials/nav-buzz.html');
-const BUZZ_FOOTER_PARTIAL = read('partials/footer-buzz.html');
+const CAMPUS_NAV_PARTIAL = read('partials/nav-campus.html');
+const CAMPUS_FOOTER_PARTIAL = read('partials/footer-campus.html');
 const GROWTH_NAV_PARTIAL = read('partials/nav-growth.html');
 const GROWTH_FOOTER_PARTIAL = read('partials/footer-growth.html');
 const TOOLS = JSON.parse(read('data/tools.json'));
 const METRICS = JSON.parse(read('data/metrics.json'));
 const LIBRARY = JSON.parse(read('data/library.json'));
-const LOCAL_BUZZ = JSON.parse(read('data/local-buzz.json'));
+const BUSINESSES = JSON.parse(read('data/businesses.json')).businesses;
 
 const MAP_ATTRIB = '\n  <div class="fl-attrib">World map: Al MacDonald / Fritz Lekschas, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a></div>';
 
@@ -48,15 +49,11 @@ const PAGES = [
   // Elsewhere they go to the homepage contact section.
   { file: 'index.html', active: 'home', ownContact: true },
   { file: 'ai-training.html', active: 'training', ownContact: true },
-  // The AI Local Buzz pages live at their own address and carry their own nav,
-  // footer and structured data ("lane"), with no link to the other lanes.
-  // "lang" picks the nav labels. The Bengali copies are the two pages owners
-  // and trustees read.
-  { file: 'ai-local-buzz.html', lane: 'buzz', active: 'home', lang: 'en' },
-  { file: 'ai-local-buzz-kolkata.html', lane: 'buzz', active: 'kolkata', lang: 'en' },
-  { file: 'campus.html', lane: 'buzz', active: 'campus', lang: 'en' },
-  { file: 'ai-local-buzz-bn.html', lane: 'buzz', active: 'home', lang: 'bn' },
-  { file: 'campus-bn.html', lane: 'buzz', active: 'campus', lang: 'bn' },
+  // The page for schools and colleges, in English and Bengali, carries its own
+  // nav, footer and structured data ("lane"), with no link to the other lanes.
+  // "lang" picks the nav labels. The Bengali copy is the one trustees read.
+  { file: 'campus.html', lane: 'campus', lang: 'en' },
+  { file: 'campus-bn.html', lane: 'campus', lang: 'bn' },
   // Business Growth is one page at growth.cosmik.work, with its own nav, footer
   // and structured data, and no link to the other lanes.
   { file: 'growth.html', lane: 'growth', active: 'home' },
@@ -87,6 +84,35 @@ validate(LIBRARY, ['name', 'tag', 'desc', 'link', 'date'], 'data/library.json');
 [...TOOLS, ...LIBRARY].forEach((t) => {
   if (t.date !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(t.date)) throw new Error(`data/tools.json: "${t.name}" date must be YYYY-MM-DD when present`);
 });
+
+// ---- businesses ----
+// data/businesses.json is the one list of every business Soumik works with or
+// has worked with, kept in the order the work started. "status" is "now"
+// (with "since", the month the work started, as YYYY-MM) or "done" (with
+// "when", the year or years). A business that has not agreed to be named has
+// "private": true and no "name", and its card shows what it is and where.
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+if (!Array.isArray(BUSINESSES) || !BUSINESSES.length) throw new Error('data/businesses.json needs a "businesses" list');
+BUSINESSES.forEach((b, i) => {
+  const where = `data/businesses.json entry ${i + 1} (${b.id || '?'})`;
+  for (const f of ['id', 'kind', 'place', 'status', 'did']) {
+    if (typeof b[f] !== 'string' || !b[f].trim()) throw new Error(`${where} is missing "${f}"`);
+  }
+  if (!/^[a-z0-9-]+$/.test(b.id)) throw new Error(`${where} id uses small letters, digits and hyphens only`);
+  if (b.private ? b.name !== undefined : (typeof b.name !== 'string' || !b.name.trim())) throw new Error(`${where} needs a "name", or "private": true and no name`);
+  if (b.status === 'now') {
+    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(b.since || '')) throw new Error(`${where} is "now", so it needs "since" as YYYY-MM`);
+  } else if (b.status === 'done') {
+    if (!/^\d{4}( to \d{4})?$/.test(b.when || '')) throw new Error(`${where} is "done", so it needs "when" as a year, or two years joined by " to "`);
+  } else {
+    throw new Error(`${where} status must be "now" or "done"`);
+  }
+  if (b.link !== undefined && (!/^https:\/\//.test(b.link.href || '') || typeof b.link.label !== 'string' || !b.link.label.trim())) throw new Error(`${where} link needs an https "href" and a "label"`);
+  (b.facts || []).forEach((f) => {
+    if (typeof f.n !== 'string' || !f.n.trim() || typeof f.t !== 'string' || !f.t.trim()) throw new Error(`${where} has a fact without "n" (the figure) or "t" (what it counts)`);
+  });
+});
+if (new Set(BUSINESSES.map((b) => b.id)).size !== BUSINESSES.length) throw new Error('data/businesses.json has the same id twice');
 
 // Eras for the homepage chip rows, in display order. A tool whose "era" is
 // missing lands in the last group, Process and SOPs.
@@ -235,7 +261,7 @@ function renderPersonLd() {
         },
         homeLocation: { '@type': 'Place', name: 'Kolkata, West Bengal, India' },
         alumniOf: ['Accenture', 'CampK12', 'Teach For India'].map((name) => ({ '@type': 'Organization', name })),
-        knowsAbout: ['Corporate AI training', 'Generative AI', 'Claude', 'OpenAI', 'Gemini', 'GitHub Copilot', 'AI agents', 'AI workflow automation', 'Retrieval augmented generation', 'Model Context Protocol', 'Python', 'Websites for small local businesses', 'Business growth systems'],
+        knowsAbout: ['Corporate AI training', 'Generative AI', 'Claude', 'OpenAI', 'Gemini', 'GitHub Copilot', 'AI agents', 'AI workflow automation', 'Retrieval augmented generation', 'Model Context Protocol', 'Python', 'Websites for businesses', 'Business growth systems'],
         sameAs: [
           'https://www.linkedin.com/in/soumikaispecialist/',
           'https://github.com/pymikofficial',
@@ -260,28 +286,28 @@ function renderPersonLd() {
   return `<script type="application/ld+json">\n${JSON.stringify(ld, null, 2)}\n</script>`;
 }
 
-// The AI Local Buzz pages describe only AI Local Buzz and its founder.
-function renderBuzzLd() {
+// The page for schools and colleges describes that one service and the firm.
+function renderCampusLd() {
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'WebSite',
-        '@id': `${BUZZ_SITE}/#website`,
-        name: 'AI Local Buzz',
-        url: `${BUZZ_SITE}/`,
+        '@id': `${SITE}/campus#website`,
+        name: 'CosmikWork, for schools and colleges',
+        url: `${SITE}/campus`,
         inLanguage: ['en-GB', 'bn'],
       },
       {
         '@type': 'ProfessionalService',
-        '@id': `${BUZZ_SITE}/#service`,
-        name: 'AI Local Buzz',
-        url: `${BUZZ_SITE}/`,
-        image: `${BUZZ_SITE}/img/og-ai-local-buzz-v2.jpg`,
-        description: 'Websites, Google listings and social pages for small local businesses, schools and colleges, built and looked after with AI by Soumik Chatterjee in Kolkata.',
+        '@id': `${SITE}/campus#provider`,
+        name: 'CosmikWork',
+        url: `${SITE}/campus`,
+        image: `${SITE}/img/og-campus-v2.jpg`,
+        description: 'Websites, Google listings and social pages for schools and colleges, built and looked after with AI by Soumik Chatterjee in Kolkata.',
         email: 'mailto:soumik@cosmik.work',
         founder: { '@type': 'Person', name: 'Soumik Chatterjee' },
-        areaServed: { '@type': 'City', name: 'Kolkata' },
+        areaServed: { '@type': 'Country', name: 'India' },
         address: {
           '@type': 'PostalAddress',
           addressLocality: 'Kolkata',
@@ -328,30 +354,50 @@ function renderGrowthLd() {
   return `<script type="application/ld+json">\n${JSON.stringify(ld, null, 2)}\n</script>`;
 }
 
-// AI Local Buzz price. One range for every business, from data/local-buzz.json.
-// The shops there drive the count and the bar on the Kolkata page.
-const BUZZ_TEXT = {
-  en: {
-    range: (a, b) => `Rs ${a} to Rs ${b} a month`,
-    inc: (a) => `Everything is included. A small shop pays Rs ${a}. A bigger business pays more, based on its size and the work each month. Every owner gets one fixed price in writing before any work starts.`,
-  },
-  bn: {
-    range: (a, b) => `মাসে ${a} থেকে ${b} টাকা`,
-    inc: (a) => `এই দামেই সবকিছু। ছোট দোকানের জন্য মাসে ${a} টাকা। বড় ব্যবসার দাম বেশি, ব্যবসার মাপ আর মাসের কাজ অনুযায়ী। কাজ শুরুর আগে প্রত্যেক মালিক লিখিতভাবে একটা বাঁধা দাম পান।`,
-  },
-};
-function renderBuzzOffer(page) {
-  const { price } = LOCAL_BUZZ;
-  const x = BUZZ_TEXT[page.lang];
-  return `      <div class="offer" data-testid="buzz-offer">
-        <p class="offer-price"><strong>${x.range(price.from, price.to)}</strong></p>
-        <p class="offer-inc">${x.inc(price.from)}</p>
-      </div>`;
+// The businesses, one card each, in the order of data/businesses.json. The line
+// on top of a card says whether the work is going on now or is finished, and
+// when. A private business shows what it is in place of its name.
+const BIZ_NOW = BUSINESSES.filter((b) => b.status === 'now').length;
+const BIZ_DONE = BUSINESSES.length - BIZ_NOW;
+function bizWhen(b) {
+  if (b.status === 'done') return `Worked with, ${b.when}`;
+  const [y, m] = b.since.split('-').map(Number);
+  return `Working now, since ${MONTH_NAMES[m - 1]} ${y}`;
 }
-function renderBuzzCount() {
-  const { shops, goal } = LOCAL_BUZZ;
-  return `      <p class="biz-count">${shops.length} of ${goal}</p>
-      <progress class="biz-bar" max="${goal}" value="${shops.length}" aria-hidden="true"></progress>`;
+function renderBusinesses() {
+  const i = '        ';
+  return BUSINESSES.map((b) => {
+    const title = b.private ? b.kind : b.name;
+    const sub = b.private ? `${b.place}, name kept private` : `${b.kind}, ${b.place}`;
+    const facts = (b.facts || []).length
+      ? `\n${i}      <ul class="biz-facts">\n${b.facts.map((f) => `${i}        <li><strong>${esc(f.n)}</strong> ${esc(f.t)}</li>`).join('\n')}\n${i}      </ul>`
+      : '';
+    const link = b.link
+      ? `\n${i}      <p class="biz-go"><a class="text-link" href="${esc(b.link.href)}" target="_blank" rel="noopener" data-testid="biz-link-${esc(b.id)}">${esc(b.link.label)} <span aria-hidden="true">&#8599;</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>`
+      : '';
+    return `${i}<li class="biz-item ${b.status === 'now' ? 'is-now' : 'is-done'}" id="${esc(b.id)}">
+${i}  <article class="biz-card">
+${i}    <div class="biz-id">
+${i}      <p class="biz-when">${esc(bizWhen(b))}</p>
+${i}      <h3 class="biz-name">${esc(title)}</h3>
+${i}      <p class="biz-kind">${esc(sub)}</p>
+${i}    </div>
+${i}    <div class="biz-work">
+${i}      <p class="biz-did">${esc(b.did)}</p>${facts}${link}
+${i}    </div>
+${i}  </article>
+${i}</li>`;
+  }).join('\n');
+}
+// "9 businesses", for a heading or a sentence that goes on with "so far".
+function renderBizCount() {
+  return `${BUSINESSES.length} ${BUSINESSES.length === 1 ? 'business' : 'businesses'}`;
+}
+// One sentence on how many are going on now and how many are finished.
+function renderBizSplit() {
+  if (!BIZ_DONE) return BUSINESSES.length === 1 ? 'He works with it now.' : 'He works with all of them now.';
+  if (!BIZ_NOW) return BUSINESSES.length === 1 ? 'He has worked with it.' : 'He has worked with all of them.';
+  return `He works with ${BIZ_NOW} of them now and has worked with the other ${BIZ_DONE}.`;
 }
 
 // Homepage: every tool as a chip under its era, newest first inside a group.
@@ -386,15 +432,16 @@ ${i}</div>`;
 }
 
 const SECTIONS = {
-  BUZZOFFER: renderBuzzOffer,
-  BUZZCOUNT: renderBuzzCount,
+  BUSINESSES: renderBusinesses,
+  BIZCOUNT: renderBizCount,
+  BIZSPLIT: renderBizSplit,
   TOOLS: renderToolCards,
   TOOLCHIPS: renderToolChips,
   METRICS: renderMetricCards,
   BUILDLOG: renderBuildLog,
   TOOLSLD: renderToolsLd,
   PERSONLD: renderPersonLd,
-  BUZZLD: renderBuzzLd,
+  CAMPUSLD: renderCampusLd,
   GROWTHLD: renderGrowthLd,
   LIBRARY: renderLibrary,
   EXTENSIONS: renderExtensions,
@@ -412,55 +459,33 @@ function navTokens(page) {
     CONTACT_HREF: page.ownContact ? '#contact' : '/#contact',
     TRAINING_CLASS: cls('training'),
     TRAINING_CURRENT: cur('training'),
-    BUZZ_CLASS: cls('buzz'),
-    BUZZ_CURRENT: cur('buzz'),
     ABOUT_CLASS: cls('about'),
     ABOUT_CURRENT: cur('about'),
   };
 }
 
-// On the two first pages the button in the menu opens WhatsApp with the same
-// ready message as the main button. The other pages keep their contact part.
-const BUZZ_HOME_LABELS = {
-  en: { CONTACT: 'How to start', CTA: 'WhatsApp' },
-  bn: { CONTACT: 'কীভাবে শুরু', CTA: 'WhatsApp' },
+// The page for schools and colleges. Its nav jumps to parts of the page, in
+// the language of the page.
+const CAMPUS_LABELS = {
+  en: { CARE: 'What he looks after', PLANS: 'Plans', CONTACT: 'Contact', CTA: 'Message<span class="cta-more"> Soumik</span>' },
+  bn: { CARE: 'তিনি যা দেখেন', PLANS: 'প্ল্যান', CONTACT: 'যোগাযোগ', CTA: 'মেসেজ করুন' },
 };
-const BUZZ_LABELS = {
-  en: { KOLKATA: 'Kolkata businesses', CAMPUS: 'Schools and colleges', CONTACT: 'Contact', CTA: 'Message<span class="cta-more"> Soumik</span>' },
-  bn: { KOLKATA: 'কলকাতার ব্যবসা', CAMPUS: 'স্কুল ও কলেজ', CONTACT: 'যোগাযোগ', CTA: 'মেসেজ করুন' },
-};
-// The English and Bengali switch in the top bar. It leads to the same page in
-// the other language. A page with one language only has no switch.
-const BUZZ_LANG_PAIRS = { home: { en: '/', bn: '/bn' }, campus: { en: '/campus', bn: '/campus/bn' } };
+// The English and Bengali switch in the top bar leads to the same page in the
+// other language.
+const CAMPUS_LANG_PAIR = { en: '/campus', bn: '/campus/bn' };
 function renderLangSwitch(page) {
-  const pair = BUZZ_LANG_PAIRS[page.active];
-  if (!pair) return '';
   const names = { en: '<span class="lang-long">English</span><span class="lang-short" aria-hidden="true">EN</span>', bn: 'বাংলা' };
   const items = ['en', 'bn'].map((l) => (l === page.lang
     ? `<span lang="${l}" aria-current="true">${names[l]}</span>`
-    : `<a href="${pair[l]}" lang="${l}" hreflang="${l}" data-testid="nav-lang-${l}">${names[l]}</a>`));
+    : `<a href="${CAMPUS_LANG_PAIR[l]}" lang="${l}" hreflang="${l}" data-testid="nav-lang-${l}">${names[l]}</a>`));
   return `\n    <div class="lang-switch" role="group" aria-label="${page.lang === 'bn' ? 'ভাষা' : 'Language'}">${items.join('')}</div>`;
 }
-function buzzTokens(page) {
-  const cls = (name) => (page.active === name ? 'active' : '');
-  const cur = (name) => (page.active === name ? ' aria-current="page"' : '');
+function campusTokens(page) {
   const bn = page.lang === 'bn';
-  const home = page.active === 'home';
-  const wa = home && read(page.file).match(/href="(https:\/\/wa\.me\/[^"]+)"[^>]*data-testid="contact-cta-whatsapp"/);
-  if (home && !wa) throw new Error(`${page.file} has no WhatsApp button in its contact part`);
-  const labels = Object.fromEntries(Object.entries({ ...BUZZ_LABELS[page.lang], ...(home ? BUZZ_HOME_LABELS[page.lang] : {}) }).map(([k, v]) => [`L_${k}`, bn ? `<span lang="bn">${v}</span>` : v]));
+  const labels = Object.fromEntries(Object.entries(CAMPUS_LABELS[page.lang]).map(([k, v]) => [`L_${k}`, bn ? `<span lang="bn">${v}</span>` : v]));
   return {
-    CTA_LINK: wa ? `href="${wa[1]}" target="_blank" rel="noopener"` : 'href="#contact"',
-    CTA_SECTION: wa ? '' : ' data-section="contact"',
     LANG_SWITCH: renderLangSwitch(page),
-    BUZZ_HREF: bn ? '/bn' : '/',
-    CAMPUS_HREF: bn ? '/campus/bn' : '/campus',
-    HOME_CLASS: cls('home'),
-    HOME_CURRENT: cur('home'),
-    KOLKATA_CLASS: cls('kolkata'),
-    KOLKATA_CURRENT: cur('kolkata'),
-    CAMPUS_CLASS: cls('campus'),
-    CAMPUS_CURRENT: cur('campus'),
+    CAMPUS_HREF: CAMPUS_LANG_PAIR[page.lang],
     ...labels,
   };
 }
@@ -483,29 +508,21 @@ function replaceBetween(source, startMarker, endMarker, replacement) {
   return `${before}\n${replacement}\n${after}`;
 }
 
-// ---- lane guard ----
-// A shop owner who opens AI Local Buzz should not be led into the training or
-// contract work. A link from these pages to anything but their own addresses,
-// a business in the list, or the contact options stops the build.
-(function checkBuzzLinks() {
-  const OWN = new Set(['/', '/bn', '/kolkata', '/campus', '/campus/bn']);
-  for (const page of PAGES.filter((p) => p.lane === 'buzz')) {
+// ---- schools and colleges guard ----
+// A principal or trustee who opens the page for schools and colleges should
+// see that page only. A link from it to anything but its two language copies,
+// the contact options or an outside site stops the build.
+(function checkCampusLinks() {
+  const OWN = new Set(['/campus', '/campus/bn']);
+  for (const page of PAGES.filter((p) => p.lane === 'campus')) {
     const body = read(page.file).replace(/<!-- (NAV|FOOTER):START -->[\s\S]*?<!-- \1:END -->/g, '').split('<body>')[1];
-    for (const [, href] of (body + BUZZ_NAV_PARTIAL + BUZZ_FOOTER_PARTIAL).matchAll(/href="([^"]+)"/g)) {
+    for (const [, href] of (body + CAMPUS_NAV_PARTIAL + CAMPUS_FOOTER_PARTIAL).matchAll(/href="([^"]+)"/g)) {
       if (href.startsWith('#') || href.startsWith('{{') || OWN.has(href.split('#')[0])) continue;
       if (/^(mailto:soumik@cosmik\.work|tel:|https:\/\/wa\.me\/)/.test(href)) continue;
-      if (/^https:\/\//.test(href) && !/cosmik\.work|linkedin\.com|calendly\.com|github\.com/.test(href)) continue;
-      throw new Error(`${page.file} links to ${href}, which leads out of AI Local Buzz`);
+      if (/^https:\/\//.test(href) && !/cosmik\.work/.test(href)) continue;
+      throw new Error(`${page.file} links to ${href}, which leads out of the page for schools and colleges`);
     }
   }
-})();
-
-// Each shop in data/local-buzz.json needs its entry on the Kolkata page.
-(function checkBuzzShops() {
-  const html = read('ai-local-buzz-kolkata.html');
-  const ids = [...html.matchAll(/<li class="biz" id="([^"]+)"/g)].map((m) => m[1]);
-  const want = LOCAL_BUZZ.shops.map((s) => s.id);
-  if (ids.join() !== want.join()) throw new Error(`data/local-buzz.json lists ${want.join(', ')} but ai-local-buzz-kolkata.html has ${ids.join(', ')}. Keep both in the same order.`);
 })();
 
 // ---- college lane guard ----
@@ -568,12 +585,12 @@ for (const page of PAGES) {
   const filePath = path.join(ROOT, page.file);
   const before = fs.readFileSync(filePath, 'utf8');
 
-  const buzz = page.lane === 'buzz';
+  const campus = page.lane === 'campus';
   const growth = page.lane === 'growth';
-  const nav = (buzz ? fill(BUZZ_NAV_PARTIAL, buzzTokens(page)) : growth ? GROWTH_NAV_PARTIAL : fill(NAV_PARTIAL, navTokens(page))).trim();
-  const footer = (buzz ? fill(BUZZ_FOOTER_PARTIAL, buzzTokens(page)) : growth ? GROWTH_FOOTER_PARTIAL : fill(FOOTER_PARTIAL, { MAP_ATTRIB: page.mapAttrib ? MAP_ATTRIB : '' })).trim();
+  const nav = (campus ? fill(CAMPUS_NAV_PARTIAL, campusTokens(page)) : growth ? GROWTH_NAV_PARTIAL : fill(NAV_PARTIAL, navTokens(page))).trim();
+  const footer = (campus ? fill(CAMPUS_FOOTER_PARTIAL, campusTokens(page)) : growth ? GROWTH_FOOTER_PARTIAL : fill(FOOTER_PARTIAL, { MAP_ATTRIB: page.mapAttrib ? MAP_ATTRIB : '' })).trim();
 
-  const ldMarker = buzz ? 'BUZZLD' : growth ? 'GROWTHLD' : 'PERSONLD';
+  const ldMarker = campus ? 'CAMPUSLD' : growth ? 'GROWTHLD' : 'PERSONLD';
   if (!before.includes(`<!-- ${ldMarker}:START -->`)) throw new Error(`${page.file} is missing the <!-- ${ldMarker}:START/END --> markers`);
   let html = replaceBetween(before, '<!-- NAV:START -->', '<!-- NAV:END -->', nav);
   html = replaceBetween(html, '<!-- FOOTER:START -->', '<!-- FOOTER:END -->', footer);
@@ -583,6 +600,14 @@ for (const page of PAGES) {
     if (html.includes(`<!-- ${name}:START -->`)) {
       html = replaceBetween(html, `<!-- ${name}:START -->`, `<!-- ${name}:END -->`, render(page));
     }
+  }
+
+  // Business Growth does not use the word AI or the word local, in its own
+  // text or in a card stamped from data/businesses.json.
+  if (growth) {
+    const text = html.split('<main')[1].split('</main>')[0].replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/g, ' ');
+    const hit = text.match(/\bAI\b|\blocal\b/i);
+    if (hit) throw new Error(`${page.file} uses the word "${hit[0]}", which Business Growth leaves out. Check the page and data/businesses.json.`);
   }
 
   if (html !== before) {

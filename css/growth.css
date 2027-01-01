@@ -26,21 +26,56 @@
 }
 @media (prefers-reduced-motion: reduce) { .step a { transition: none; } }
 
-/* Results. Four large figures, then three plain rows. */
-.figs { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; }
-.figs li { padding: 20px 0 22px; border-top: 1px solid var(--line-dark); }
-.fig-n { display: block; font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: clamp(1.55rem, 3.4vw, 2.8rem); line-height: 1.05; letter-spacing: -.015em; color: var(--text-on-dark); white-space: nowrap; }
-.fig-l { display: block; margin-top: 8px; max-width: 24ch; color: var(--text-on-dark-2); font-size: 1rem; line-height: 1.5; }
-.more-results { margin-top: 10px; border-top: 1px solid var(--line-dark); padding-top: 14px; }
-@media (min-width: 901px) {
-  .more-results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; padding-top: 22px; }
-  .more-results > div, .more-results > div:first-child { border-top: 0; padding: 0; max-width: none; }
+/* Businesses. One card for each, on a line that runs down the left in the
+   order the work started. The number sits on the line, and it is filled when
+   the work is going on now. The words on the card say the same thing. */
+.biz-line { list-style: none; margin: 30px 0 0; padding: 0; counter-reset: biz; max-width: 1040px; }
+.biz-item { position: relative; counter-increment: biz; padding: 0 0 16px 54px; scroll-margin-top: calc(var(--nav-h) + 12px); }
+.biz-item:last-child { padding-bottom: 0; }
+.biz-item::before { content: ""; position: absolute; left: 15px; top: 40px; bottom: 2px; width: 1px; background: var(--line-dark); }
+.biz-item:last-child::before { display: none; }
+.biz-item::after { content: counter(biz); position: absolute; left: 0; top: 4px; width: 31px; height: 31px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--text-on-dark-2); border-radius: 50%; background: var(--ink); color: var(--text-on-dark-2); font-size: 13px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.biz-item.is-now::after { border-color: var(--accent); background: var(--accent); color: var(--ink); }
+.biz-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 10px 44px; padding: 20px 26px 22px; border: 1px solid var(--line-dark); border-radius: 4px; background: var(--ink-2); }
+.biz-when { margin-bottom: 8px; font-size: 13px; line-height: 1.4; color: var(--text-on-dark-2); }
+.is-now .biz-when { color: var(--accent-bright); }
+[data-theme="light"] .is-now .biz-when { color: var(--accent); }
+.biz-name { font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: clamp(1.35rem, 2.2vw, 1.7rem); line-height: 1.15; letter-spacing: -.01em; }
+.biz-kind { margin-top: 6px; color: var(--text-on-dark-2); font-size: 1rem; line-height: 1.45; }
+.biz-did { font-size: 1.0625rem; line-height: 1.55; max-width: 52ch; }
+.biz-facts { list-style: none; margin: 12px 0 0; padding: 0; max-width: 52ch; }
+.biz-facts li { padding: 7px 0; border-top: 1px solid var(--line-dark); color: var(--text-on-dark-2); line-height: 1.45; }
+.biz-facts strong { color: var(--text-on-dark); font-weight: 600; }
+.biz-go { margin-top: 12px; }
+.biz-go .text-link { font-size: inherit; }
+@media (max-width: 760px) {
+  .biz-item { padding: 0 0 12px 40px; }
+  .biz-item::before { left: 13px; top: 36px; }
+  .biz-item::after { width: 27px; height: 27px; font-size: 12px; }
+  .biz-card { grid-template-columns: 1fr; gap: 12px; padding: 16px 16px 18px; }
 }
-@media (max-width: 900px) { .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; } }
-@media (max-width: 760px) { .fig-n { font-size: clamp(1.45rem, 6.2vw, 2rem); } }
+
+/* What a business gets. Three short lists side by side. */
+.gets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; }
+.get { padding-top: 18px; border-top: 3px solid var(--accent); scroll-margin-top: calc(var(--nav-h) + 12px); }
+.get-name { font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: clamp(1.4rem, 2.2vw, 1.75rem); line-height: 1.15; }
+.get-for { margin-top: 6px; color: var(--text-on-dark-2); font-size: 1rem; line-height: 1.45; }
+.get-list { list-style: none; margin: 16px 0 0; padding: 0; }
+.get-list li { padding: 11px 0; border-top: 1px solid var(--line-dark); font-size: 1.0625rem; line-height: 1.5; }
+@media (max-width: 860px) { .gets { grid-template-columns: 1fr; gap: 34px; } }
+
+/* How it works. Three numbered steps. */
+.how-steps { list-style: none; margin: 0; padding: 0; counter-reset: how; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; }
+.how-steps li { counter-increment: how; padding-top: 16px; border-top: 1px solid var(--line-dark); }
+.how-steps li::before { content: counter(how); display: block; margin-bottom: 12px; font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1; color: var(--accent-bright); }
+[data-theme="light"] .how-steps li::before { color: var(--accent); }
+.how-steps h3 { font-weight: 600; font-size: 1.125rem; line-height: 1.3; }
+.how-steps p { margin-top: 6px; max-width: 36ch; color: var(--text-on-dark-2); line-height: 1.55; }
+.lp .section-more.how-note { margin-top: 26px; }
+@media (max-width: 860px) { .how-steps { grid-template-columns: 1fr; gap: 22px; } }
 
 /* Who does the work. */
 .who-face { display: block; width: 84px; height: auto; margin-bottom: 18px; border-radius: 6px; border: 1px solid var(--line-dark); }
 
 /* Jumps from the menu and the steps land below the sticky top bar. */
-#online, #customers, #time, #results, #how, #who { scroll-margin-top: calc(var(--nav-h) + 12px); }
+#businesses, #gets, #how, #who { scroll-margin-top: calc(var(--nav-h) + 12px); }
