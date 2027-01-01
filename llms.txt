@@ -13,9 +13,9 @@ The plan is for each lane to feed the other. When a company hosts a bootcamp in 
 - Recruitment and Operations Manager at CampK12 (2020 to 2023), where he onboarded and trained a 400+ instructor workforce matched to client accounts in India, the US, UK, UAE and Australia. Manual outreach down 30%, client retention above 90%.
 - Python automation frameworks for Bank of America and UCI Hospital at Accenture (Apr 2015 to Mar 2019), and Python and machine learning knowledge sessions that grew to the whole delivery unit. Post-deployment defects down 15%.
 - AI RevOps Engineer at Floatbot, full time, since Dec 2026, owning tools and automation including HubSpot, Clay and Claude.
-- TriageOps, an AI service desk built solo with Claude Code, with 896 automated tests on every push. Live demo at https://triageops.vercel.app.
+- TriageOps, an AI service desk built solo with Claude Code, with 900+ automated tests on every push. Live demo at https://triageops.vercel.app.
 - 9 prospecting pipelines built within 90 days for CosmikWork client God Crew, Toronto, feeding one dashboard that tracks 2,314 prospects across 924 companies and $1.47M CAD of pipeline.
-- 14 live tools, 12 AI tools and 2 Chrome extensions, all free. Blur Background has 300+ users.
+- 14 live tools, 12 AI tools and 2 Chrome extensions, all free. The two extensions have 580+ users.
 - B.Tech in Computer Science, CIEM (WBUT), 2014. PG Certificate in Data Science and Engineering, Great Lakes Institute, 2020. Preparing for Claude Certified Architect, Foundations and the OpenAI Foundations certifications.
 
 ## Business Growth, some of the businesses

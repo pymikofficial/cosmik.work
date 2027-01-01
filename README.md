@@ -51,7 +51,7 @@ The count also sits in the About section on LinkedIn, which is changed by hand.
 
 ## Adding a tool
 
-Add one entry to `data/tools.json` (`name`, `date` as YYYY-MM-DD, `problem`, `line`, `link`, `era`, optional `flagship`), run `npm run check`, and push. Netlify renders it on the Shipped page and the Workflow Log on the next deploy. A library entry's `users` figure, the public Chrome Web Store count, is shown on both pages, so update it in one place.
+Add one entry to `data/tools.json` (`name`, `date` as YYYY-MM-DD, `problem`, `line`, `link`, `era`, optional `flagship`), run `npm run check`, and push. Netlify renders it on the Shipped page and the Workflow Log on the next deploy. A library entry's `users` figure, the public Chrome Web Store count, is shown on both pages, so update it in one place. The total for the two extensions is also written in the heading on Shipped, on AI Training, in `llms.txt` and in `scripts/cv.py`, and it is the sum of the two `users` figures. The TriageOps test count is on AI Training, in `llms.txt` and in `scripts/cv.py`. Change every one of them in the same push, and then the GitHub profile, the TriageOps repo description and LinkedIn, which show them too.
 
 ## CV
 
