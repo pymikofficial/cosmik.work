@@ -110,7 +110,7 @@ S.append(Paragraph(
     'Through CosmikWork, his one-person firm, he runs AI training for companies and universities and helps businesses of any size get online, win customers and save time. '
     'Full time, he owns tools, automation and RevOps at Floatbot, so he teaches what he builds every day. '
     'Recent results include a <b>9-system growth engine</b> tracking a <b>$1.47M CAD pipeline</b> and saving the founder <b>20 to 30 hours a month</b>, '
-    '<b>TriageOps</b> with <b>896 automated tests</b>, <b>14 live tools</b>, <b>90%+ client retention</b> for 3 years at CampK12 while recruiting, '
+    '<b>TriageOps</b> with <b>900+ automated tests</b>, <b>14 live tools</b>, <b>90%+ client retention</b> for 3 years at CampK12 while recruiting, '
     'onboarding and training a <b>400+ instructor workforce</b>, and <b>1,200+ students</b> mentored since 2016, 500+ of them in college.', body))
 
 # ---------- experience ----------
@@ -195,11 +195,11 @@ role('Senior Software Engineering Analyst', 'Apr 2015 to Mar 2019',
 section('PROJECTS, FLAGSHIP AI BUILDS')
 bullets([
     '<b>TriageOps</b>, an AI service desk for IT managed service providers with RAG, evals and an MCP server. Live since 4 Nov 2026, '
-    'with <b>896 automated tests</b> on every push. %s' % L('https://triageops.vercel.app'),
+    'with <b>900+ automated tests</b> on every push. %s' % L('https://triageops.vercel.app'),
     '<b>Claude Code team kit</b>, Build 1 of 4 mapped to the Claude Certified Architect, Foundations exam guide, covering CLAUDE.md layers, '
     'path-scoped rules, skills, MCP setup, plan mode and session handling. %s' % L('https://github.com/pymikofficial/claude-code-team-kit'),
     '<b>14 live tools</b> built solo, 12 of them with the Claude API, including Process Mapper, SOP Generator, Meeting Minutes Extractor '
-    'and Executive Briefing Generator, plus two Chrome extensions with <b>330+ users</b> and public user reviews of Blur Background on the %s. %s' % (
+    'and Executive Briefing Generator, plus two Chrome extensions with <b>580+ users</b> and public user reviews of Blur Background on the %s. %s' % (
         L('https://chromewebstore.google.com/detail/jdlienijidakhdofpcinjdomgpbecgle/reviews', 'Chrome Web Store'), L('https://cosmik.work/shipped')),
 ])
 
