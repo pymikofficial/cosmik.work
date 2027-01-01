@@ -55,6 +55,22 @@ https://cosmik.work/colleges.html           https://colleges.cosmik.work/    301
 https://cosmik.work/krm                     https://colleges.cosmik.work/krm 301!
 https://cosmik.work/krm.html                https://colleges.cosmik.work/krm 301!
 
+# Business Growth, the lane for businesses of any size, lives at
+# growth.cosmik.work, served from this same project. Only its own page answers
+# there, so a business owner is not led into the other lanes.
+https://growth.cosmik.work/css/*          /css/:splat                    200!
+https://growth.cosmik.work/js/*           /js/:splat                     200!
+https://growth.cosmik.work/img/*          /img/:splat                    200!
+https://growth.cosmik.work/fonts/*        /fonts/:splat                  200!
+https://growth.cosmik.work/favicon.ico    /favicon.ico                   200!
+https://growth.cosmik.work/.well-known/*  /.well-known/:splat            200!
+https://growth.cosmik.work/robots.txt     /robots-growth.txt             200!
+https://growth.cosmik.work/sitemap.xml    /sitemap-growth.xml            200!
+https://growth.cosmik.work/               /growth.html                   200!
+https://growth.cosmik.work/*              https://growth.cosmik.work/    302!
+https://cosmik.work/growth                https://growth.cosmik.work/    301!
+https://cosmik.work/growth.html           https://growth.cosmik.work/    301!
+
 # The old addresses on cosmik.work lead to the same pages. These name the host,
 # so a deploy preview still shows the pages at /ai-local-buzz and /campus.
 https://cosmik.work/ai-local-buzz/kolkata      https://ailocalbuzz.cosmik.work/kolkata    301!
@@ -108,6 +124,8 @@ https://workflows.cosmik.work/*   https://cosmik.work/#contact   301!
 /growth-log   /workflow-log   301
 /said         /said.html         200
 /colleges     /colleges.html     200
+/growth       /growth.html       200
+/growth.html  /growth            301!
 /krm          /krm.html          200
 /krm.html     /krm               301!
 /colleges.html  /colleges        301!

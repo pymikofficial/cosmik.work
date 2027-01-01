@@ -1,0 +1,46 @@
+/* Business Growth lane, growth.cosmik.work. Loaded after style.css and uses
+   its colour tokens, so the dark and light themes both work. */
+
+.growth-cta { margin-top: 30px; }
+
+/* The three stages, drawn as steps that rise from left to right. */
+.steps { list-style: none; margin: 34px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; max-width: 1040px; }
+.step { display: flex; }
+.step-1 { margin-top: 56px; }
+.step-2 { margin-top: 28px; }
+.step a { display: flex; flex-direction: column; width: 100%; padding: 22px 24px 26px; border: 1px solid var(--line-dark); border-top: 3px solid var(--accent); background: var(--ink-2); color: var(--text-on-dark); text-decoration: none; transition: border-color .2s var(--ease); }
+.step + .step a { border-left: 0; }
+.step a:hover, .step a:focus-visible { border-top-color: var(--accent-bright); }
+.step-no { font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1; letter-spacing: -.01em; color: var(--accent-bright); white-space: nowrap; }
+.step-name { margin-top: 16px; font-weight: 600; font-size: 1.125rem; line-height: 1.3; }
+.step-line { margin-top: 6px; color: var(--text-on-dark-2); font-size: 1rem; line-height: 1.5; }
+[data-theme="light"] .step-no { color: var(--accent); }
+@media (max-width: 760px) {
+  .steps { grid-template-columns: 1fr; gap: 10px; margin-top: 26px; }
+  .step-1, .step-2 { margin-top: 0; }
+  .step a { padding: 16px 18px 18px; border-top-width: 1px; border-top-color: var(--line-dark); border-left: 3px solid var(--accent); }
+  .step + .step a { border-left: 3px solid var(--accent); }
+  .step a:hover, .step a:focus-visible { border-top-color: var(--line-dark); border-left-color: var(--accent-bright); }
+  .step-no { font-size: 1.6rem; }
+  .step-name { margin-top: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .step a { transition: none; } }
+
+/* Results. Four large figures, then three plain rows. */
+.figs { list-style: none; margin: 30px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; }
+.figs li { padding: 20px 0 22px; border-top: 1px solid var(--line-dark); }
+.fig-n { display: block; font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: clamp(1.55rem, 3.4vw, 2.8rem); line-height: 1.05; letter-spacing: -.015em; color: var(--text-on-dark); white-space: nowrap; }
+.fig-l { display: block; margin-top: 8px; max-width: 24ch; color: var(--text-on-dark-2); font-size: 1rem; line-height: 1.5; }
+.more-results { margin-top: 10px; border-top: 1px solid var(--line-dark); padding-top: 14px; }
+@media (min-width: 901px) {
+  .more-results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; padding-top: 22px; }
+  .more-results > div, .more-results > div:first-child { border-top: 0; padding: 0; max-width: none; }
+}
+@media (max-width: 900px) { .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; } }
+@media (max-width: 760px) { .fig-n { font-size: clamp(1.45rem, 6.2vw, 2rem); } }
+
+/* Who does the work. */
+.who-face { display: block; width: 84px; height: auto; margin-bottom: 18px; border-radius: 6px; border: 1px solid var(--line-dark); }
+
+/* Jumps from the menu and the steps land below the sticky top bar. */
+#online, #customers, #time, #results, #how, #who { scroll-margin-top: calc(var(--nav-h) + 12px); }

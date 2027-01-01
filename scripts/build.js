@@ -25,11 +25,15 @@ const SITE = 'https://cosmik.work';
 // AI Local Buzz has its own address, served from this same project by the host
 // rules in _redirects.
 const BUZZ_SITE = 'https://ailocalbuzz.cosmik.work';
+// Business Growth, the lane for businesses of any size, has its own address too.
+const GROWTH_SITE = 'https://growth.cosmik.work';
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const NAV_PARTIAL = read('partials/nav.html');
 const FOOTER_PARTIAL = read('partials/footer.html');
 const BUZZ_NAV_PARTIAL = read('partials/nav-buzz.html');
 const BUZZ_FOOTER_PARTIAL = read('partials/footer-buzz.html');
+const GROWTH_NAV_PARTIAL = read('partials/nav-growth.html');
+const GROWTH_FOOTER_PARTIAL = read('partials/footer-growth.html');
 const TOOLS = JSON.parse(read('data/tools.json'));
 const METRICS = JSON.parse(read('data/metrics.json'));
 const LIBRARY = JSON.parse(read('data/library.json'));
@@ -53,6 +57,9 @@ const PAGES = [
   { file: 'campus.html', lane: 'buzz', active: 'campus', lang: 'en' },
   { file: 'ai-local-buzz-bn.html', lane: 'buzz', active: 'home', lang: 'bn' },
   { file: 'campus-bn.html', lane: 'buzz', active: 'campus', lang: 'bn' },
+  // Business Growth is one page at growth.cosmik.work, with its own nav, footer
+  // and structured data, and no link to the other lanes.
+  { file: 'growth.html', lane: 'growth', active: 'home' },
   { file: 'about.html', active: 'about' },
   { file: 'said.html', active: 'none' },
   { file: 'shipped.html', active: 'none' },
@@ -217,7 +224,7 @@ function renderPersonLd() {
         url: `${SITE}/`,
         image: `${SITE}/img/soumik-portrait.jpg`,
         jobTitle: ['AI Trainer', 'AI RevOps Engineer'],
-        description: 'AI trainer and builder based in Kolkata. Founder of CosmikWork, a one-person firm that runs in-person AI bootcamps for companies and takes small local businesses online with AI. AI RevOps Engineer at Floatbot. Works across Claude, OpenAI, Gemini and GitHub Copilot. Ex-Accenture, CampK12, Teach For India.',
+        description: 'AI trainer and builder based in Kolkata. Founder of CosmikWork, a one-person firm that runs AI training for companies and universities and helps businesses of any size get online, win customers and save time. AI RevOps Engineer at Floatbot. Works across Claude, OpenAI, Gemini and GitHub Copilot. Ex-Accenture, CampK12, Teach For India.',
         worksFor: [{ '@type': 'Organization', name: 'Floatbot', url: 'https://floatbot.ai' }, { '@type': 'Organization', name: 'CosmikWork', url: 'https://cosmik.work' }],
         email: ['mailto:soumik@cosmik.work', 'mailto:soumik2808@gmail.com'],
         address: {
@@ -228,7 +235,7 @@ function renderPersonLd() {
         },
         homeLocation: { '@type': 'Place', name: 'Kolkata, West Bengal, India' },
         alumniOf: ['Accenture', 'CampK12', 'Teach For India'].map((name) => ({ '@type': 'Organization', name })),
-        knowsAbout: ['Corporate AI training', 'Generative AI', 'Claude', 'OpenAI', 'Gemini', 'GitHub Copilot', 'AI agents', 'AI workflow automation', 'Retrieval augmented generation', 'Model Context Protocol', 'Python', 'Websites for small local businesses'],
+        knowsAbout: ['Corporate AI training', 'Generative AI', 'Claude', 'OpenAI', 'Gemini', 'GitHub Copilot', 'AI agents', 'AI workflow automation', 'Retrieval augmented generation', 'Model Context Protocol', 'Python', 'Websites for small local businesses', 'Business growth systems'],
         sameAs: [
           'https://www.linkedin.com/in/soumikaispecialist/',
           'https://github.com/pymikofficial',
@@ -275,6 +282,40 @@ function renderBuzzLd() {
         email: 'mailto:soumik@cosmik.work',
         founder: { '@type': 'Person', name: 'Soumik Chatterjee' },
         areaServed: { '@type': 'City', name: 'Kolkata' },
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Kolkata',
+          addressRegion: 'West Bengal',
+          addressCountry: 'IN',
+        },
+      },
+    ],
+  };
+  return `<script type="application/ld+json">\n${JSON.stringify(ld, null, 2)}\n</script>`;
+}
+
+// The Business Growth page describes the firm and its founder, nothing else.
+function renderGrowthLd() {
+  const ld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': `${GROWTH_SITE}/#website`,
+        name: 'CosmikWork Business Growth',
+        url: `${GROWTH_SITE}/`,
+        inLanguage: 'en-GB',
+      },
+      {
+        '@type': 'ProfessionalService',
+        '@id': `${GROWTH_SITE}/#service`,
+        name: 'CosmikWork',
+        url: `${GROWTH_SITE}/`,
+        image: `${GROWTH_SITE}/img/og-growth.jpg`,
+        description: 'Websites, customer pipelines and time-saving systems for businesses of any size, built and run every month by Soumik Chatterjee.',
+        email: 'mailto:soumik@cosmik.work',
+        founder: { '@type': 'Person', name: 'Soumik Chatterjee' },
+        areaServed: 'Worldwide',
         address: {
           '@type': 'PostalAddress',
           addressLocality: 'Kolkata',
@@ -354,6 +395,7 @@ const SECTIONS = {
   TOOLSLD: renderToolsLd,
   PERSONLD: renderPersonLd,
   BUZZLD: renderBuzzLd,
+  GROWTHLD: renderGrowthLd,
   LIBRARY: renderLibrary,
   EXTENSIONS: renderExtensions,
 };
@@ -484,6 +526,22 @@ function replaceBetween(source, startMarker, endMarker, replacement) {
   }
 })();
 
+// ---- Business Growth lane guard ----
+// A business owner who opens growth.cosmik.work should see that lane only. A
+// link to anything but the page itself, the contact options or an outside site
+// stops the build.
+(function checkGrowthLinks() {
+  for (const page of PAGES.filter((p) => p.lane === 'growth')) {
+    const body = read(page.file).replace(/<!-- (NAV|FOOTER):START -->[\s\S]*?<!-- \1:END -->/g, '').split('<body>')[1];
+    for (const [, href] of (body + GROWTH_NAV_PARTIAL + GROWTH_FOOTER_PARTIAL).matchAll(/href="([^"]+)"/g)) {
+      if (href.startsWith('#') || href === '/') continue;
+      if (/^(mailto:soumik@cosmik\.work|tel:|https:\/\/wa\.me\/)/.test(href)) continue;
+      if (/^https:\/\//.test(href) && !/cosmik\.work/.test(href)) continue;
+      throw new Error(`${page.file} links to ${href}, which leads out of Business Growth`);
+    }
+  }
+})();
+
 // ---- security policy guard ----
 // _headers refuses inline styles and every inline script except the theme
 // script in each page head, which it allows by hash. A page that drifts from
@@ -511,10 +569,11 @@ for (const page of PAGES) {
   const before = fs.readFileSync(filePath, 'utf8');
 
   const buzz = page.lane === 'buzz';
-  const nav = (buzz ? fill(BUZZ_NAV_PARTIAL, buzzTokens(page)) : fill(NAV_PARTIAL, navTokens(page))).trim();
-  const footer = (buzz ? fill(BUZZ_FOOTER_PARTIAL, buzzTokens(page)) : fill(FOOTER_PARTIAL, { MAP_ATTRIB: page.mapAttrib ? MAP_ATTRIB : '' })).trim();
+  const growth = page.lane === 'growth';
+  const nav = (buzz ? fill(BUZZ_NAV_PARTIAL, buzzTokens(page)) : growth ? GROWTH_NAV_PARTIAL : fill(NAV_PARTIAL, navTokens(page))).trim();
+  const footer = (buzz ? fill(BUZZ_FOOTER_PARTIAL, buzzTokens(page)) : growth ? GROWTH_FOOTER_PARTIAL : fill(FOOTER_PARTIAL, { MAP_ATTRIB: page.mapAttrib ? MAP_ATTRIB : '' })).trim();
 
-  const ldMarker = buzz ? 'BUZZLD' : 'PERSONLD';
+  const ldMarker = buzz ? 'BUZZLD' : growth ? 'GROWTHLD' : 'PERSONLD';
   if (!before.includes(`<!-- ${ldMarker}:START -->`)) throw new Error(`${page.file} is missing the <!-- ${ldMarker}:START/END --> markers`);
   let html = replaceBetween(before, '<!-- NAV:START -->', '<!-- NAV:END -->', nav);
   html = replaceBetween(html, '<!-- FOOTER:START -->', '<!-- FOOTER:END -->', footer);
