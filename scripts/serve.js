@@ -5,7 +5,7 @@
 // extensionless URLs resolve to .html files, and 301/200 rules in
 // _redirects are honored so the retired cosmik.work paths can be tested.
 // Rules that name a host run when the request carries that Host header, e.g.
-// curl -H 'Host: ailocalbuzz.cosmik.work' http://localhost:8080/bn
+// curl -H 'Host: growth.cosmik.work' http://localhost:8080/
 // Usage: node scripts/serve.js [port]   (default 8080)
 
 const http = require('http');

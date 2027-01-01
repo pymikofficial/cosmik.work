@@ -1,4 +1,5 @@
 """Builds assets/docs/soumik-chatterjee-cv.pdf, two pages. Run it with python3 scripts/cv.py"""
+import json
 import os
 import sys
 
@@ -18,6 +19,18 @@ W = A4[0] - LM - RM
 
 doc = SimpleDocTemplate(OUT, pagesize=A4, leftMargin=LM, rightMargin=RM, topMargin=30, bottomMargin=28,
                         title='Soumik Chatterjee CV', author='Soumik Chatterjee')
+
+# The businesses on the Business Growth page, from the same list the site uses,
+# so the count and the countries on the CV never drift from the page.
+BIZ = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'businesses.json'), encoding='utf-8'))['businesses']
+SHORT = {'United Kingdom': 'the UK', 'United States': 'the US'}
+BIZ_COUNTRIES = []
+for b in BIZ:
+    c = b['place'].split(', ')[-1]
+    c = SHORT.get(c, c)
+    if c not in BIZ_COUNTRIES:
+        BIZ_COUNTRIES.append(c)
+BIZ_WHERE = BIZ_COUNTRIES[0] if len(BIZ_COUNTRIES) == 1 else ', '.join(BIZ_COUNTRIES[:-1]) + ' and ' + BIZ_COUNTRIES[-1]
 
 HL1 = 'Corporate AI Trainer Who Builds | AI RevOps and GTM Engineer | Founder, CosmikWork'
 HL2 = 'Claude, OpenAI, Gemini and GitHub Copilot | 10+ years across software, operations and teaching'
@@ -118,7 +131,7 @@ role('Founder', 'Feb 2026 to present',
     '<b>AI Training</b>, in-person AI bootcamps for companies in India and abroad, also live online. Designed a curriculum of '
     '<b>12 hands-on labs in 4 levels</b>, from novice to expert, with Claude as the main tool. %s' % L('https://cosmik.work/ai-training'),
     '<b>Business Growth</b>, websites, customer pipelines and time-saving systems for businesses of any size. '
-    'AI Local Buzz is its Kolkata part, with <b>2 of 99</b> businesses so far. %s' % L('https://growth.cosmik.work'),
+    '<b>%d businesses</b> so far, in %s. %s' % (len(BIZ), BIZ_WHERE, L('https://growth.cosmik.work')),
     '<b>God Crew</b> (Toronto, 24/7 biohazard and trauma scene cleanup), AI Specialist, Growth Systems and Automation. '
     'Built the growth engine from scratch with Apollo.io, n8n and Claude Code. <b>9 pipeline systems</b> feed one live sales dashboard tracking '
     '<b>2,314 prospects across 924 companies and $1,471,100 CAD</b>, saving the founder <b>20 to 30 hours a month</b>, built within 90 days. '

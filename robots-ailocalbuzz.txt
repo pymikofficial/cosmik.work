@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://ailocalbuzz.cosmik.work/sitemap.xml
