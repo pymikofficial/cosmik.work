@@ -86,6 +86,12 @@ h1 { font: 400 clamp(2.1rem, 9.6vw, 2.75rem)/1.02 'Fraunces', Georgia, serif; le
 .act-save:hover { border-color: #B5452B; background: #B5452B; }
 .act-save svg { flex: none; width: 24px; height: 24px; fill: currentColor; }
 
+/* For the person who sees the card and wants one. WhatsApp opens with a line that says so. */
+.want { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; margin-top: 12px; padding: 12px; border-radius: 6px; background: var(--ink-2); color: var(--cream-2); font-size: 1rem; line-height: 1.4; text-decoration: none; }
+.want img { flex: none; width: 112px; height: auto; border-radius: 4px; }
+.want b { display: block; margin-bottom: 3px; color: var(--cream); font: 400 1.2rem/1.2 'Fraunces', Georgia, serif; }
+.want:hover b { color: var(--brick-bright); }
+
 .more { margin-top: 28px; border-top: 1px solid var(--line); }
 .more a { display: block; padding: 15px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
 .more b { display: block; font: 400 1.3rem/1.25 'Fraunces', Georgia, serif; }
