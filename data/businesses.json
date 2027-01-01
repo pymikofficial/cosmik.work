@@ -47,10 +47,10 @@
       "did": "Building its online training platform."
     },
     {
-      "id": "automation-company-usa",
-      "private": true,
+      "id": "360-automation-ai",
+      "name": "360 Automation AI",
       "kind": "Automation company",
-      "place": "United States",
+      "place": "Kansas City, United States",
       "status": "now",
       "since": "2026-12",
       "did": "Built and runs the outreach that finds business owners and starts sales conversations with them."
@@ -76,10 +76,10 @@
       "link": { "href": "https://trendy-family-salon.netlify.app/", "label": "Visit the website" }
     },
     {
-      "id": "highway-food-plaza",
-      "private": true,
+      "id": "food-express",
+      "name": "Food Express",
       "kind": "Highway food plaza",
-      "place": "West Bengal, India",
+      "place": "Durgapur Expressway, West Bengal, India",
       "status": "now",
       "since": "2026-12",
       "did": "Making one website for the whole plaza."

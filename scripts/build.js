@@ -603,9 +603,13 @@ for (const page of PAGES) {
   }
 
   // Business Growth does not use the word AI or the word local, in its own
-  // text or in a card stamped from data/businesses.json.
+  // text or in a card stamped from data/businesses.json. The one exception is
+  // a business's own name, which is shown the way the business writes it.
   if (growth) {
-    const text = html.split('<main')[1].split('</main>')[0].replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/g, ' ');
+    let text = html.split('<main')[1].split('</main>')[0].replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/g, ' ');
+    for (const b of BUSINESSES) {
+      if (b.name) text = text.split(esc(b.name)).join(' ');
+    }
     const hit = text.match(/\bAI\b|\blocal\b/i);
     if (hit) throw new Error(`${page.file} uses the word "${hit[0]}", which Business Growth leaves out. Check the page and data/businesses.json.`);
   }
