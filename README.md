@@ -59,7 +59,7 @@ Add one entry to `data/tools.json` (`name`, `date` as YYYY-MM-DD, `problem`, `li
 
 ## Share images
 
-Each lane page has its own 1200 by 630 share image in `img/`, named `og-home-v2.jpg`, `og-ai-training.jpg`, `og-growth.jpg`, `og-campus-v2.jpg` and `og-colleges-v2.jpg`. Remake them when a headline changes. `/card` has `og-card.jpg`, the preview of the steel card itself, so a shared link shows the card. Put a real photo in its place when the first card arrives.
+Each lane page has its own 1200 by 630 share image in `img/`, named `og-home-v2.jpg`, `og-ai-training.jpg`, `og-growth.jpg`, `og-campus-v2.jpg` and `og-colleges-v2.jpg`. Remake them when a headline changes. `/card` has `og-card.jpg`, a picture of the steel card, so a shared link shows the card.
 
 ## Security policy
 
