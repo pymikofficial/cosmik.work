@@ -36,6 +36,25 @@ https://ailocalbuzz.cosmik.work/ai-local-buzz/bn       https://ailocalbuzz.cosmi
 https://ailocalbuzz.cosmik.work/schools        https://ailocalbuzz.cosmik.work/campus     301!
 https://ailocalbuzz.cosmik.work/*              https://ailocalbuzz.cosmik.work/           302!
 
+# The college lane lives at colleges.cosmik.work, served from this same project.
+# Only its own pages answer there, so a visitor is not led into the other lanes.
+https://colleges.cosmik.work/css/*          /css/:splat                      200!
+https://colleges.cosmik.work/js/*           /js/:splat                       200!
+https://colleges.cosmik.work/img/*          /img/:splat                      200!
+https://colleges.cosmik.work/fonts/*        /fonts/:splat                    200!
+https://colleges.cosmik.work/favicon.ico    /favicon.ico                     200!
+https://colleges.cosmik.work/.well-known/*  /.well-known/:splat              200!
+https://colleges.cosmik.work/assets/docs/ai-ml-programme-soumik-chatterjee.pdf  /assets/docs/ai-ml-programme-soumik-chatterjee.pdf  200!
+https://colleges.cosmik.work/robots.txt     /robots-colleges.txt             200!
+https://colleges.cosmik.work/sitemap.xml    /sitemap-colleges.xml            200!
+https://colleges.cosmik.work/               /colleges.html                   200!
+https://colleges.cosmik.work/krm            /krm.html                        200!
+https://colleges.cosmik.work/*              https://colleges.cosmik.work/    302!
+https://cosmik.work/colleges                https://colleges.cosmik.work/    301!
+https://cosmik.work/colleges.html           https://colleges.cosmik.work/    301!
+https://cosmik.work/krm                     https://colleges.cosmik.work/krm 301!
+https://cosmik.work/krm.html                https://colleges.cosmik.work/krm 301!
+
 # The old addresses on cosmik.work lead to the same pages. These name the host,
 # so a deploy preview still shows the pages at /ai-local-buzz and /campus.
 https://cosmik.work/ai-local-buzz/kolkata      https://ailocalbuzz.cosmik.work/kolkata    301!
@@ -89,6 +108,8 @@ https://workflows.cosmik.work/*   https://cosmik.work/#contact   301!
 /growth-log   /workflow-log   301
 /said         /said.html         200
 /colleges     /colleges.html     200
+/krm          /krm.html          200
+/krm.html     /krm               301!
 /colleges.html  /colleges        301!
 /campus       /campus.html       200
 /campus/bn    /campus-bn.html    200

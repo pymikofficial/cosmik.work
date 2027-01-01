@@ -466,6 +466,24 @@ function replaceBetween(source, startMarker, endMarker, replacement) {
   if (ids.join() !== want.join()) throw new Error(`data/local-buzz.json lists ${want.join(', ')} but ai-local-buzz-kolkata.html has ${ids.join(', ')}. Keep both in the same order.`);
 })();
 
+// ---- college lane guard ----
+// The college pages live at colleges.cosmik.work and are written as whole
+// pages, with no stamped nav or footer. A visitor there should not be led into
+// the other lanes, so a link to anything but these pages, their PDF, the
+// contact options or an outside site stops the build.
+(function checkCollegeLinks() {
+  const OWN = new Set(['/', '/krm']);
+  for (const file of ['colleges.html', 'krm.html']) {
+    const body = read(file).split('<body>')[1];
+    for (const [, href] of body.matchAll(/href="([^"]+)"/g)) {
+      if (href.startsWith('#') || OWN.has(href.split('#')[0]) || href.startsWith('/assets/docs/ai-ml-programme')) continue;
+      if (/^(mailto:soumik@cosmik\.work|https:\/\/wa\.me\/)/.test(href)) continue;
+      if (/^https:\/\//.test(href) && !/cosmik\.work/.test(href)) continue;
+      throw new Error(`${file} links to ${href}, which leads out of the college lane`);
+    }
+  }
+})();
+
 // ---- security policy guard ----
 // _headers refuses inline styles and every inline script except the theme
 // script in each page head, which it allows by hash. A page that drifts from

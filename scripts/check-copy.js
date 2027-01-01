@@ -25,7 +25,7 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const FILES = [
-  'index.html', 'ai-training.html', 'ai-local-buzz.html', 'ai-local-buzz-kolkata.html', 'campus.html', 'colleges.html', 'ai-local-buzz-bn.html', 'campus-bn.html',
+  'index.html', 'ai-training.html', 'ai-local-buzz.html', 'ai-local-buzz-kolkata.html', 'campus.html', 'colleges.html', 'krm.html', 'ai-local-buzz-bn.html', 'campus-bn.html',
   'about.html', 'said.html', 'shipped.html', 'workflow-log.html', 'god-crew.html',
   'privacy-virtual-background.html', '404.html', 'partials/nav.html', 'partials/footer.html', 'partials/nav-buzz.html', 'partials/footer-buzz.html',
   'data/tools.json', 'data/metrics.json', 'data/library.json', 'llms.txt', 'robots.txt', 'sitemap.xml',
@@ -46,7 +46,9 @@ const PHONE_ALLOWED = new Map([
   ['campus.html', { number: PHONE_NUMBER, sections: [/<section id="contact"[\s\S]*?<\/section>/] }],
   ['ai-local-buzz-bn.html', { number: PHONE_NUMBER, sections: [/<!-- NAV:START -->[\s\S]*?<!-- NAV:END -->/, /<!-- HERO -->[\s\S]*?<\/section>/, /<section id="contact"[\s\S]*?<\/section>/] }],
   ['campus-bn.html', { number: PHONE_NUMBER, sections: [/<section id="contact"[\s\S]*?<\/section>/] }],
-  ['colleges.html', { number: PHONE_NUMBER, sections: [/<section id="contact"[\s\S]*?<\/section>/] }],
+  // The college lane pages open WhatsApp from the top bar and from their contact part.
+  ['colleges.html', { number: PHONE_NUMBER, sections: [/<!-- NAV:START -->[\s\S]*?<!-- NAV:END -->/, /<section class="b" id="contact"[\s\S]*?<\/section>/] }],
+  ['krm.html', { number: PHONE_NUMBER, sections: [/<!-- NAV:START -->[\s\S]*?<!-- NAV:END -->/, /<section class="b" id="contact"[\s\S]*?<\/section>/] }],
 ]);
 // Retired numbers, blocked in every tracked text file. This file is skipped.
 const PHONE_BLOCKED = ['8240238610'];
