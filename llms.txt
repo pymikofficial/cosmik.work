@@ -1,8 +1,8 @@
 # Soumik Chatterjee
 
-> Soumik Chatterjee is an AI trainer who builds, based in Kolkata. Through CosmikWork, his one-person firm, he runs in-person AI bootcamps for companies in India and abroad, and takes small local businesses online with AI under the name AI Local Buzz. He is also an AI RevOps Engineer at Floatbot.
+> Soumik Chatterjee is an AI trainer who builds, based in Kolkata. Through CosmikWork, his one-person firm, he runs AI training for companies and universities in India and abroad, and helps businesses of any size get online, win customers and save time under the name Business Growth. He is also an AI RevOps Engineer at Floatbot.
 
-CosmikWork has two lanes. AI Training is in-person AI bootcamps for companies, at the company's own office in India or abroad, with travel, stay and food covered by the host company. Live online sessions are available too. The curriculum is 12 hands-on labs of 3 hours each in four levels, from novice to expert, with Claude as the main tool and ChatGPT, Microsoft Copilot or Gemini where the company already uses one. It is taught in English, Bengali or Hindi. AI Local Buzz takes tea stalls, salons and small shops online with AI, one at a time. Soumik builds each website with Claude, sorts out the Google listing, sets up the social pages and keeps them up to date. It has its own address, https://ailocalbuzz.cosmik.work/. The count is 2 of 99 businesses in Kolkata so far, and the plan is to add more cities as his bootcamps travel. For schools and colleges he builds and runs the website, Google listing and social pages of the campus, and engineering colleges can add AI training for students and faculty.
+CosmikWork has two lanes. AI Training is in-person AI bootcamps for companies and programmes for colleges and universities, at the host's own office or campus in India or abroad, with travel, stay and food covered by the host. Live online sessions are available too. The curriculum is 12 hands-on labs of 3 hours each in four levels, from novice to expert, with Claude as the main tool and ChatGPT, Microsoft Copilot or Gemini where the company already uses one. It is taught in English, Bengali or Hindi. Business Growth is for businesses of any size, in any country, for a fixed monthly fee. It has three parts, a website, Google listing and social pages that are looked after every month, customer pipelines that find the right buyers and book calls, and time-saving systems for the work a team repeats every week. It has its own address, https://growth.cosmik.work/. AI Local Buzz is the part of it for tea stalls, salons and small shops in Kolkata, taken online with AI, one at a time. Soumik builds each website with Claude, sorts out the Google listing, sets up the social pages and keeps them up to date. AI Local Buzz has its own address, https://ailocalbuzz.cosmik.work/. The count is 2 of 99 businesses in Kolkata so far, and the plan is to add more cities as his bootcamps travel. For schools and colleges he builds and runs the website, Google listing and social pages of the campus, and engineering colleges can add AI training for students and faculty.
 
 The plan is for each lane to feed the other. When a company hosts a bootcamp in its city, Soumik also helps one local business there go online.
 
@@ -25,8 +25,9 @@ The plan is for each lane to feed the other. When a company hosts a bootcamp in 
 
 ## Pages
 
-- [Home](https://cosmik.work/): one line on Soumik, two doors to AI Training and AI Local Buzz, and contact details
+- [Home](https://cosmik.work/): one line on Soumik, two doors to AI Training and Business Growth, and contact details
 - [AI Training](https://cosmik.work/ai-training): in-person AI bootcamps for companies, the 12 hands-on labs, formats, teaching record and FAQ
+- [Business Growth](https://growth.cosmik.work/): get online, get customers and save time, with results so far and how the work runs
 - [AI Local Buzz](https://ailocalbuzz.cosmik.work/): the idea, the count, the places and how an owner can join
 - [AI Local Buzz, Kolkata](https://ailocalbuzz.cosmik.work/kolkata): the Kolkata businesses so far, each with before, what was built, how AI helped and now
 - [Schools and colleges](https://ailocalbuzz.cosmik.work/campus): website, Google listing and social pages for a campus, built and looked after with AI
