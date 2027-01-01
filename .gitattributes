@@ -3,5 +3,6 @@
 * text=auto eol=lf
 *.png binary
 *.pdf binary
-# A contact file needs Windows line ends, as the vCard standard asks.
-*.vcf text eol=crlf
+# A contact file needs Windows line ends, as the vCard standard asks, so it is
+# stored exactly as written and never converted.
+*.vcf -text
