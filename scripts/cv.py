@@ -94,7 +94,7 @@ S.append(Paragraph('Kolkata, India | soumik2808@gmail.com | +91 84202 70119<br/>
 section('SUMMARY')
 S.append(Paragraph(
     'AI trainer who builds, with 10+ years across software engineering at Accenture, client operations, recruiting and teaching. '
-    'Through CosmikWork, his one-person firm, he offers in-person AI bootcamps for companies and takes small local businesses online with AI. '
+    'Through CosmikWork, his one-person firm, he runs AI training for companies and universities and helps businesses of any size get online, win customers and save time. '
     'Full time, he owns tools, automation and RevOps at Floatbot, so he teaches what he builds every day. '
     'Recent results include a <b>9-system growth engine</b> tracking a <b>$1.47M CAD pipeline</b> and saving the founder <b>20 to 30 hours a month</b>, '
     '<b>TriageOps</b> with <b>896 automated tests</b>, <b>14 live tools</b>, <b>90%+ client retention</b> for 3 years at CampK12 while recruiting, '
@@ -117,8 +117,8 @@ role('Founder', 'Feb 2026 to present',
      'CosmikWork (Udyam-registered one-person firm) | Kolkata, with clients worldwide | https://cosmik.work', [
     '<b>AI Training</b>, in-person AI bootcamps for companies in India and abroad, also live online. Designed a curriculum of '
     '<b>12 hands-on labs in 4 levels</b>, from novice to expert, with Claude as the main tool. %s' % L('https://cosmik.work/ai-training'),
-    '<b>AI Local Buzz</b>, small local businesses going online with AI. <b>2 of 99</b> Kolkata businesses so far, a tea stall and a '
-    'family salon. %s' % L('https://cosmik.work/ai-local-buzz'),
+    '<b>Business Growth</b>, websites, customer pipelines and time-saving systems for businesses of any size. '
+    'AI Local Buzz is its Kolkata part, with <b>2 of 99</b> businesses so far. %s' % L('https://growth.cosmik.work'),
     '<b>God Crew</b> (Toronto, 24/7 biohazard and trauma scene cleanup), AI Specialist, Growth Systems and Automation. '
     'Built the growth engine from scratch with Apollo.io, n8n and Claude Code. <b>9 pipeline systems</b> feed one live sales dashboard tracking '
     '<b>2,314 prospects across 924 companies and $1,471,100 CAD</b>, saving the founder <b>20 to 30 hours a month</b>, built within 90 days. '
