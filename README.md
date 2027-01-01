@@ -13,7 +13,7 @@ The site has two lanes and nothing else is sold on it. Only the AI Local Buzz pa
 - `https://ailocalbuzz.cosmik.work/` (`ai-local-buzz.html`). What a shop gets, what it costs, what the owner does and how to start, then the shops already online and the part for schools and colleges.
 - `https://ailocalbuzz.cosmik.work/kolkata` (`ai-local-buzz-kolkata.html`). The Kolkata businesses, each with before, what was built, how AI helped and now.
 - `https://ailocalbuzz.cosmik.work/campus` (`campus.html`). Schools and colleges, under AI Local Buzz. What Soumik looks after, the trust promises, the two plans with no amounts, and contact. A school or college is never described as a business on any page. `/schools` redirects here. Training for engineering colleges is mentioned here in words, with no link.
-- `/colleges` (`colleges.html`). The standalone AI training outline for colleges, linked from `/ai-training`. It has its own stylesheet, `css/colleges.css`, and is not stamped by `scripts/build.js`.
+- `https://colleges.cosmik.work/` (`colleges.html`) and `https://colleges.cosmik.work/krm` (`krm.html`). The college lane, at its own address. The first page carries the 20 day, 100 hour AI and ML programme and the shorter Claude and OpenAI formats. The second is one proposal page, kept out of search. Both are whole pages in the notebook look, with `css/notebook.css` and `js/programme.js`. `scripts/build.js` does not stamp them and only checks that they link to nothing outside the lane.
 
 The nav is AI Training, AI Local Buzz, About, Contact and CV. Schools and colleges, Testimonials, Tools and the God Crew case study stay live and are linked from the footer. Each lane page ends with its own `#contact` section, so its Contact links stay on the page. On every other page they go to `/#contact`. That is set per page with `ownContact` in `scripts/build.js`. The AI Local Buzz pages have a nav of their own. Dark is the default theme, and the toggle keeps a visitor's choice of light. `_redirects` sends /contact, /contact.html and the retired workflows paths to `/#contact`. The privacy page keeps its address, the Chrome Web Store links to it.
 
@@ -56,7 +56,7 @@ Add one entry to `data/tools.json` (`name`, `date` as YYYY-MM-DD, `problem`, `li
 
 ## Share images
 
-Each lane page has its own 1200 by 630 share image in `img/`, named `og-home.jpg`, `og-ai-training.jpg`, `og-ai-local-buzz-v2.jpg`, `og-ai-local-buzz-kolkata.jpg`, `og-campus.jpg` and `og-colleges.jpg`. Remake them when a headline or the count changes.
+Each lane page has its own 1200 by 630 share image in `img/`, named `og-home.jpg`, `og-ai-training.jpg`, `og-ai-local-buzz-v2.jpg`, `og-ai-local-buzz-kolkata.jpg`, `og-campus.jpg` and `og-colleges-v2.jpg`. Remake them when a headline or the count changes.
 
 ## Security policy
 
