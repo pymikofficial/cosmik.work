@@ -114,7 +114,7 @@ details.wk[open] .dl{visibility:hidden;height:0;overflow:hidden}
 .iq{font-size:16px;margin:0 0 6px;max-width:46em}.iq span{color:var(--soft)}
 .clist+.note{margin-top:24px}
 
-.tt{display:grid;grid-template-columns:20.8fr 20.8fr 16.7fr 29.2fr 12.5fr;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden;background:#fff}
+.tt{display:grid;grid-template-columns:20fr 22fr 13fr 29fr 16fr;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden;background:#fff}
 .tt div{padding:14px 14px 16px;border-left:1px solid var(--line)}.tt div:first-child{border-left:0}
 .tt b{display:block;font:700 24px/1.2 var(--head);color:var(--ink);font-variant-numeric:tabular-nums}
 .tt span{font-size:15.5px;line-height:1.35;display:block}
@@ -170,3 +170,30 @@ section.b.t34{padding-top:34px}
 @media(max-width:620px){.lv{grid-template-columns:34px minmax(0,1fr);gap:8px 12px;padding:18px 0}.lv .tl{grid-column:2}}
 @media print{.lv{break-inside:avoid}}
 
+/* Universities page, the paper picker, the two sizes, the reasons, the steps and the quote */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:8px 15px;border:1.5px solid #b9b19c;border-radius:22px;background:var(--sheet);font:600 16px/1.2 var(--body);color:var(--ink);cursor:pointer}
+.chips button:hover{border-color:var(--brick);color:var(--brick)}
+.chips button[aria-pressed=true]{background:var(--brick);border-color:var(--brick);color:#fff}
+.labcap{min-height:212px;padding:16px 18px 18px}
+.labcap .k{display:block;font:600 15px/1.3 var(--body);color:var(--brick);margin:0 0 4px}
+.labcap b{display:block;font:600 21px/1.3 var(--head);margin:0 0 16px}.labcap b:last-child{margin:0}
+.sizes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.sz{background:#fff;border:1.5px solid var(--ink);border-radius:10px;padding:22px 22px 14px}
+.sz .hrs{font:700 54px/1 var(--head);color:var(--brick);margin:0;font-variant-numeric:tabular-nums}.sz .hrs small{font:600 19px var(--body);color:var(--soft)}
+.sz h3{font-size:25px;margin:12px 0 8px}
+.sz ul{list-style:none;margin:0;padding:0}
+.sz li{padding:10px 0 10px 24px;border-top:1px solid var(--line);position:relative;font-size:16px;line-height:1.5}
+.sz li::before{content:"";position:absolute;left:0;top:17px;width:11px;height:11px;border-radius:2px;background:var(--brick)}
+.sizes+.note{margin-top:24px}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}.why>div{border-top:1.5px solid var(--ink);padding:18px 0 0}.why h3{font-size:23px;margin:0 0 8px}.why p{margin:0;color:var(--soft)}
+.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;border-top:1.5px solid var(--ink)}
+.steps li{counter-increment:s;padding:20px 0 0}
+.steps li::before{content:counter(s);display:block;font:700 40px/1 var(--head);color:var(--brick);margin:0 0 10px}
+.steps b{display:block;font:600 21px/1.3 var(--head);margin:0 0 6px}.steps span{color:var(--soft)}
+.h3b.first{margin-top:6px}
+.les>.dn:first-child{margin-bottom:0}.les>.dn+.day{border-top:0;padding-top:2px}
+.qt{margin:0;padding:18px 20px;background:#fff;border:1.5px solid #cbbf9f;border-radius:10px;max-width:46em}
+.qt p{margin:0 0 8px;font-size:17px;line-height:1.55}.qt footer{border:0;background:none;padding:0;font-size:15.5px;color:var(--soft)}
+@media(max-width:860px){.sizes,.steps,.why{grid-template-columns:minmax(0,1fr)}.why{gap:22px}.steps{gap:0}.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 10px;padding:16px 0;border-bottom:1px solid var(--line)}.steps li::before{grid-row:span 2;font-size:34px;margin:0}.labcap{min-height:0}}
+@media print{.sz,.steps li,.why>div,.qt{break-inside:avoid}.sizes{gap:14px}}

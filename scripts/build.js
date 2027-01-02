@@ -545,16 +545,16 @@ function replaceBetween(source, startMarker, endMarker, replacement) {
 })();
 
 // ---- college lane guard ----
-// The college pages live at colleges.cosmik.work and are written as whole
-// pages, with no stamped nav or footer. A visitor there should not be led into
-// the other lanes, so a link to anything but these pages, their PDF, the
-// contact options or an outside site stops the build.
+// The college page lives at colleges.cosmik.work and is written as a whole
+// page, with no stamped nav or footer. A visitor there should not be led into
+// the other lanes, so a link to anything but the page itself, the contact
+// options or an outside site stops the build.
 (function checkCollegeLinks() {
-  const OWN = new Set(['/', '/krm']);
-  for (const file of ['colleges.html', 'krm.html']) {
+  const OWN = new Set(['/']);
+  for (const file of ['colleges.html']) {
     const body = read(file).split('<body>')[1];
     for (const [, href] of body.matchAll(/href="([^"]+)"/g)) {
-      if (href.startsWith('#') || OWN.has(href.split('#')[0]) || href.startsWith('/assets/docs/ai-ml-programme')) continue;
+      if (href.startsWith('#') || OWN.has(href.split('#')[0])) continue;
       if (/^(mailto:soumik@cosmik\.work|https:\/\/wa\.me\/)/.test(href)) continue;
       if (/^https:\/\//.test(href) && !/cosmik\.work/.test(href)) continue;
       throw new Error(`${file} links to ${href}, which leads out of the college lane`);

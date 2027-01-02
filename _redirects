@@ -31,16 +31,16 @@ https://colleges.cosmik.work/img/*          /img/:splat                      200
 https://colleges.cosmik.work/fonts/*        /fonts/:splat                    200!
 https://colleges.cosmik.work/favicon.ico    /favicon.ico                     200!
 https://colleges.cosmik.work/.well-known/*  /.well-known/:splat              200!
-https://colleges.cosmik.work/assets/docs/ai-ml-programme-soumik-chatterjee.pdf  /assets/docs/ai-ml-programme-soumik-chatterjee.pdf  200!
 https://colleges.cosmik.work/robots.txt     /robots-colleges.txt             200!
 https://colleges.cosmik.work/sitemap.xml    /sitemap-colleges.xml            200!
 https://colleges.cosmik.work/               /colleges.html                   200!
-https://colleges.cosmik.work/krm            /krm.html                        200!
 https://colleges.cosmik.work/*              https://colleges.cosmik.work/    302!
 https://cosmik.work/colleges                https://colleges.cosmik.work/    301!
 https://cosmik.work/colleges.html           https://colleges.cosmik.work/    301!
-https://cosmik.work/krm                     https://colleges.cosmik.work/krm 301!
-https://cosmik.work/krm.html                https://colleges.cosmik.work/krm 301!
+# The one-time proposal page and the programme PDF are retired.
+https://cosmik.work/krm                     https://colleges.cosmik.work/    302!
+https://cosmik.work/krm.html                https://colleges.cosmik.work/    302!
+https://cosmik.work/assets/docs/ai-ml-programme-soumik-chatterjee.pdf  https://colleges.cosmik.work/  302!
 
 # Business Growth, the lane for businesses of any size, lives at
 # growth.cosmik.work, served from this same project. Only its own page answers
@@ -107,8 +107,6 @@ https://workflows.cosmik.work/*   https://cosmik.work/#contact   301!
 /colleges     /colleges.html     200
 /growth       /growth.html       200
 /growth.html  /growth            301!
-/krm          /krm.html          200
-/krm.html     /krm               301!
 /colleges.html  /colleges        301!
 # The page for schools and colleges, in English and Bengali.
 /campus       /campus.html       200
