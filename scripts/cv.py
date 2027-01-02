@@ -128,7 +128,7 @@ role('AI RevOps Engineer', 'Dec 2026 to present',
 
 role('Founder', 'Feb 2026 to present',
      'CosmikWork (Udyam-registered one-person firm) | Kolkata, with clients worldwide | https://cosmik.work', [
-    '<b>AI Training</b>, in-person AI bootcamps for companies in India and abroad, also live online. Designed a curriculum of '
+    '<b>AI in the Room</b>, AI training in person only, for companies and colleges in India and abroad. Designed a curriculum of '
     '<b>12 hands-on labs in 4 levels</b>, from novice to expert, with Claude as the main tool. %s' % L('https://cosmik.work/ai-training'),
     '<b>Business Growth</b>, websites, customer pipelines and time-saving systems for businesses of any size. '
     '<b>%d businesses</b> so far, in %s. %s' % (len(BIZ), BIZ_WHERE, L('https://growth.cosmik.work')),
