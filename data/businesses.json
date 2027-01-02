@@ -33,16 +33,6 @@
       "link": { "href": "https://trendy-family-salon.netlify.app/", "label": "Visit the website" }
     },
     {
-      "id": "jogadar-chayer-dokan",
-      "name": "Jogadar Chayer Dokan",
-      "kind": "Tea stall",
-      "place": "Kolkata, India",
-      "status": "now",
-      "since": "2026-12",
-      "did": "Made its website in Bengali and English. Google Maps said the stall was permanently closed, and now shows it open.",
-      "link": { "href": "https://jogadar-chayer-dokan.netlify.app/", "label": "Visit the website" }
-    },
-    {
       "id": "360-automation-ai",
       "name": "360 Automation AI",
       "kind": "Automation company",
@@ -60,6 +50,16 @@
       "since": "2026-11",
       "did": "Building its online training platform. Designed its steel visiting card.",
       "pic": { "src": "card-transcend", "alt": "Steel visiting card for Transcend, front and back. The front is navy with five rising arrows, the back has a QR code." }
+    },
+    {
+      "id": "jogadar-chayer-dokan",
+      "name": "Jogadar Chayer Dokan",
+      "kind": "Tea stall",
+      "place": "Kolkata, India",
+      "status": "done",
+      "when": "2026 to 2027",
+      "did": "Got it back on Google Maps as open, after the map had said it was permanently closed. Made its website in Bengali and English.",
+      "link": { "href": "https://jogadar-chayer-dokan.netlify.app/", "label": "Visit the website" }
     },
     {
       "id": "god-crew",
