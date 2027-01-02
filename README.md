@@ -31,9 +31,9 @@ Every business Soumik works with or has worked with is one entry in `data/busine
 
 An entry can show one picture, open to see without a click, such as the steel visiting card made for that business. `pic` in the entry names two files in `/img`, `<src>-640.webp` and `<src>-1200.webp`, both 3 wide to 2 high, and an `alt` that says what the picture shows. A picture on this site leaves out an owner's name and number unless the owner has already put them on a public page.
 
-1. Add the business at the end of `businesses`, since the list is kept in the order the work started.
+1. Add the business at the top of `businesses`. The ones he works with now come first, newest on top, and the finished ones come after them. The build stops if a finished one stands above a running one.
 2. Fill in `id`, `name`, `kind` (what the business is, in two or three plain words), `place` and `did` (one or two short sentences on the work). Add `facts` where there are figures, each with `n` for the figure and `t` for what it counts, and `link` where there is a public page to show.
-3. Set `status` to `now` while the work is going on, with `since` as the month it started, written as `YYYY-MM`. When the work ends, change `status` to `done` and replace `since` with `when`, the year.
+3. Set `status` to `now` while the work is going on, with `since` as the month it started, written as `YYYY-MM`. When the work ends, change `status` to `done`, replace `since` with `when`, the year, and move the entry below the ones still running.
 4. A business that has not agreed to be named gets `"private": true` and no `name`. Its card then shows what it is and where. This repo is public, so such a name stays out of every file here.
 5. Run `npm run build`, then `python3 scripts/cv.py` so the CV carries the new count, and push.
 

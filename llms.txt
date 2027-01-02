@@ -20,11 +20,11 @@ The plan is for each lane to feed the other. When a company hosts a bootcamp in 
 
 ## Business Growth, some of the businesses
 
+- Curry Patta, a dosa and tea shop in Behala, Kolkata. Website in English, Bengali and Hindi at https://curry-patta-behala.netlify.app/
+- Trendy Family Salon, a family salon near South City Mall, Kolkata. Website with the services menu and WhatsApp booking at https://trendy-family-salon.netlify.app/
+- Jogadar Chayer Dokan, a tea stall by the 14 No. bus stand in Behala, Kolkata, over seventy years old. Website in Bengali and English at https://jogadar-chayer-dokan.netlify.app/
 - God Crew, an emergency cleanup company in Toronto. Nine pipelines feeding one live sales dashboard, with 60+ qualified calls booked a month. Case study at https://cosmik.work/god-crew
 - Navgurukul Foundation, an education nonprofit in India. A placement drive that reached 2,093 companies and signed 31 hiring partners against a target of 25.
-- Jogadar Chayer Dokan, a tea stall by the 14 No. bus stand in Behala, Kolkata, over seventy years old. Website in Bengali and English at https://jogadar-chayer-dokan.netlify.app/
-- Trendy Family Salon, a family salon near South City Mall, Kolkata. Website with the services menu and WhatsApp booking at https://trendy-family-salon.netlify.app/
-- Curry Patta, a dosa and tea shop in Behala, Kolkata. Website in English, Bengali and Hindi at https://curry-patta-behala.netlify.app/
 
 ## Pages
 

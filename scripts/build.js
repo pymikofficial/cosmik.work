@@ -87,7 +87,8 @@ validate(LIBRARY, ['name', 'tag', 'desc', 'link', 'date'], 'data/library.json');
 
 // ---- businesses ----
 // data/businesses.json is the one list of every business Soumik works with or
-// has worked with, kept in the order the work started. "status" is "now"
+// has worked with. The ones he works with now come first, newest on top, and
+// the finished ones come after them. "status" is "now"
 // (with "since", the month the work started, as YYYY-MM) or "done" (with
 // "when", the year or years). A business that has not agreed to be named has
 // "private": true and no "name", and its card shows what it is and where.
@@ -122,6 +123,12 @@ BUSINESSES.forEach((b, i) => {
   });
 });
 if (new Set(BUSINESSES.map((b) => b.id)).size !== BUSINESSES.length) throw new Error('data/businesses.json has the same id twice');
+BUSINESSES.forEach((b, i) => {
+  const above = BUSINESSES[i - 1];
+  if (!above || b.status !== 'now') return;
+  if (above.status === 'done') throw new Error(`data/businesses.json puts ${above.id}, which is finished, above ${b.id}. The ones he works with now come first`);
+  if (above.since < b.since) throw new Error(`data/businesses.json puts ${above.id} above ${b.id}, which started later. The newest work comes first`);
+});
 
 // Eras for the homepage chip rows, in display order. A tool whose "era" is
 // missing lands in the last group, Process and SOPs.

@@ -26,8 +26,8 @@
 }
 @media (prefers-reduced-motion: reduce) { .step a { transition: none; } }
 
-/* Businesses. One card for each, on a line that runs down the left in the
-   order the work started. The number sits on the line, and it is filled when
+/* Businesses. One card for each, on a line that runs down the left. The
+   ones he works with now come first. The number sits on the line, and it is filled when
    the work is going on now. The words on the card say the same thing. */
 .biz-line { list-style: none; margin: 30px 0 0; padding: 0; counter-reset: biz; max-width: 1040px; }
 .biz-item { position: relative; counter-increment: biz; padding: 0 0 16px 54px; scroll-margin-top: calc(var(--nav-h) + 12px); }

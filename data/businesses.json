@@ -1,6 +1,67 @@
 {
   "businesses": [
     {
+      "id": "curry-patta",
+      "name": "Curry Patta",
+      "kind": "Dosa and tea shop",
+      "place": "Kolkata, India",
+      "status": "now",
+      "since": "2027-01",
+      "did": "Made its website in English, Bengali and Hindi, with its tea and its dosa side by side. Designed its steel visiting card, which opens the menu, the map and WhatsApp when someone scans it.",
+      "pic": { "src": "card-curry-patta", "alt": "Steel visiting card for Curry Patta, front and back. The front has a clay cup of hot tea, the back has a QR code." },
+      "link": { "href": "https://curry-patta-behala.netlify.app/", "label": "Visit the website" }
+    },
+    {
+      "id": "food-express",
+      "name": "Food Express",
+      "kind": "Highway food plaza",
+      "place": "Durgapur Expressway, West Bengal, India",
+      "status": "now",
+      "since": "2026-12",
+      "did": "Making one website for the whole plaza. Designed its steel visiting card, with a road on the front and a highway sign on the back.",
+      "pic": { "src": "card-food-express-v2", "alt": "Steel visiting card for Food Express, front and back. The front has the logo above a road with a yellow line, the back looks like a green highway sign with a QR code." }
+    },
+    {
+      "id": "trendy-family-salon",
+      "name": "Trendy Family Salon",
+      "kind": "Family salon",
+      "place": "Kolkata, India",
+      "status": "now",
+      "since": "2026-12",
+      "did": "Made its website with the price of every service. Customers book on WhatsApp from it. Designed its steel visiting card, which opens the prices, photos and booking when someone scans it.",
+      "pic": { "src": "card-trendy-family-salon-v2", "alt": "Steel visiting card for Trendy Family Salon, front and back, black with gold letters. The front has a pair of scissors in steel, the back has a QR code." },
+      "link": { "href": "https://trendy-family-salon.netlify.app/", "label": "Visit the website" }
+    },
+    {
+      "id": "jogadar-chayer-dokan",
+      "name": "Jogadar Chayer Dokan",
+      "kind": "Tea stall",
+      "place": "Kolkata, India",
+      "status": "now",
+      "since": "2026-12",
+      "did": "Made its website in Bengali and English. Google Maps said the stall was permanently closed, and now shows it open.",
+      "link": { "href": "https://jogadar-chayer-dokan.netlify.app/", "label": "Visit the website" }
+    },
+    {
+      "id": "360-automation-ai",
+      "name": "360 Automation AI",
+      "kind": "Automation company",
+      "place": "Kansas City, United States",
+      "status": "now",
+      "since": "2026-12",
+      "did": "Built and runs the outreach that finds business owners and starts sales conversations with them."
+    },
+    {
+      "id": "transcend",
+      "name": "Transcend",
+      "kind": "Sales training company",
+      "place": "India",
+      "status": "now",
+      "since": "2026-11",
+      "did": "Building its online training platform. Designed its steel visiting card.",
+      "pic": { "src": "card-transcend", "alt": "Steel visiting card for Transcend, front and back. The front is navy with five rising arrows, the back has a QR code." }
+    },
+    {
       "id": "god-crew",
       "name": "God Crew",
       "kind": "Emergency cleanup company",
@@ -36,67 +97,6 @@
       "status": "done",
       "when": "2026",
       "did": "Designed how the company signs partner centres across India, with a plan to reach 1,000 of them."
-    },
-    {
-      "id": "transcend",
-      "name": "Transcend",
-      "kind": "Sales training company",
-      "place": "India",
-      "status": "now",
-      "since": "2026-11",
-      "did": "Building its online training platform. Designed its steel visiting card.",
-      "pic": { "src": "card-transcend", "alt": "Steel visiting card for Transcend, front and back. The front is navy with five rising arrows, the back has a QR code." }
-    },
-    {
-      "id": "360-automation-ai",
-      "name": "360 Automation AI",
-      "kind": "Automation company",
-      "place": "Kansas City, United States",
-      "status": "now",
-      "since": "2026-12",
-      "did": "Built and runs the outreach that finds business owners and starts sales conversations with them."
-    },
-    {
-      "id": "jogadar-chayer-dokan",
-      "name": "Jogadar Chayer Dokan",
-      "kind": "Tea stall",
-      "place": "Kolkata, India",
-      "status": "now",
-      "since": "2026-12",
-      "did": "Made its website in Bengali and English. Google Maps said the stall was permanently closed, and now shows it open.",
-      "link": { "href": "https://jogadar-chayer-dokan.netlify.app/", "label": "Visit the website" }
-    },
-    {
-      "id": "trendy-family-salon",
-      "name": "Trendy Family Salon",
-      "kind": "Family salon",
-      "place": "Kolkata, India",
-      "status": "now",
-      "since": "2026-12",
-      "did": "Made its website with the price of every service. Customers book on WhatsApp from it. Designed its steel visiting card, which opens the prices, photos and booking when someone scans it.",
-      "pic": { "src": "card-trendy-family-salon-v2", "alt": "Steel visiting card for Trendy Family Salon, front and back, black with gold letters. The front has a pair of scissors in steel, the back has a QR code." },
-      "link": { "href": "https://trendy-family-salon.netlify.app/", "label": "Visit the website" }
-    },
-    {
-      "id": "food-express",
-      "name": "Food Express",
-      "kind": "Highway food plaza",
-      "place": "Durgapur Expressway, West Bengal, India",
-      "status": "now",
-      "since": "2026-12",
-      "did": "Making one website for the whole plaza. Designed its steel visiting card, with a road on the front and a highway sign on the back.",
-      "pic": { "src": "card-food-express-v2", "alt": "Steel visiting card for Food Express, front and back. The front has the logo above a road with a yellow line, the back looks like a green highway sign with a QR code." }
-    },
-    {
-      "id": "curry-patta",
-      "name": "Curry Patta",
-      "kind": "Dosa and tea shop",
-      "place": "Kolkata, India",
-      "status": "now",
-      "since": "2027-01",
-      "did": "Made its website in English, Bengali and Hindi, with its tea and its dosa side by side. Designed its steel visiting card, which opens the menu, the map and WhatsApp when someone scans it.",
-      "pic": { "src": "card-curry-patta", "alt": "Steel visiting card for Curry Patta, front and back. The front has a clay cup of hot tea, the back has a QR code." },
-      "link": { "href": "https://curry-patta-behala.netlify.app/", "label": "Visit the website" }
     }
   ]
 }
